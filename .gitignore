@@ -1,0 +1,34 @@
+# ============================================================================ #
+# IEPB — Arquivos .gitignore                                                   #
+# ============================================================================ #
+
+# --- Dados brutos e cache -----------------------------------------------------
+# Regenerados a partir das fontes; não fazem sentido no histórico do Git.
+data/raw/
+  
+# --- Figuras geradas ----------------------------------------------------------
+# Recriadas a cada execução do pipeline; versionar infla o histórico com
+# binários que mudam a cada atualização mensal. Anexar manualmente só as
+# 2-3 imagens "oficiais" que forem para o README, se for o caso.
+output/figuras/
+  
+# --- Logs de execução ---------------------------------------------------------
+logs/
+  
+# --- renv: biblioteca local, não o manifesto ----------------------------------
+# renv.lock, .Rprofile, renv/activate.R e renv/settings.json SAO versionados
+# (ficam fora deste bloco); só a biblioteca instalada localmente é ignorada.
+renv/library/
+renv/local/
+renv/cellar/
+renv/staging/
+
+# --- Dependência externa não portável -----------------------------------------
+# Binário específico de Windows, documentado em tools/README.md; cada
+# usuário baixa/instala o equivalente da sua plataforma.
+tools/7za.exe
+
+# --- Artefatos padrão de R / RStudio ------------------------------------------
+.Rhistory
+.RData
+.Rproj.user/

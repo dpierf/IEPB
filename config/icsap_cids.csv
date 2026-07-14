@@ -1,0 +1,162 @@
+cid,grupo,diagnostico
+A37,01 - Doencas preveniveis por imunizacao,Coqueluche
+A36,01 - Doencas preveniveis por imunizacao,Difteria
+A33,01 - Doencas preveniveis por imunizacao,Tetano
+A34,01 - Doencas preveniveis por imunizacao,Tetano
+A35,01 - Doencas preveniveis por imunizacao,Tetano
+B26,01 - Doencas preveniveis por imunizacao,Parotidite
+B06,01 - Doencas preveniveis por imunizacao,Rubeola
+B05,01 - Doencas preveniveis por imunizacao,Sarampo
+A95,01 - Doencas preveniveis por imunizacao,Febre Amarela
+B16,01 - Doencas preveniveis por imunizacao,Hepatite B
+G00.0,01 - Doencas preveniveis por imunizacao,Meningite por Haemophilus
+A17.0,01 - Doencas preveniveis por imunizacao,Meningite Tuberculosa
+A19,01 - Doencas preveniveis por imunizacao,Tuberculose miliar
+A15.0,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A15.1,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A15.2,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A15.3,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A15.4,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A15.5,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A15.6,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A15.7,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A15.8,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A15.9,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A16.0,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A16.1,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A16.2,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A16.3,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A16.4,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A16.5,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A16.6,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A16.7,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A16.8,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A16.9,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A17.1,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A17.2,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A17.3,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A17.4,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A17.5,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A17.6,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A17.7,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A17.8,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A17.9,01 - Doencas preveniveis por imunizacao,Tuberculose Pulmonar
+A18,01 - Doencas preveniveis por imunizacao,Outras Tuberculoses
+I00,01 - Doencas preveniveis por imunizacao,Febre reumatica
+I01,01 - Doencas preveniveis por imunizacao,Febre reumatica
+I02,01 - Doencas preveniveis por imunizacao,Febre reumatica
+A51,01 - Doencas preveniveis por imunizacao,Sifilis
+A52,01 - Doencas preveniveis por imunizacao,Sifilis
+A53,01 - Doencas preveniveis por imunizacao,Sifilis
+B50,01 - Doencas preveniveis por imunizacao,Malaria
+B51,01 - Doencas preveniveis por imunizacao,Malaria
+B52,01 - Doencas preveniveis por imunizacao,Malaria
+B53,01 - Doencas preveniveis por imunizacao,Malaria
+B54,01 - Doencas preveniveis por imunizacao,Malaria
+B77,01 - Doencas preveniveis por imunizacao,Ascaridiase
+E86,02 - Gastroenterites Infecciosas e complicacoes,Desidratacao
+A00,02 - Gastroenterites Infecciosas e complicacoes,Gastroenterites
+A01,02 - Gastroenterites Infecciosas e complicacoes,Gastroenterites
+A02,02 - Gastroenterites Infecciosas e complicacoes,Gastroenterites
+A03,02 - Gastroenterites Infecciosas e complicacoes,Gastroenterites
+A04,02 - Gastroenterites Infecciosas e complicacoes,Gastroenterites
+A05,02 - Gastroenterites Infecciosas e complicacoes,Gastroenterites
+A06,02 - Gastroenterites Infecciosas e complicacoes,Gastroenterites
+A07,02 - Gastroenterites Infecciosas e complicacoes,Gastroenterites
+A08,02 - Gastroenterites Infecciosas e complicacoes,Gastroenterites
+A09,02 - Gastroenterites Infecciosas e complicacoes,Gastroenterites
+D50,03 - Anemia,Anemia por deficiencia de ferro
+E40,04 - Deficiencias Nutricionais,Kwashiorkor e desnutricao proteico-calorica
+E41,04 - Deficiencias Nutricionais,Kwashiorkor e desnutricao proteico-calorica
+E42,04 - Deficiencias Nutricionais,Kwashiorkor e desnutricao proteico-calorica
+E43,04 - Deficiencias Nutricionais,Kwashiorkor e desnutricao proteico-calorica
+E44,04 - Deficiencias Nutricionais,Kwashiorkor e desnutricao proteico-calorica
+E45,04 - Deficiencias Nutricionais,Kwashiorkor e desnutricao proteico-calorica
+E46,04 - Deficiencias Nutricionais,Kwashiorkor e desnutricao proteico-calorica
+E50,04 - Deficiencias Nutricionais,Outras deficiencias nutricionais
+E51,04 - Deficiencias Nutricionais,Outras deficiencias nutricionais
+E52,04 - Deficiencias Nutricionais,Outras deficiencias nutricionais
+E53,04 - Deficiencias Nutricionais,Outras deficiencias nutricionais
+E54,04 - Deficiencias Nutricionais,Outras deficiencias nutricionais
+E55,04 - Deficiencias Nutricionais,Outras deficiencias nutricionais
+E56,04 - Deficiencias Nutricionais,Outras deficiencias nutricionais
+E57,04 - Deficiencias Nutricionais,Outras deficiencias nutricionais
+E58,04 - Deficiencias Nutricionais,Outras deficiencias nutricionais
+E59,04 - Deficiencias Nutricionais,Outras deficiencias nutricionais
+E60,04 - Deficiencias Nutricionais,Outras deficiencias nutricionais
+E61,04 - Deficiencias Nutricionais,Outras deficiencias nutricionais
+E62,04 - Deficiencias Nutricionais,Outras deficiencias nutricionais
+E63,04 - Deficiencias Nutricionais,Outras deficiencias nutricionais
+E64,04 - Deficiencias Nutricionais,Outras deficiencias nutricionais
+H66,05 - Infeccoes ouvido nariz garganta,Otite media supurativa
+J00,05 - Infeccoes ouvido nariz garganta,Nasofaringite aguda
+J01,05 - Infeccoes ouvido nariz garganta,Sinusite aguda
+J02,05 - Infeccoes ouvido nariz garganta,Faringite aguda
+J03,05 - Infeccoes ouvido nariz garganta,Amigdalite aguda
+J06,05 - Infeccoes ouvido nariz garganta,Infeccao Aguda VAS
+J31,05 - Infeccoes ouvido nariz garganta,Rinite nasofaringite faringite cronicas
+J13,06 - Pneumonias bacterianas,Pneumonia Pneumococica
+J14,06 - Pneumonias bacterianas,Pneumonia por Haemophilus influenzae
+J15.3,06 - Pneumonias bacterianas,Pneumonia por Streptococus
+J15.4,06 - Pneumonias bacterianas,Pneumonia por Streptococus
+J15.8,06 - Pneumonias bacterianas,Pneumonia bacteriana NE
+J15.9,06 - Pneumonias bacterianas,Pneumonia bacteriana NE
+J18.1,06 - Pneumonias bacterianas,Pneumonia lobar NE
+J45,07 - Asma,Asma
+J46,07 - Asma,Asma
+J20,08 - Doencas pulmonares,Bronquite aguda
+J21,08 - Doencas pulmonares,Bronquite aguda
+J40,08 - Doencas pulmonares,Bronquite nao especificada
+J41,08 - Doencas pulmonares,Bronquite cronica simples e mucopurulenta
+J42,08 - Doencas pulmonares,Bronquite cronica nao especificada
+J43,08 - Doencas pulmonares,Enfisema
+J44,08 - Doencas pulmonares,Outras DPOC
+J47,08 - Doencas pulmonares,Bronquectasia
+I10,09 - Hipertensao,Hipertensao essencial
+I11,09 - Hipertensao,Doenca cardiaca hipertensiva
+I20,10 - Angina,Angina pectoris
+I50,11 - Insuficiencia Cardiaca,Insuficiencia Cardiaca
+J81,11 - Insuficiencia Cardiaca,Edema agudo de pulmao
+I63,12 - Doencas Cerebrovasculares,Doencas Cerebrovasculares
+I64,12 - Doencas Cerebrovasculares,Doencas Cerebrovasculares
+I65,12 - Doencas Cerebrovasculares,Doencas Cerebrovasculares
+I66,12 - Doencas Cerebrovasculares,Doencas Cerebrovasculares
+I67,12 - Doencas Cerebrovasculares,Doencas Cerebrovasculares
+I69,12 - Doencas Cerebrovasculares,Doencas Cerebrovasculares
+G45,12 - Doencas Cerebrovasculares,Doencas Cerebrovasculares
+G46,12 - Doencas Cerebrovasculares,Doencas Cerebrovasculares
+E10,13 - Diabetes melitus,Diabetes melitus
+E11,13 - Diabetes melitus,Diabetes melitus
+E12,13 - Diabetes melitus,Diabetes melitus
+E13,13 - Diabetes melitus,Diabetes melitus
+E14,13 - Diabetes melitus,Diabetes melitus
+G40,14 - Epilepsias,Epilepsias
+G41,14 - Epilepsias,Epilepsias
+N10,15 - Infeccao Rim e Trato Urinario,Nefrite tubulo-intersticial aguda
+N11,15 - Infeccao Rim e Trato Urinario,Nefrite tubulo-intersticial cronica
+N12,15 - Infeccao Rim e Trato Urinario,Nefrite tubulo-intersticial NE
+N30,15 - Infeccao Rim e Trato Urinario,Cistite
+N34,15 - Infeccao Rim e Trato Urinario,Uretrite
+N39.0,15 - Infeccao Rim e Trato Urinario,Infeccao trato urinario NE
+A46,16 - Infeccao pele e tecido subcutaneo,Erisipela
+L01,16 - Infeccao pele e tecido subcutaneo,Impetigo
+L02,16 - Infeccao pele e tecido subcutaneo,Abscesso cutaneo furunculo e carbunculo
+L03,16 - Infeccao pele e tecido subcutaneo,Celulite
+L04,16 - Infeccao pele e tecido subcutaneo,Linfadenite aguda
+L08,16 - Infeccao pele e tecido subcutaneo,Outras infeccoes localizadas
+N70,17 - Doenca Inflamatoria orgaos pelvicos femininos,Salpingite e ooforite
+N71,17 - Doenca Inflamatoria orgaos pelvicos femininos,Doenca inflamatoria do utero
+N72,17 - Doenca Inflamatoria orgaos pelvicos femininos,Doenca inflamatoria do colo do utero
+N73,17 - Doenca Inflamatoria orgaos pelvicos femininos,Outras doencas inflamatorias pelvicas
+N75,17 - Doenca Inflamatoria orgaos pelvicos femininos,Doencas da glandula de Bartholin
+N76,17 - Doenca Inflamatoria orgaos pelvicos femininos,Outras afeccoes inflamatorias
+K25,18 - Ulcera gastrointestinal,Ulcera gastrointestinal
+K26,18 - Ulcera gastrointestinal,Ulcera gastrointestinal
+K27,18 - Ulcera gastrointestinal,Ulcera gastrointestinal
+K28,18 - Ulcera gastrointestinal,Ulcera gastrointestinal
+K92.0,18 - Ulcera gastrointestinal,Ulcera gastrointestinal
+K92.1,18 - Ulcera gastrointestinal,Ulcera gastrointestinal
+K92.2,18 - Ulcera gastrointestinal,Ulcera gastrointestinal
+O23,19 - Pre-Natal e Parto,Infeccao no Trato Urinario na gravidez
+A50,19 - Pre-Natal e Parto,Sifilis congenita
+P35.0,19 - Pre-Natal e Parto,Sindrome da Rubeola Congenita

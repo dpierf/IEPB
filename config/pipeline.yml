@@ -1,0 +1,21 @@
+default:
+  rodar_coleta: false
+
+  # A partir de que ano os dados devem ser comparados para eventual substituicao?
+  # 0 = ano corrente
+  ano_reprocessamento: 0
+
+  # Que anos precisam ser apagados e refeitos por inteiro, mesmo com cache valido?
+  # Colocar todos os anos necessários em uma lista. [0] = ano corrente
+  anos_revisar: [0]
+
+  # Quantos dias desde a última atualizacao dos CSV de configuracao para que sejam aceitos sem revisar?
+  limite_dias_config: 7
+
+  # Quantos dias os caches dos grupos 05, 06 e 07 podem ser reaproveitado sem nova busca?
+  # 0 = desativa esse cache por completo
+  dias_validade_cache: 0
+  
+  # Qual o tamanho da janela movel (em meses) usada para o z-score "recente"?
+  # Recomenda-se entre 24 e 36 meses
+  janela_movel_meses: 30
