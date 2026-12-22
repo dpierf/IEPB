@@ -218,7 +218,7 @@ if (nrow(df05) > 0) {
       title    = 'IEPB (z-global) × ICC (invertido): validação discriminante',
       subtitle = paste0('Correlação = ', round(cor(df05$iepb, df05$icc_estresse, use = 'complete.obs'), 3)),
       x = NULL,
-      caption  = 'Fontes: IEPB (elaboração própria); FGV/BCB (série 4393)'
+      caption  = 'Fontes: IEPB (elaboração própria); Fecomercio-SP/BCB (série 4393)'
     ) +
     tema_base + theme(axis.title.y.right = element_text(color = '#d6604d'),
                       axis.text.y.right  = element_text(color = '#d6604d'))
@@ -278,7 +278,7 @@ if (!is.null(ccf_icc) && !is.null(ccf_ibcbr)) {
       title    = 'Correlação cruzada: IEPB (z-global) vs comparadores mensais',
       subtitle = 'Lag negativo = IEPB antecipa | Lag positivo = comparador antecipa IEPB',
       x = 'Defasagem (meses)', y = 'Correlação', color = NULL,
-      caption  = 'Fontes: IEPB (elaboração própria); FGV/BCB (4393); BCB (24363)'
+      caption  = 'Fontes: IEPB (elaboração própria); Fecomercio-SP/BCB (4393); BCB (24363)'
     ) +
     tema_base
   
@@ -332,7 +332,7 @@ if (nrow(df09) > 0) {
       title    = 'IEPB (z-móvel) × ICC (invertido): validação discriminante',
       subtitle = paste0('Correlação = ', round(cor(df09$iepb_zm, df09$icc_estresse, use = 'complete.obs'), 3)),
       x = NULL,
-      caption  = 'Fontes: IEPB (elaboração própria); FGV/BCB (série 4393)'
+      caption  = 'Fontes: IEPB (elaboração própria); Fecomercio-SP/BCB (série 4393)'
     ) +
     tema_base + theme(axis.title.y.right = element_text(color = '#d6604d'),
                       axis.text.y.right  = element_text(color = '#d6604d'),
@@ -393,7 +393,7 @@ if (!is.null(ccf_icc_zm) && !is.null(ccf_ibcbr_zm)) {
       title    = 'Correlação cruzada: IEPB (z-móvel) vs comparadores mensais',
       subtitle = 'Lag negativo = IEPB antecipa | Lag positivo = comparador antecipa IEPB',
       x = 'Defasagem (meses)', y = 'Correlação', color = NULL,
-      caption  = 'Fontes: IEPB (elaboração própria); FGV/BCB (4393); BCB (24363)'
+      caption  = 'Fontes: IEPB (elaboração própria); Fecomercio-SP/BCB (4393); BCB (24363)'
     ) +
     tema_base
   
@@ -474,8 +474,16 @@ salvar(g13, '13_temperatura_faixas.png', altura = 4)
 
 ## --- 13A: Temperatura de estresse: escala contínua (gradiente) ---------------
 
-dados_temperatura_continua <- iepb_final |>
-  select(data, iepb_peso_arb, iepb_peso_arb_zm) |>
+# O geom_raster() exige passos iguais no eixo x; meses têm de 28 a 31 dias, e isso
+# criava faixas brancas falsas. Por isso a série mensal é interpolada para dias.
+dias <- seq(min(iepb_final$data), max(iepb_final$data), by = 'day')
+para_dias <- function(z) approx(iepb_final$data, z, xout = dias)$y
+
+dados_temperatura_continua <- tibble(
+  data             = dias,
+  iepb_peso_arb    = para_dias(iepb_final$iepb_peso_arb),
+  iepb_peso_arb_zm = para_dias(iepb_final$iepb_peso_arb_zm)
+) |>
   pivot_longer(-data, names_to = 'versao', values_to = 'score') |>
   mutate(
     versao = recode(versao,

@@ -1,0 +1,43 @@
+serie,area,arquivo,fonte,codigo_sgs,transformacao,polaridade,usar_pca,atraso_max_meses,descricao
+cheque_especial_saldo,credito,raw_grupo1_credito.csv,BCB,20573,variacao_anual,1,sim,3,Saldo do cheque especial (PF)
+comprometimento_renda_familias,credito,raw_grupo1_credito.csv,BCB,29035,nivel,1,sim,4,Comprometimento de renda com o servico da divida exceto habitacional (com ajuste sazonal)
+concessoes_pessoal_nao_consignado,credito,raw_grupo1_credito.csv,BCB,20666,variacao_anual,1,sim,3,Concessoes de credito pessoal nao consignado (PF)
+consignado_inss_saldo,credito,raw_grupo1_credito.csv,BCB,20578,variacao_anual,1,sim,3,Saldo do consignado de aposentados e pensionistas do INSS
+juros_cartao_rotativo,credito,raw_grupo1_credito.csv,BCB,22022,nivel,1,sim,3,Taxa media de juros do cartao rotativo (PF)
+rotativo_cartao_saldo,credito,raw_grupo1_credito.csv,BCB,20587,variacao_anual,1,sim,3,Saldo do cartao rotativo (PF)
+inadimplencia_desconto_cheques_pf,inadimplencia,raw_grupo2_inadimplencia.csv,BCB,21130,nivel,1,sim,3,Inadimplencia em desconto de cheques (PF)
+inadimplencia_cartao_rotativo_pf,inadimplencia,raw_grupo2_inadimplencia.csv,BCB,21127,nivel,1,sim,3,Inadimplencia do cartao rotativo (PF)
+inadimplencia_cheque_especial_pf,inadimplencia,raw_grupo2_inadimplencia.csv,BCB,21113,nivel,1,sim,3,Inadimplencia do cheque especial (PF)
+inadimplencia_pessoal_nao_consignado_pf,inadimplencia,raw_grupo2_inadimplencia.csv,BCB,21114,nivel,1,sim,3,Inadimplencia do credito pessoal nao consignado (PF)
+inadimplencia_total_pf,inadimplencia,raw_grupo2_inadimplencia.csv,BCB,21112,nivel,1,sim,3,Inadimplencia total da carteira com recursos livres (PF)
+scr_ativo_problematico_pf_ratio,inadimplencia,raw_grupo2_inadimplencia.csv,BCB/SCR,,nivel,1,sim,4,Ativo problematico / carteira ativa (PF)
+scr_inadimplencia_pf_ratio,inadimplencia,raw_grupo2_inadimplencia.csv,BCB/SCR,,nivel,1,sim,4,Carteira inadimplente / carteira ativa (PF)
+auxilio_doenca_concedidos,beneficios_sociais,raw_grupo3_beneficios.csv,BEPS,,variacao_anual,1,sim,3,Auxilios-doenca concedidos
+beneficios_indeferidos_contagem,beneficios_sociais,raw_grupo3_beneficios.csv,INSS,,variacao_anual,1,sim,3,Beneficios indeferidos pelo INSS
+bolsa_familia_familias,beneficios_sociais,raw_grupo3_beneficios.csv,MDS,,variacao_anual,1,sim,3,Familias no Bolsa Familia / Auxilio Brasil
+bolsa_familia_valor,beneficios_sociais,raw_grupo3_beneficios.csv,MDS,,variacao_anual,1,sim,3,Valor pago no Bolsa Familia / Auxilio Brasil
+bpc_idosos,beneficios_sociais,raw_grupo3_beneficios.csv,MDS/SAGI,,variacao_anual,1,sim,4,BPC para idosos
+bpc_pcd,beneficios_sociais,raw_grupo3_beneficios.csv,MDS/SAGI,,variacao_anual,1,sim,4,BPC para pessoas com deficiencia
+cadunico_familias_acima_meio_sm,beneficios_sociais,raw_grupo3_beneficios.csv,MDS,,variacao_anual,1,sim,3,Familias no CadUnico com renda acima de meio salario minimo
+cadunico_familias_baixa_renda,beneficios_sociais,raw_grupo3_beneficios.csv,MDS,,variacao_anual,1,sim,3,Familias de baixa renda no CadUnico
+cadunico_familias_pobreza_pbf,beneficios_sociais,raw_grupo3_beneficios.csv,MDS,,nivel,1,nao,3,Familias em pobreza no CadUnico (fora da PCA)
+requerimentos_pendentes_contagem,beneficios_sociais,raw_grupo3_beneficios.csv,INSS,,variacao_anual,1,nao,3,Requerimentos pendentes no INSS (fora da PCA: historico curto)
+internacoes_alcool,saude,raw_grupo4_saude.csv,DATASUS,,variacao_anual,1,sim,5,Internacoes por transtornos ligados ao alcool
+internacoes_causas_evitaveis,saude,raw_grupo4_saude.csv,DATASUS,,variacao_anual,1,sim,5,Internacoes por condicoes sensiveis a atencao primaria
+internacoes_desnutricao,saude,raw_grupo4_saude.csv,DATASUS,,variacao_anual,1,sim,5,Internacoes por desnutricao
+mortalidade_infantil_evitaveis,saude,raw_grupo4_saude.csv,DATASUS,,variacao_anual,1,sim,26,Obitos evitaveis de menores de 1 ano
+nascimentos_maes_adolescentes,saude,raw_grupo4_saude.csv,DATASUS,,variacao_anual,1,nao,26,Nascimentos de maes de 10 a 18 anos (fora da PCA: queda secular)
+obitos_causas_externas,saude,raw_grupo4_saude.csv,DATASUS,,variacao_anual,1,sim,26,Obitos por causas externas
+suicidio,saude,raw_grupo4_saude.csv,DATASUS,,variacao_anual,1,sim,26,Obitos por suicidio
+caged_demissao_sjc,trabalho_informalidade,raw_grupo5_trabalho.csv,CAGED,,variacao_anual,1,sim,3,Demissoes sem justa causa
+caged_rotatividade_ratio,trabalho_informalidade,raw_grupo5_trabalho.csv,CAGED,,nivel,1,sim,3,Desligamentos / admissoes
+mei_variacao_mensal,trabalho_informalidade,raw_grupo5_trabalho.csv,Receita Federal,,nivel,1,nao,3,Variacao mensal do estoque de MEI (fora do indice: cancelamentos em massa de CNPJs pela Receita e sentido ambiguo - mais MEI pode ser perda de emprego ou formalizacao)
+pnad_massa_rendimento_real,trabalho_informalidade,raw_grupo5_trabalho.csv,PNAD-C,,variacao_anual,-1,sim,4,Massa de rendimento real (queda = mais estresse)
+pnad_taxa_informalidade,trabalho_informalidade,raw_grupo5_trabalho.csv,PNAD-C e PME,,nivel,1,sim,4,Taxa de informalidade
+energia_inadimplencia_pct,energia_combustiveis,raw_grupo6_servicos.csv,ANEEL,,nivel,1,sim,4,Inadimplencia residencial de energia (encadeada entre as mesmas distribuidoras)
+energia_suspensoes,energia_combustiveis,raw_grupo6_servicos.csv,ANEEL,,variacao_anual,1,sim,4,Suspensoes de fornecimento de energia (encadeada entre as mesmas distribuidoras)
+glp_p13_preco_medio,energia_combustiveis,raw_grupo6_servicos.csv,ANP,,variacao_anual,1,sim,3,Preco medio do botijao de 13 kg
+aluguel_residencial_var,custo_vida,raw_grupo7_custos.csv,IBGE/INPC,,nivel,1,sim,3,Variacao mensal do aluguel residencial (INPC)
+cesta_basica_desvio_sm,custo_vida,raw_grupo7_custos.csv,DIEESE,,nivel,1,sim,3,Dispersao da cesta basica entre capitais / salario minimo
+cesta_basica_sm_ratio,custo_vida,raw_grupo7_custos.csv,DIEESE,,nivel,1,sim,3,Cesta basica media / salario minimo
+sm_necessario_ratio,custo_vida,raw_grupo7_custos.csv,DIEESE,,nivel,1,sim,3,Salario minimo necessario / nominal

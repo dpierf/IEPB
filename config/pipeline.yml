@@ -2,15 +2,16 @@ default:
   rodar_coleta: false
 
   # A partir de que ano os dados devem ser comparados para eventual substituicao?
-  # 0 = ano corrente
+  # 0 = ano corrente (de janeiro a junho, inclui tambem o ano anterior)
   ano_reprocessamento: 0
 
   # Que anos precisam ser apagados e refeitos por inteiro, mesmo com cache valido?
   # Colocar todos os anos necessários em uma lista. [0] = ano corrente
+  # (de janeiro a junho, o 0 inclui tambem o ano anterior, que ainda recebe dados atrasados)
   anos_revisar: [0]
 
-  # Quantos dias desde a última atualizacao dos CSV de configuracao para que sejam aceitos sem revisar?
-  limite_dias_config: 7
+  # Procurar links novos do BEPS e do INSS antes da coleta e atualizar os catalogos em config/?
+  atualizar_catalogos: true
 
   # Quantos dias os caches dos grupos 05, 06 e 07 podem ser reaproveitado sem nova busca?
   # 0 = desativa esse cache por completo
@@ -19,3 +20,11 @@ default:
   # Qual o tamanho da janela movel (em meses) usada para o z-score "recente"?
   # Recomenda-se entre 24 e 36 meses
   janela_movel_meses: 30
+
+  # Como resumir os indicadores de cada area no indice historico?
+  # media = media simples (mesma regra da janela movel) | pca = primeiro componente principal
+  metodo_area: media
+
+  # Que fracao minima das series precisa ter dado observado para um mes entrar no indice?
+  # Meses finais abaixo disso ficam de fora, em vez de serem quase todos estimados
+  cobertura_minima: 0.7

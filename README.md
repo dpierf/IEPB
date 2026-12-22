@@ -24,39 +24,52 @@ Cada uma das 7 áreas do índice é, na prática, um sinal de erosão de algum t
 1. **Crédito**: substituição de renda por endividamento ou crédito mais caro
 2. **Inadimplência**: esgotamento da capacidade de honrar dívidas de diversos tipos
 3. **Benefícios sociais**: acionamento da rede estatal porque os recursos próprios já não bastam
-4. **Saúde**: efeitos da tensão conjuntural em condições com causas externas
+4. **Saúde**: efeitos da tensão conjuntural sobre internações e óbitos evitáveis, desnutrição, álcool e causas externas
 5. **Trabalho/informalidade**: deterioração do vínculo formal de trabalho e suas proteções
-6. **Energia**: encarecimento do uso de serviços básicos como energia e gás de cozinha
+6. **Energia**: dificuldade de manter serviços básicos, medida por inadimplência e cortes de energia e pelo preço do gás de cozinha
 7. **Custo de Vida**: erosão do poder de compra medida pelo custo de aluguel e cesta-básica
 
 Essa distinção tem uma implicação metodológica importante, documentada como limitação: como o IEPB é construído inteiramente de proxies administrativas, ele capta estresse **na medida em que essa população interage com sistemas formais** (SCR, CAGED, CadÚnico, SUS, INSS). A vulnerabilidade mais extrema (da população totalmente fora desses sistemas) pode gerar *menos* sinal administrativo, pois essas pessoas podem não aparecer em algumas ou em todas as 7 áreas acima. O IEPB é um termômetro de estresse conjuntural para quem tem algum grau de inserção formal, não um substituto para medidas de privação direta (uni e multidimensional) na margem mais excluída.
 
 ### As 7 áreas e seus indicadores
 
+O cadastro completo das séries (fonte, código, transformação, polaridade e descrição) está em `config/indicadores.csv`. A variância explicada é a do primeiro componente de uma PCA por área, usada só como diagnóstico.
+
 | Área | Indicadores | Variância explicada (PCA) | Origem (safra) |
 |---|---|---|---|
-| `credito` | cheque_especial_saldo, comprometimento_renda_familias, rotativo_cartao_saldo, concessoes_pessoal_nao_consignado, juros_cartao_rotativo, consignado_inss_concessoes | 39,8% | 2005-03 |
-| `inadimplencia` | inadimplencia_total_pf, scr_inadimplencia_pf_ratio, scr_ativo_problematico_pf_ratio, inadimplencia_pessoal_nao_consignado_pf, cheques_sem_fundo_quantidade, inadimplencia_cheque_especial_pf, inadimplencia_cartao_rotativo_pf | 66,3% | 2011-03 |
-| `beneficios_sociais` | bpc_idosos, bpc_pcd, cadunico_familias_acima_meio_sm, auxilio_doenca_concedidos, bolsa_familia_familias, cadunico_familias_baixa_renda, bolsa_familia_valor, beneficios_indeferidos_contagem | 31,7% | 2006-01 |
-| `saude` | internacoes_desnutricao, internacoes_causas_evitaveis, internacoes_alcool, mortalidade_infantil_evitaveis, obitos_causas_externas, suicidio | 35,7% | 2008-01 |
+| `credito` | cheque_especial_saldo, comprometimento_renda_familias, rotativo_cartao_saldo, concessoes_pessoal_nao_consignado, juros_cartao_rotativo, consignado_inss_saldo | 43,8% | 2005-03 |
+| `inadimplencia` | inadimplencia_total_pf, scr_inadimplencia_pf_ratio, scr_ativo_problematico_pf_ratio, inadimplencia_pessoal_nao_consignado_pf, inadimplencia_desconto_cheques_pf, inadimplencia_cheque_especial_pf, inadimplencia_cartao_rotativo_pf | 69,6% | 2011-03 |
+| `beneficios_sociais` | bpc_idosos, bpc_pcd, cadunico_familias_acima_meio_sm, auxilio_doenca_concedidos, bolsa_familia_familias, cadunico_familias_baixa_renda, bolsa_familia_valor, beneficios_indeferidos_contagem | 36,2% | 2006-01 |
+| `saude` | internacoes_desnutricao, internacoes_causas_evitaveis, internacoes_alcool, mortalidade_infantil_evitaveis, obitos_causas_externas, suicidio | 48,3% | 2008-01 |
 | `trabalho_informalidade` | caged_rotatividade_ratio, caged_demissao_sjc, pnad_massa_rendimento_real, pnad_taxa_informalidade | 31,5% | 2003-01 |
-| `energia_combustiveis` | energia_suspensoes, glp_p13_preco_medio, energia_inadimplencia_pct | 49,2% | 2005-05 |
-| `custo_vida` | sm_necessario_ratio, cesta_basica_sm_ratio, cesta_basica_desvio_sm, aluguel_residencial_var | 66,9% | 2003-01 |
+| `energia_combustiveis` | energia_suspensoes, glp_p13_preco_medio, energia_inadimplencia_pct | 46,6% | 2005-05 |
+| `custo_vida` | sm_necessario_ratio, cesta_basica_sm_ratio, cesta_basica_desvio_sm, aluguel_residencial_var | 66,7% | 2003-01 |
 
-**Importante**: nem todos os indicadores de cada área estão disponíveis desde o início da cobertura temporal (por exemplo, o SCR contém dados públicos a partir de 2012-07). Para outras áreas, optou-se por iniciar a coleta de dados entre 2003 e 2008 (por exemplo, dados do DataSUS). Todos os indicadores têm coleta concomitante a partir de 2013-08, safra na qual se inicia a série história do IEPB.
+**Importante**: nem todos os indicadores de cada área estão disponíveis desde o início da cobertura temporal (por exemplo, o SCR contém dados públicos a partir de 2012-07). Para outras áreas, optou-se por iniciar a coleta de dados entre 2003 e 2008 (por exemplo, dados do DataSUS). Todos os indicadores existem a partir de 2012-08; como parte deles entra em variação anual, a série histórica do IEPB começa 12 meses depois, em **2013-08**.
+
+#### Séries coletadas, mas fora do índice
+
+| Série | Motivo |
+|---|---|
+| `nascimentos_maes_adolescentes` | Queda secular quase constante: é tendência demográfica, não sinal conjuntural |
+| `requerimentos_pendentes_contagem` | Histórico curto (desde 2023-08) |
+| `cadunico_familias_pobreza_pbf` | Excluída na etapa de seleção dos indicadores |
+| `mei_variacao_mensal` | A Receita cancela CNPJs em massa (ex.: -1,27 milhão em 2018-02), o que derruba a série sem relação com a economia; além disso, o sentido é ambíguo, pois mais MEI pode ser perda de emprego ou formalização |
 
 ### Decomposição IEPB-P / IEPB-R
 
-É possível decompor o resultado do IEPB em duas áreas relevantes de análise: Pressão de Custos (IEPB-P) e Risco Social (IEPB-R). Na primeira área, constam os indicadores relacionados mais diretamente à pressão econômica: concessão de crédito, pressão de preços e custo de serviços (i.e. energia), infraestrutura (i.e. aluguel) e cesta-básica. Na segunda, por sua vez, estão os indicadores relativos a questões sociais: acesso a mercado de trabalho, nível de informalidade, inadimplência, concessão de benefícios e indicadores de saúde.
+É possível decompor o resultado do IEPB em dois blocos relevantes de análise: Pressão de Custos (IEPB-P) e Risco Social (IEPB-R). No primeiro, constam os indicadores relacionados mais diretamente à pressão econômica: concessão de crédito, pressão de preços e custo de serviços (i.e. energia), infraestrutura (i.e. aluguel) e cesta-básica. No segundo, por sua vez, estão os indicadores relativos a questões sociais: acesso a mercado de trabalho, nível de informalidade, inadimplência, concessão de benefícios e indicadores de saúde.
 
-```r
-AREAS_PRESSAO_CUSTO <- c('custo_vida', 'energia_combustiveis', 'credito')
-AREAS_RISCO_SOCIAL  <- c('trabalho_informalidade', 'inadimplencia', 'beneficios_sociais', 'saude')
-```
+O bloco e o peso de cada área estão em `config/areas.csv`:
 
-**IEPB-P (Pressão de Custo)** e **IEPB-R (Risco Social)** são padronizados com a **mesma** média/desvio do `iepb_peso_igual` bruto (não cada um com a sua), de forma que a decomposição `(iepb_p*3 + iepb_r*4)/7 == iepb_peso_igual` seja exata (verificado em código, diferença de ordem de `1e-16`, i.e., ruído de ponto flutuante).
+| Bloco | Áreas (peso oficial) | Peso do bloco |
+|---|---|---|
+| **P** | custo_vida (25%), credito (17,5%), energia_combustiveis (7,5%) | 50% |
+| **R** | trabalho_informalidade (15%), inadimplencia (12,5%), beneficios_sociais (12,5%), saude (10%) | 50% |
 
-**Importante**: essa divisão P/R deve ser tratada como uma *decomposição conceitual com validade de face*, não como um achado estatisticamente provado. O meta-PCA, que deveria servir de embasamento para este split, mostrou-se instável a cada execução. Portanto, esta divisão não tem evidência estatística formal, mas sim base econômica-social para demostrar a decomposição de pressões por grupos explicativos teoricamente relevantes.
+Cada bloco é a média das suas áreas com os pesos oficiais. **IEPB-P** e **IEPB-R** são padronizados com a **mesma** média e o **mesmo** desvio do índice bruto (não cada um com os seus), de forma que a recomposição `0,5 * iepb_p + 0,5 * iepb_r == iepb_peso_arb` seja exata. O código confere isso a cada execução, para o índice histórico e para a janela móvel, e interrompe se não bater.
+
+**Importante**: essa divisão P/R deve ser tratada como uma *decomposição conceitual com validade de face*, não como um achado estatisticamente provado. O meta-PCA, que deveria servir de embasamento para este split, mostrou-se instável durante a construção do índice. Portanto, esta divisão não tem evidência estatística formal, mas sim base econômica-social para demostrar a decomposição de pressões por grupos explicativos teoricamente relevantes.
 
 ---
 
@@ -64,17 +77,53 @@ AREAS_RISCO_SOCIAL  <- c('trabalho_informalidade', 'inadimplencia', 'beneficios_
 
 ### Processo básico
 
-1. **PCA por área** (PC1): feito independentemente para cada uma das 7 áreas, sobre os indicadores já transformados (nível ou variação anual, conforme a série), tem por objetivo mostrar a importância de cada indicador para explicar a área da qual ele participa.
+1. **Score por área**: média simples dos indicadores padronizados da área, já transformados (nível ou variação anual) e com a polaridade ajustada para que mais seja sempre mais estresse. É a mesma regra no índice histórico e na janela móvel.
 2. **Padronização**: dois esquemas paralelos: z-score **histórico** (toda a série) e z-score em **janela móvel de 30 meses** (a qual parte da premissa da existência de um "normal recente", o qual muda após 24-36 meses).
 3. **Combinação em índice único**: três métodos calculados em paralelo:
    - **Peso igual**: média simples dos 7 z-scores de área;
    - **Peso arbitrário**: pesos definidos a priori (este é o **método oficial**, usado como `iepb_peso_arb`/`iepb_final`);
-   - **Meta-PCA**: PCA sobre os 7 scores de área, usado **apenas como diagnóstico**, nunca como peso oficial (ver nota de instabilidade acima).
-4. **Robustez confirmada**: `cor(peso_igual, peso_arb)` permanece extremamente estável em todas as execuções de teste, mesmo quando o meta-PCA mudava de composição. Isto evidencia que o índice oficial não depende da fragilidade do meta-PCA.
+   - **Meta-PCA**: PCA sobre os 7 scores de área, usado **apenas como diagnóstico**, nunca como peso oficial.
+
+   Os pesos oficiais estão em `config/areas.csv`.
+4. **Robustez**: `cor(peso_igual, peso_arb)` é de 0,99 no índice histórico e 0,96 na janela móvel. Ou seja, o resultado depende pouco da escolha dos pesos.
+
+### Por que média simples, e não PCA, em cada área
+
+Até 12/2026, o score histórico de cada área era o primeiro componente de uma PCA. O método foi trocado porque a PCA escolhia, em algumas áreas, um sentido contrário ao teórico:
+
+- **O caso da informalidade**: ela entrava com loading de -0,58, ou seja, mais informalidade *reduzia* o estresse.
+- **A causa**: os quatro indicadores de trabalho não andam juntos. O primeiro componente explica 31% da variância e o segundo, 30%, de modo que a direção escolhida é quase arbitrária. Quem desempata é a pandemia: em 04/2020 a razão entre desligamentos e admissões disparou, enquanto a informalidade caiu, provavelmente porque os informais perderam o trabalho primeiro.
+- **Tirar a informalidade não resolveria**: sem 2020 e 2021, o sinal dela se corrige, mas o das demissões se inverte.
+
+A média simples respeita o sinal definido para cada indicador e iguala o método do índice histórico ao da janela móvel, que já a usava. A PCA continua sendo calculada como diagnóstico (`iepb_diagnostico_pca.csv` e `iepb_loadings_pca.csv`). Para voltar ao método anterior, use `metodo_area: pca` em `config/pipeline.yml`.
 
 ### Transformações (nível vs. variação anual)
 
-Regra geral aplicada: séries cuja **variação** carrega sinal cíclico relevante (ex.: `suicidio`, cujos picos de aceleração variam de fato ao longo do tempo) usam variação anual (YoY). Séries cuja variação é praticamente constante e não-informativa (ex.: `nascimentos_maes_adolescentes`, queda secular de taxa quase fixa) foram excluídas da PCA por esse motivo. Séries que já são razão/percentual (ex.: `pnad_taxa_informalidade`) usam **nível direto**, não YoY — aplicar variação percentual sobre uma razão já normalizada tem sensibilidade não-linear ao nível de base, o que foi investigado e evitado (ver histórico de bugs, caso do CAGED/PME).
+Regra geral aplicada: séries cuja **variação** carrega sinal cíclico relevante (ex.: `suicidio`, cujos picos de aceleração variam de fato ao longo do tempo) usam variação anual (YoY). Séries cuja variação é praticamente constante e não-informativa (ex.: `nascimentos_maes_adolescentes`, queda secular de taxa quase fixa) foram excluídas do índice por esse motivo. Séries que já são razão/percentual (ex.: `pnad_taxa_informalidade`) usam **nível direto**, não YoY — aplicar variação percentual sobre uma razão já normalizada tem sensibilidade não-linear ao nível de base, o que foi investigado e evitado.
+
+### Meses sem dado e meses com problema na fonte
+
+- **Lacunas no meio da série** são interpoladas com sazonalidade (`forecast::na.interp`). Hoje são duas entre os indicadores do índice, ambas sem dado na própria fonte: CadÚnico em 2025-04 e gás de cozinha em 2020-09.
+- **Meses finais ainda não publicados** são projetados por SARIMA. O último mês do índice é o mais recente em que ao menos 70% das séries têm dado observado (`cobertura_minima`).
+- **Meses com problema conhecido** ficam em `config/excecoes_dados.csv`, com o motivo. São anulados e interpolados:
+
+| Série | Período | Por quê |
+|---|---|---|
+| `bolsa_familia_valor` | 2020-04 a 2020-12 e 2021-04 a 2021-10 | O Auxílio Emergencial substituiu o benefício para a maioria das famílias, e só o resíduo aparece (de R$ 2,5 bi para R$ 0,1 bi). A interpolação estima quanto teria sido o Bolsa Família |
+| `energia_suspensoes` | 2020-04 a 2021-09 | Cortes proibidos ou restritos na pandemia. A queda foi real, mas zeraria a base de comparação, e a volta ao normal pareceria uma explosão |
+| `mei_variacao_mensal` | 4 meses | Cancelamento em massa de CNPJs (série fora do índice) |
+
+A coluna `pct_estimado` do arquivo final informa, em cada mês, quanto do índice é interpolado ou projetado.
+
+### Fontes com número variável de informantes
+
+As **suspensões** e a **inadimplência de energia** vêm de distribuidoras que entram e saem da base: 12 informavam no fim de 2013, 95 no início de 2014. Agregar todas faria a entrada de empresas parecer uma mudança real: os cortes subiriam cerca de 500%, e a inadimplência cairia de 26% para 21%, quando entre as mesmas empresas ela subiu. Por isso as duas séries são **encadeadas**: cada mês é comparado ao mesmo mês do ano anterior só entre as distribuidoras presentes nos dois. O nível de 2014 é o observado, e os demais anos são calculados a partir dele.
+
+*Limitação*: até 2014, a comparação se apoia em poucas empresas (4 a 17).
+
+Taxas de inadimplência acima de 100% são descartadas como erro da fonte (há um caso: Celesc em 2020-06, com 990,93%).
+
+Os meses finais em que menos de 80% das distribuidoras já informaram ficam de fora até completar.
 
 ### Percentil empírico e faixas de score
 
@@ -82,15 +131,13 @@ O z-score final (tanto o global quanto o de janela móvel) varia, na grande maio
 - Construção de **percentil empírico** (`ecdf()`, sem suposição de forma) em vez da CDF normal (`Φ(z)`), que assumiria unimodalidade
 - Elaboração de **faixas de score** a partir de cortes fixos em z, sendo inspirada no SPI (Standardized Precipitation Index)
 
-```r
-faixa_IEPB = case_when(
-  z_score < -1.5 ~ 'Estresse muito baixo',
-  z_score < -0.5 ~ 'Estresse baixo',
-  z_score <  0.5 ~ 'Estresse normal',
-  z_score <  1.5 ~ 'Estresse elevado',
-  TRUE           ~ 'Estresse crítico'
-)
-```
+| z-score | Faixa |
+|---|---|
+| menor que -1,5 | Muito baixo |
+| de -1,5 a menos de -0,5 | Baixo |
+| de -0,5 a menos de 0,5 | Normal |
+| de 0,5 a menos de 1,5 | Elevado |
+| 1,5 ou mais | Crítico |
 
 ### Produto final
 
@@ -128,10 +175,13 @@ O output, para além dos gráficos, é um CSV chamado `iepb_final.csv`, que cont
 | `iepb_r_zm` | IEPB - Risco Social (componente do `iepb_peso_arb_zm`) | *Coluna relevante* |
 | `iepb_percentil_zm` | Percentil empírico de `iepb_peso_arb_zm` em relação à janela móvel de NN meses | -- |
 | `iepb_faixa_zm` | Faixa do z-score `iepb_peso_arb_zm` em relação à janela móvel de NN meses | *Coluna relevante* |
+| ——————— | **GRUPO D:** qualidade do dado | ——————— |
+| `pct_estimado` | % dos indicadores do índice sem dado observado no mês (interpolados ou projetados) | *Coluna relevante* |
 
 Para uso final, recomendam-se os indicadores abaixo:
 - O indicador de janela completa (`iepb_peso_arb`) narra a situação observada em relação a todo o período coberto, comparando períodos entre si de forma absoluta.
 - O indicador de janela móvel (`iepb_peso_arb_zm`) narra a situação percebida comparando conjuntura relevante, dando mais ênfase a momentos críticos conjunturais.
+- A coluna `pct_estimado`, para saber quanto do mês é estimativa antes de tirar conclusões dele.
 - Os respectivos sub-indicadores (`iepb_r`, `iepb_p`, `iepb_r_zm` e `iepb_p_zm`) que facilitam a avaliação conjuntural conjunta das duas áreas socioeconômicas.
 - Os resultados por faixa (`iepb_faixa` e `iepb_faixa_zm`) que permitem observar a percepção categórica do nível de estresse percebido em cada safra.
 
@@ -139,14 +189,27 @@ Sugere-se a utilização conjunta dos indicadores de janela completa e de janela
 
 **Importante:** Por *default*, a janela móvel tem tamanho de 30 meses. Este valor pode ser alterado no campo `janela_movel_meses` do arquivo `config/pipeline.yml`, para refletir a análise de janela desejada; recomenda-se utilizar janelas de no mínimo 24 e no máximo 36 meses, para capturar efeitos conjunturais se propagando e dissipando no médio-prazo. Valores muito baixos deixam a janela mais cega se ocorrerem eventos de maior duração, enquanto valores muito altos deixam a janela mais próxima do indicador global.
 
+### Revisão de meses já publicados
+
+O índice histórico é padronizado sobre toda a série, então **cada mês novo altera um pouco os anteriores**. Por isso cada edição diferente é guardada em `data/edicoes/`, e o relatório de cada execução mostra o tamanho da revisão. Ao citar um valor, informe a data da edição. A janela móvel é bem menos sujeita a isso.
+
 ---
 
 ## Validação externa
 
 Feita em `10_validacao.R`, separado de `11_visualizacao.R`.
 
-- **Validação convergente**: correlação com **IBC-Br** (BCB, série 24363): `cor ≈ 0,58`. CCF mostra pico de antecipação em **lag -3** (IEPB antecipa o IBC-Br em ~3 meses) de forma consistente entre rodadas.
-- **Validação discriminante**: correlação com **ICC invertido** (FGV, série 4393, polaridade invertida para avaliar "estresse"): `cor ≈ -0,26`. Padrão mais achatado (sem pico destacado de lag), mas direção consistente — o IEPB é independente do sentimento subjetivo do consumidor, como esperado de um índice baseado em dado administrativo, não em pesquisa de opinião.
+Um índice de estresse deveria se mover **contra** a atividade econômica e **junto** com o pessimismo do consumidor. Correlações até 2026-10:
+
+| Comparador | Esperado | Histórico | Janela móvel |
+|---|---|---|---|
+| **IBC-Br**, nível (BCB, série 24363) | negativo | 0,30 | -0,18 |
+| **IBC-Br**, variação em 12 meses | negativo | 0,29 | -0,11 |
+| **ICC invertido** (Fecomercio-SP, BCB série 4393) | positivo | -0,10 | **0,37** |
+
+- **Janela móvel**: tem os sinais esperados, embora as correlações sejam fracas a moderadas. É a versão mais indicada para leituras de conjuntura.
+- **Índice histórico**: os sinais são contrários ao esperado. Ele não deve ser apresentado como validado por esses comparadores; seu uso é comparar a magnitude do estresse entre períodos.
+- **Antecipação**: a correlação cruzada com o IBC-Br não tem pico definido entre -12 e +12 meses, então não há evidência de que o IEPB antecipe a atividade econômica.
 
 ---
 
@@ -166,8 +229,12 @@ IEPB/
 │   └── library/                    # NÃO versionado
 ├── config/
 │   ├── pipeline.yml                # interface de parametrização do pipeline
-│   ├── beps_catalogo.csv           # catálogo manual de links do BEPS (Previdência) para 03_beneficios.R
-│   ├── indeferidos_catalogo.csv    # catálogo manual de links de benefícios indeferidos INSS (Previdência) para 03_beneficios.R
+│   ├── indicadores.csv             # cadastro das séries: área, fonte, código, transformação, polaridade, uso na PCA, defasagem normal
+│   ├── areas.csv                   # peso oficial e bloco (P/R) de cada área
+│   ├── beps_catalogo.csv           # links do BEPS (Previdência), atualizado automaticamente
+│   ├── indeferidos_catalogo.csv    # links de benefícios indeferidos (INSS), atualizado automaticamente
+│   ├── pendentes_catalogo.csv      # links de requerimentos pendentes (INSS), atualizado automaticamente
+│   ├── excecoes_dados.csv          # meses com problema na fonte, tratados como faltantes no 08 (série, período, motivo)
 │   └── icsap_cids.csv              # CIDs de causas evitáveis (ICSAP) para 04_saude.R
 ├── data/
 │   ├── raw/                        # NÃO versionado: contém CSVs brutos + cache .rds por script
@@ -177,17 +244,22 @@ IEPB/
 │   │       ├── 04_saude/
 │   │       ├── 05_trabalho/
 │   │       ├── 06_servicos/
-│   │       └── 07_custos/
+│   │       ├── 07_custos/
+│   │       └── 10_validacao/       # última coleta dos comparadores (ICC e IBC-Br)
+│   ├── edicoes/                    # versionado: uma cópia do iepb_final.csv a cada edição diferente da anterior
 │   └── processed/                  # versionado: CSVs finais (iepb_final.csv, etc.) para análise de resultados
 ├── R/
-│   ├── 00_rodar_pipeline.R         # único arquivo que precisa ser aberto para execução do pipeline
+│   ├── rodar_pipeline.R            # único arquivo que precisa ser aberto para execução do pipeline
 │   ├── orquestrador/
 │   │   └── 00_orquestrador.R       # toda a lógica interna do pipeline
+│   ├── comum/                      # funções compartilhadas: comum.R, catalogos.R, relatorio.R
 │   ├── coleta/                     # scripts 01-07: coleta de dados, preparação de arquivos CSVs brutos
 │   └── processamento/              # scripts 08-11: tratamento de dados, normalização, testagem e visualização
 ├── output/
 │   └── figuras/                    # NÃO versionado: PNGs recriados a cada execução
-├── logs/                           # NÃO versionado: um .log por script, por execução
+├── tests/
+│   └── rodar_testes.R              # testes automáticos (sem internet e sem alterar dados)
+├── logs/                           # NÃO versionado: uma pasta por execução, com relatorio.md e um .log por script
 └── tools/
     └── 7za.exe                     # NÃO versionado: dependência externa documentada abaixo
 ```
@@ -207,9 +279,9 @@ Diferente dos outros 6 scripts de coleta, `01_credito.R` não tem `DIR_CACHE`. O
 | `01_credito.R` | credito | BCB (SGS, via `rbcb`) |
 | `02_inadimplencia.R` | inadimplencia | BCB + SCR.data (dados-base desde 2012-06) |
 | `03_beneficios.R` | beneficios_sociais | BEPS (Boletim Estatístico da Previdência Social), Bolsa Família/Auxílio Brasil e CadÚnico (SAGI/MDS), BPC (scraping HTML), Requerimentos Pendentes e Benefícios Indeferidos (INSS) |
-| `04_saude.R` | saude | SIH (internações, DataSUS, por UF/mês), SINASC (nascimentos, DataSUS, por UF/ano), SIM (óbitos, DataSUS, por UF/ano) |
+| `04_saude.R` | saude | SIH (internações, DataSUS, por UF/mês), SINASC (nascimentos) e SIM (óbitos), bases nacionais por ano |
 | `05_trabalho.R` | trabalho_informalidade | CAGED (antigo e novo layout), MEI (scraping), PNAD Contínua (SIDRA, com expansão histórica via PME 2003-2015) |
-| `06_servicos.R` | energia_combustiveis | ANEEL (inadimplência de energia), ANP (preço de GLP-13) |
+| `06_servicos.R` | energia_combustiveis | ANEEL (inadimplência e suspensões de energia), ANP (preço de GLP-13) |
 | `07_precos.R` | custo_vida | DIEESE (cesta básica por cidade, salário mínimo), IBGE/SIDRA (INPC-aluguel) |
 
 Todos os 7 scripts compartilham o mesmo padrão inicial
@@ -218,38 +290,56 @@ Todos os 7 scripts compartilham o mesmo padrão inicial
 DATA_INICIO <- Sys.getenv('IEPB_DATA_INICIO', unset = '<data padrão de cada script>')
 ```
 
-e terminam com `merge_e_gravar(dados_novos, ARQUIVO_SAIDA)` em vez de `write_csv()` direto. Foi desenvolvida a função `merge_e_gravar`, que funde por chave (`data`, `area`, `serie`) com o CSV existente, preservando o histórico fora do período reprocessado (ver histórico de bugs, "sobrescrita vs. merge").
+e terminam com `merge_e_gravar(dados_novos, ARQUIVO_SAIDA)` e `encerrar_coleta(ARQUIVO_SAIDA)` em vez de `write_csv()` direto. `merge_e_gravar` funde por chave (`data`, `area`, `serie`) com o CSV existente, preserva o histórico fora do período reprocessado e recusa séries fora do cadastro ou meses repetidos. `encerrar_coleta` confere se alguma série ficou mais atrasada do que o normal da fonte; se ficou, o script termina como **PARCIAL**, em vez de OK.
 
 ### Fase 2 - processamento (08-11): sempre roda, estritamente sequencial e bloqueante
 
 | Script | Função |
 |---|---|
-| `08_normalizacao.R` | Lê os 7 CSVs brutos, remove safras com dados excepcionais, aplica transformações (nível/YoY), imputa meses faltantes via SARIMA, grava `indicadores_normalizados.csv` |
-| `09_indicador.R` | PCA por área, combinação em índice (peso igual/arbitrário/meta-PCA), decomposição P/R, percentil empírico e faixas, grava `iepb_final.csv` e diagnósticos |
+| `08_normalizacao.R` | Lê os 7 CSVs brutos, anula os meses listados em `config/excecoes_dados.csv`, preenche lacunas internas (interpolação com sazonalidade) e meses finais (SARIMA), aplica transformações (nível/YoY), grava `indicadores_normalizados.csv` |
+| `09_indicador.R` | Score por área (média simples) e PCA de diagnóstico, combinação em índice (peso igual/arbitrário/meta-PCA), decomposição P/R, percentil empírico e faixas, grava `iepb_final.csv` e diagnósticos |
 | `10_validacao.R` | Busca ICC/IBC-Br (BCB), calcula correlações e CCF, grava `iepb_validacao_mensal.csv` |
 | `11_visualizacao.R` | Lê os CSVs de `09`/`10`, gera as figuras de análise do indicador em `output/figuras/` |
 
 ### O orquestrador - por que existe?
 
-Automatiza um conjunto de regras que, sem ele, dependeriam inteiramente da memória de quem opera o pipeline. Por exemplo, `04_saude.R` não pode processar um ano além do que sua defasagem permite sem quebrar; os catálogos manuais em `config/` ficam silenciosamente incompletos se não forem atualizados; a saúde tem defasagem de até 2 anos, então "atualizar 2026" de fato exige pedir a partir de 2024; rodar os 11 scripts na mesma sessão R quebraria por colisão de nomes de variável.
+Automatiza um conjunto de regras que, sem ele, dependeriam inteiramente da memória de quem opera o pipeline. Por exemplo, na virada do ano os últimos meses do ano anterior ainda estão sendo publicados e precisam continuar sendo buscados; um cache só pode ser descartado depois que o novo chegou; rodar os 11 scripts na mesma sessão R quebraria por colisão de nomes de variável.
 
 #### Decisões de arquitetura
 
 - **Cada script roda como subprocesso `Rscript` isolado** (`system2()`), não via `source()` na mesma sessão, pois, praticamente, todo script reutiliza os mesmos nomes de variável (`DIR_CACHE`, `ARQUIVO_SAIDA`, `dados_raw`, etc.) que colidiriam se compartilhassem ambiente.
 - **Fase 1 (coleta) é não-bloqueante entre scripts**: uma falha em `04` não impede que `01-03, 05-07` continuem, porque são independentes entre si.
 - **Fase 2 (processamento) é sequencial e bloqueante**: falha em qualquer etapa interrompe tudo, porque `09` depende do `08`, `10` depende do `09`, etc.
-- **Logs individuais por script**, com timestamp e duração, gravados em `logs/`.
+- **Falhas visíveis**: cada script termina como OK, PARCIAL (alguma série em atraso) ou FALHA.
+- **Uma pasta de logs por execução**, com um `.log` por script e um `relatorio.md`: resultado do último mês, mudança em relação à edição anterior, séries em atraso e situação dos catálogos.
+- **Edições guardadas**: como o índice histórico é repadronizado a cada mês, valores passados mudam. Cada edição diferente fica em `data/edicoes/`.
 - **Separação YAML (configuração) / lógica (código)**: o usuário comum só edita `config/pipeline.yml`; a lógica interna vive em `R/orquestrador/00_orquestrador.R`, carregada num **ambiente oculto** (via `new.env()` + `source(..., local = ...)` + `attach()`) para não poluir visualmente o Global Environment do RStudio.
 
 #### Funções principais de `00_orquestrador.R`
 
 - `filtrar_anos_validos(anos)`: descarta anos no futuro de qualquer lista de anos recebida (usado tanto por `limpar_cache_revisao` quanto por `calcular_data_reprocessamento_efetiva`, para que os dois nunca discordem sobre o que é válido).
-- `verificar_configs(limite_dias)`: confere a idade dos 3 catálogos manuais; alerta e pede confirmação interativa se estiverem desatualizados.
-- `limpar_cache_revisao(anos_validos)`: varre todas as subpastas de `data/raw/input/` e apaga qualquer `.rds` cujo nome contenha um dos anos (regex com bordas, para não confundir "2024" com parte de um número maior).
+- `atualizar_catalogos(dir_config)` (em `R/comum/catalogos.R`): procura links novos do BEPS e do INSS e atualiza os catálogos.
+- `resolver_anos(anos)`: traduz o `0` do YAML para o(s) ano(s) corrente(s).
+- `limpar_cache_revisao(anos_validos)`: varre todas as subpastas de `data/raw/input/` e separa (renomeia para `.rds.revisao`) qualquer `.rds` cujo nome contenha um dos anos (aceita `2024`, `202405` e `2024_02`, sem confundir com parte de um número maior).
+- `restaurar_cache_revisao()`: depois da coleta, descarta os caches separados que foram refeitos e devolve ao lugar os que a nova busca não conseguiu substituir.
 - `calcular_data_reprocessamento_efetiva(data_config, anos_validos)`: deriva o piso efetivo de reprocessamento como o menor entre a data configurada e `1º de janeiro do menor ano em anos_revisar`. Isto evita que o cache seja apagado sem que o laço de busca volte a cobri-lo.
-- `rodar_script(caminho, parar_se_falhar)`: dispara um script como subprocesso, capturando log e código de saída.
+- `rodar_script(caminho, dir_log, parar_se_falhar)`: dispara um script como subprocesso, com o mesmo R da sessão, e devolve OK, PARCIAL ou FALHA.
+- `guardar_edicao()` e `escrever_relatorio()` (em `R/comum/relatorio.R`): guardam a edição e escrevem o relatório.
 - `mostrar_configuracao(cfg)`: imprime a configuração ativa no console antes de rodar, para conferência sem precisar abrir o YAML.
 - `executar_pipeline(cfg)`: orquestra as duas fases, na ordem correta.
+
+### Catálogos de links (BEPS e INSS)
+
+Os endereços desses arquivos variam muito, então o pipeline não tenta adivinhá-los: lê a lista publicada pela própria fonte (a API do portal de dados abertos do INSS e as páginas do BEPS) no início de cada coleta.
+
+- Meses novos entram com `origem = auto`. Se a fonte troca o arquivo de um mês, o link é atualizado e o cache daquele mês é refeito.
+- Para corrigir um link à mão, edite o CSV e ponha `origem = manual`: ele não será sobrescrito.
+- Nenhuma linha é apagada. Se a fonte estiver fora do ar, vale o catálogo salvo.
+- O log e o relatório avisam sobre meses sem link, links repetidos e itens do INSS cujo título não bate com o arquivo.
+
+### Testes
+
+`source("tests/rodar_testes.R")` confere o cadastro, a gravação, o cache, os catálogos e as regras sobre os dados. Rode depois de qualquer mudança no código ou em `config/`.
 
 ---
 
@@ -262,15 +352,16 @@ default:
   rodar_coleta: true
 
   # A partir de que ano os dados devem ser comparados para eventual substituicao?
-  # 0 = ano corrente
+  # 0 = ano corrente (de janeiro a junho, inclui tambem o ano anterior)
   ano_reprocessamento: 0
 
   # Que anos precisam ser apagados e refeitos por inteiro, mesmo com cache valido?
   # Colocar todos os anos necessários em uma lista. [0] = ano corrente
+  # (de janeiro a junho, o 0 inclui tambem o ano anterior, que ainda recebe dados atrasados)
   anos_revisar: [0]
 
-  # Quantos dias desde a última atualizacao dos CSV de configuracao para que sejam aceitos sem revisar?
-  limite_dias_config: 7
+  # Procurar links novos do BEPS e do INSS antes da coleta e atualizar os catalogos em config/?
+  atualizar_catalogos: true
 
   # Quantos dias os caches dos grupos 05, 06 e 07 podem ser reaproveitado sem nova busca?
   # 0 = desativa esse cache por completo
@@ -279,23 +370,31 @@ default:
   # Qual o tamanho da janela movel (em meses) usada para o z-score "recente"?
   # Recomenda-se entre 24 e 36 meses
   janela_movel_meses: 30
+
+  # Como resumir os indicadores de cada area no indice historico?
+  # media = media simples (mesma regra da janela movel) | pca = primeiro componente principal
+  metodo_area: media
+
+  # Que fracao minima das series precisa ter dado observado para um mes entrar no indice?
+  # Meses finais abaixo disso ficam de fora, em vez de serem quase todos estimados
+  cobertura_minima: 0.7
 ```
 
 ### Convenção de valores
 
 - Um ano específico (ex.: `2024`) refere-se literalmente àquele ano.
-- **`0`** (para `ano_reprocessamento`) e **`[0]`** (para `anos_revisar`) são resolvidos como o ano corrente **no momento da execução**. Isto permite uma rotina recorrente (mensal, por exemplo) sem precisar editar o YAML a cada virada de ano.
-- **`~`** (para `ano_reprocessamento`) e **`[]`** (para `anos_revisar`) significam "nenhum". Isto não tem efeito sobre a coleta, fazendo com que tudo seja coletado, desde a data inicial existente em cada script de `01` a `07`.
+- **`0`** (para `ano_reprocessamento`) e **`[0]`** (para `anos_revisar`) são resolvidos como o ano corrente **no momento da execução**. De janeiro a junho, incluem também o ano anterior, porque os últimos meses dele ainda estão sendo publicados. Isto permite uma rotina recorrente (mensal, por exemplo) sem precisar editar o YAML a cada virada de ano.
+- **`~`** (para `ano_reprocessamento`) e **`[]`** (para `anos_revisar`) significam "nenhum". Nenhum recorte é aplicado: tudo é coletado, desde a data inicial existente em cada script de `01` a `07`.
 
 ### Distinção conceitual entre `ano_reprocessamento` e `anos_revisar`
 
 - **`ano_reprocessamento`** é um **piso de busca**: "a partir de quando devo procurar". Não apaga nada: para fontes com cache já bem-sucedido, o cache continua sendo usado (exceto para o ano corrente, que algumas fontes sempre rebuscam por regra própria). Serve principalmente para **preencher lacunas**.
-- **`anos_revisar`** é uma lista de anos em que **não se confia** no que já está guardado: apaga o `.rds` correspondente e força rebusca real, mesmo do que já tinha dado certo antes. É a única ferramenta que captura revisão retroativa silenciosa de uma fonte externa.
+- **`anos_revisar`** é uma lista de anos em que **não se confia** no que já está guardado: separa o `.rds` correspondente e força rebusca real, mesmo do que já tinha dado certo antes. Se a nova busca falhar, o cache anterior volta ao lugar. É a única ferramenta que captura revisão retroativa silenciosa de uma fonte externa.
 - **Composição**: como o piso efetivo de `ano_reprocessamento` é sempre puxado para baixo pelo menor valor em `anos_revisar`, configurar `anos_revisar` com um ano isolado e distante (ex.: `[2019]`) amplia a janela de busca de **todas** as fontes que respeitam `data_reprocessamento` até hoje. Isto é inofensivo para fontes com cache (os anos intermediários já estão salvos), mas gera rebusca real nas poucas fontes sem cache algum (a API do BCB).
 
-### Lembrete automático de defasagem de saúde
+### Defasagem dos dados de saúde
 
-Se a data efetiva de reprocessamento ficar a menos de 2 anos do presente, o orquestrador imprime um aviso: SIH tem defasagem de ~3 meses, SINASC e SIM de ~2 anos calendários (em 2026, temos dados até 12/2024). Pedir "só o ano corrente" faz SINASC/SIM não processarem **nada** daquele ano (proteção contra sequência invertida, ver histórico de bugs) — para capturar revisões recentes em saúde, a configuração precisa cobrir pelo menos `ano_atual - 2`.
+O SIH (internações) sai com cerca de 3 meses de atraso; SINASC e SIM (nascimentos e óbitos), com um ano ou mais. Não é preciso ajustar o `pipeline.yml` para isso: o `04_saude.R` sempre busca os anos que ainda faltam e, quando o cache tem mais de 90 dias, baixa de novo os dois mais recentes, porque o DataSUS publica primeiro uma versão preliminar.
 
 ---
 
@@ -311,7 +410,7 @@ ano_reprocessamento: 0
 anos_revisar: [0]
 ```
 
-Abra `R/00_rodar_pipeline.R` e execute. A configuração ativa é impressa no console antes de qualquer coisa rodar, para conferência.
+Abra `R/rodar_pipeline.R` e execute. A configuração ativa é impressa no console antes de qualquer coisa rodar, para conferência.
 
 ### Primeira execução (bootstrap: sem CSVs prévios)
 
@@ -323,19 +422,20 @@ ano_reprocessamento: ~
 anos_revisar: []
 ```
 
-Isso faz cada uma das 7 fontes buscar seu histórico completo desde a origem (2003 a 2012, dependendo da fonte), não apenas o ano corrente. **Esperado: execução de várias horas**, sobretudo em `04_saude.R` (dados por UF/mês desde 2008) e `05_trabalho.R` (CAGED/MEI mensal desde 2007-2009). Como a coleta é não-bloqueante entre fontes, falhas pontuais de rede em meses específicos não interrompem o processo. Verifique os logs depois e reexecute se necessário.
+Isso faz cada uma das 7 fontes buscar seu histórico completo desde a origem (2003 a 2012, dependendo da fonte), não apenas o ano corrente. **Esperado: execução de várias horas**, sobretudo em `04_saude.R` (dados por UF/mês desde 2008) e `05_trabalho.R` (CAGED/MEI mensal desde 2007-2009). Como a coleta é não-bloqueante entre fontes, falhas pontuais de rede em meses específicos não interrompem o processo. Verifique o relatório depois e reexecute se necessário: só o que faltou é baixado de novo.
+
+Alguns boletins antigos do BEPS têm nomes sem data, que não podem ser descobertos sozinhos. Por isso, mantenha o `beps_catalogo.csv` que acompanha o projeto.
 
 **Após o bootstrap, volte para a configuração de manutenção/uso mensal acima.** Deixar `~`/`[]` permanentemente faz toda execução futura reprocessar décadas de histórico desnecessariamente — inofensivo para fontes com cache, mas desperdício real de rede para as que não têm (ex.: `01_credito.R`).
 
 ### O que o console mostra, em ordem
 
 1. Configuração ativa (via `mostrar_configuracao()`)
-2. `[CONFIG]`: idade dos 3 catálogos manuais (pode pedir confirmação)
-3. `[ANOS_REVISAR]`: quantos arquivos de cache foram removidos, por pasta
+2. `[CATALOGOS]`: links novos, alterados e meses sem link
+3. `[ANOS_REVISAR]`: quantos arquivos de cache serão refeitos, por pasta
 4. `[REPROCESSAMENTO]`: período efetivo de busca, e se foi ajustado por `anos_revisar`
-5. `[LEMBRETE]`: se aplicável, aviso sobre defasagem de saúde
-6. Um bloco por script (01 a 11), com horário de início e duração (em min.)
-7. `[PIPELINE COMPLETO]`: duração total da Fase 2, caminho dos logs
+5. Um bloco por script (01 a 11), com horário de início e duração (em min.)
+6. `[PIPELINE COMPLETO]`: duração total e pasta do relatório e dos logs
 
 ---
 
@@ -345,15 +445,24 @@ Isso faz cada uma das 7 fontes buscar seu histórico completo desde a origem (20
 
 ```
 archive, base64enc, config, data.table, dplyr, forecast, furrr, future, ggplot2, here, httr2, lubridate,
-microdatasus, patchwork, pdftools, purrr, rbcb, readr, readxl, remotes, rvest, sidrar, tidyr, zoo
+patchwork, pdftools, purrr, rbcb, readr, readxl, rvest, scales, sidrar, tidyr, zoo
 ```
 
 ### Pacotes do GitHub
 
-- `microdatasus` (`rfsaldanha/microdatasus`)
-- `read.dbc` (`danicat/read.dbc`): dependência transitiva do `microdatasus`
+- `read.dbc` (`danicat/read.dbc`): leitura dos arquivos `.dbc` do DataSUS em `04_saude.R`
 
 Isso exige um `GITHUB_PAT` válido no ambiente para instalar/atualizar. Se aparecer erro `HTTP 401 Bad credentials`, o token expirou ou foi revogado. Neste caso, é preciso gerar um novo em GitHub → Settings → Developer settings → Personal access tokens, e preferencialmente configurá-lo via `gitcreds::gitcreds_set()` em vez de deixá-lo solto em `GITHUB_PAT` no `.Renviron`.
+
+### Acesso por FTP
+
+O CAGED só é distribuído por FTP (`ftp.mtps.gov.br`, porta 21), e algumas redes bloqueiam essa porta. Se o `05_trabalho.R` terminar como PARCIAL com "arquivo principal (CAGEDMOV) nao baixado", teste no PowerShell:
+
+```powershell
+Test-NetConnection ftp.mtps.gov.br -Port 21
+```
+
+Se `TcpTestSucceeded` for `False`, tente outra rede. O DataSUS também usa FTP, mas apenas como reserva de um espelho por HTTPS.
 
 ### Dependência externa de software
 
@@ -368,7 +477,7 @@ Isso exige um `GITHUB_PAT` válido no ambiente para instalar/atualizar. Se apare
 
 Este projeto foi desenvolvido em colaboração extensiva com grandes modelos de linguagem (LLMs) da Anthropic (entre 17/05/2026 e 30/06/2026, **Claude Sonnet 4.6** e, a partir de 01/07/2026, **Claude Sonnet 5**) ao longo de múltiplas sessões de trabalho. Esta seção documenta essa colaboração seguindo os princípios de divulgação adotados por órgãos como ICMJE, COPE e WAME: identificação da ferramenta e versão, descrição de como e em que extensão foi usada, e reafirmação de que a responsabilidade final pelo conteúdo é exclusivamente do autor. 
 
-As duas versões do LLM da Anthropic foram utilizadas conforme descrito a seguir:
+As versões do LLM da Anthropic foram utilizadas conforme descrito a seguir:
 - **Claude Sonnet 4.6**:
   - Sessões iniciais de reflexão teórica sobre indicadores;
   - Levantamento de áreas potenciais;
@@ -382,10 +491,42 @@ As duas versões do LLM da Anthropic foram utilizadas conforme descrito a seguir
   - Investigação de bugs na homologação;
   - Preparação de arquivo `yml` e ambiente `renv`;
   - Preparação (a partir de todo o histórico) deste ReadMe.
+- **Claude Opus 5.6** (via Claude Code, em 22/12/2026):
+  - Auditoria dos códigos, dados e resultados;
+  - Correção dos erros listados no histórico de correções;
+  - Reorganização em funções comuns, cadastro de indicadores e testes automáticos;
+  - Automação dos catálogos de links e do relatório de execução;
+  - Medição de alternativas metodológicas, com decisão do autor;
+  - Revisão deste ReadMe.
 
 O desenho de todos os códigos passou por etapas sequenciais de construção entre o autor e a GenAI. Cada versão de código desenvolvida pela GenAI passou por testagem e validação crítica (a nível de linha) do autor. Cada questão e crítica levou ao desenvolvimento das estratégias de construção do indicador final, bem como suas análises e interpretações visuais.
 
 O autor mantém responsabilidade integral pela exatidão, integridade e originalidade deste trabalho, incluindo todo o código, resultados e interpretações apresentados. Nenhum conteúdo gerado por IA foi utilizado como fonte primária de dado ou citação sem verificação independente por parte do autor. Conforme as diretrizes de publicação vigentes (ICMJE, COPE), a ferramenta de IA aqui descrita não é listada como autora deste produto.
+
+---
+
+## Histórico de correções
+
+### Revisão de 12/2026
+
+**Erros que alteravam o índice**
+
+| Onde | Problema | Correção |
+|---|---|---|
+| `01` | Juros do cartão rotativo eram de pessoa **jurídica** (SGS 22019) | Série de pessoa física (SGS 22022) |
+| `04` | 41 dos 161 CIDs de causas evitáveis tinham ponto (`J18.1`) e nunca casavam com o DataSUS (`J181`). Subestimava em cerca de 20% as internações e 15% a mortalidade infantil evitável | CIDs normalizados, internações recontadas desde 2008 |
+| `08` | Nomes digitados errado (`evitageis`) deixavam duas séries em nível, em vez de variação anual | Regras no cadastro; nome inexistente interrompe a execução |
+| `08`/`09` | Seis meses sumiam do índice, e médias móveis tratavam os vizinhos como consecutivos | Lacunas preenchidas; buraco interrompe a execução |
+| `05`/`08` | Dez meses do CAGED (2008 a 2014) vinham de downloads cortados no meio, aceitos como completos, e o `08` excluía o mês errado (12 meses depois) | Arquivos baixados de novo e recontados; download incompleto conta como falha, e o `05` detecta e refaz meses truncados |
+| `03` | Links trocados no catálogo do BEPS em 2007-12, 2012-07 e 2013-07 | Links corrigidos; repetição passa a gerar aviso |
+| `06` | Entrada de distribuidoras parecia aumento de cortes e queda da inadimplência; meses finais incompletos pareciam queda; uma taxa de 991% passava sem filtro | Séries encadeadas; meses incompletos e taxas acima de 100% descartados |
+| `05` | Mês do CAGED podia ser gravado só com o arquivo complementar | Exige os dois arquivos |
+
+**Mudanças de método, por decisão do autor**: média simples no lugar da PCA por área; P e R com os pesos oficiais; interpolação dos cortes de energia na pandemia e do valor do Bolsa Família durante o Auxílio Emergencial; suspensões e inadimplência de energia comparadas entre as mesmas distribuidoras.
+
+**Nomes corrigidos**: `consignado_inss_concessoes` passou a `consignado_inss_saldo` (a série é de saldo), e `cheques_sem_fundo_quantidade`, a `inadimplencia_desconto_cheques_pf` (é inadimplência em desconto de cheques). O ICC é da Fecomercio-SP, não da FGV.
+
+**Robustez da coleta**: `anos_revisar` ignorava caches com ano e mês juntos (`mei_202607.rds`); caches salvos durante o ano eram tratados como completos após a virada; o limite de tempo dos downloads não tinha efeito; conexões que caíam não eram refeitas; falhas de uma série não apareciam no resultado.
 
 ---
 

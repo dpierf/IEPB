@@ -17,6 +17,8 @@ library(purrr)
 library(sidrar)
 library(here)
 
+source(here('R', 'comum', 'comum.R'), encoding = 'UTF-8')
+
 DATA_INICIO   <- Sys.getenv('IEPB_DATA_INICIO', unset = '2003-01-01')
 DATA_FIM      <- as.Date(format(Sys.Date(), '%Y-%m-%d'))
 ARQUIVO_SAIDA <- here('data', 'raw', 'raw_grupo7_custos.csv')
@@ -34,43 +36,6 @@ limpar_valor_br <- function(x) {
   x <- gsub(',', '.', x)
   as.numeric(x)
 }
-
-# Faz merge com o CSV existente por chave (data, area, serie), substituindo
-# apenas o período reprocessado — preserva o histórico fora desse período.
-merge_e_gravar <- function(dados_novos, arquivo_saida) {
-  if (!file.exists(arquivo_saida)) {
-    write_csv(dados_novos, arquivo_saida)
-    message('[GRAVACAO] Arquivo novo criado: ', nrow(dados_novos), ' linhas')
-    return(invisible(dados_novos))
-  }
-  
-  dados_antigos <- read_csv(arquivo_saida, show_col_types = FALSE)
-  
-  chave_nova <- dados_novos |> distinct(data, area, serie)
-  
-  dados_antigos_filtrados <- dados_antigos |>
-    anti_join(chave_nova, by = c('data', 'area', 'serie'))
-  
-  dados_final <- bind_rows(dados_antigos_filtrados, dados_novos) |>
-    arrange(area, serie, data)
-  
-  write_csv(dados_final, arquivo_saida)
-  message(
-    '[GRAVACAO] Merge concluido: ', nrow(dados_antigos_filtrados), ' linhas preservadas + ',
-    nrow(dados_novos), ' linhas novas/atualizadas = ', nrow(dados_final), ' linhas totais'
-  )
-  invisible(dados_final)
-}
-
-# Reaproveita um cache .rds só se ainda estiver dentro da validade (idade);
-# caso contrário, retorna NULL para forçar nova busca.
-ler_cache_se_valido <- function(cache_path, dias_validade = DIAS_VALIDADE_CACHE) {
-  if (!file.exists(cache_path)) return(NULL)
-  idade_dias <- as.numeric(difftime(Sys.time(), file.info(cache_path)$mtime, units = 'days'))
-  if (idade_dias <= dias_validade) return(readRDS(cache_path))
-  NULL
-}
-
 
 # BLOCO 1: DIEESE ==============================================================
 
@@ -136,32 +101,25 @@ coletar_cesta_basica <- function() {
   data_final_fmt   <- format(DATA_FIM, '%m%Y')
   
   resultados <- purrr::imap(CODIGOS_CIDADES_DIEESE, function(codigo, cidade) {
-    cache_path <- file.path(DIR_CACHE, paste0('dieese_cesta_', codigo, '.rds'))
-    cache_valido <- ler_cache_se_valido(cache_path)
-    if (!is.null(cache_valido)) return(cache_valido)
-    
-    message('[DIEESE] Cesta básica — ', cidade, '...')
-    Sys.sleep(1)  # espacamento preventivo entre cidades (mesmo dominio, 26 requisicoes seguidas)
-    
-    resultado <- tryCatch(
-      {
-        tabela <- consultar_dieese_cesta(codigo, data_inicial_fmt, data_final_fmt)
-        processar_tabela_dieese(tabela, cidade)
+    buscar_com_cache(
+      file.path(DIR_CACHE, paste0('dieese_cesta_', codigo, '.rds')),
+      buscar = function() {
+        message('[DIEESE] Cesta básica: ', cidade, '...')
+        Sys.sleep(1)  # espacamento entre cidades (mesmo dominio, 27 requisicoes seguidas)
+        processar_tabela_dieese(consultar_dieese_cesta(codigo, data_inicial_fmt, data_final_fmt), cidade)
       },
-      error = function(e) {
-        warning('[AVISO] DIEESE cesta — ', cidade, ': ', conditionMessage(e))
-        NULL
-      }
+      dias_validade = DIAS_VALIDADE_CACHE,
+      etapa         = paste('DIEESE cesta', cidade)
     )
-    
-    if (!is.null(resultado)) saveRDS(resultado, cache_path)
-    resultado
   })
   
   bind_rows(compact(resultados))
 }
 
-dados_cesta <- coletar_cesta_basica() |>
+dados_cesta <- bind_rows(
+  tibble(data = as.Date(character()), valor = double()),
+  coletar_cesta_basica()
+) |>
   group_by(data) |>
   summarise(
     cesta_media  = mean(valor, na.rm = TRUE),
@@ -182,13 +140,6 @@ MESES_PT <- c(
 )
 
 coletar_salario_minimo <- function() {
-  cache_path <- file.path(DIR_CACHE, 'dieese_salario_minimo.rds')
-  cache_valido <- ler_cache_se_valido(cache_path)
-  if (!is.null(cache_valido)) {
-    message('[DIEESE] Salário mínimo: cache válido')
-    return(cache_valido)
-  }
-  
   message('[DIEESE] Salário mínimo: baixando...')
   
   # Pequena pausa: essa chamada vem logo apos 26 requisicoes seguidas ao
@@ -214,7 +165,7 @@ coletar_salario_minimo <- function() {
   
   names(tabela_raw) <- c('periodo', 'sm_nominal', 'sm_necessario')
   
-  resultado <- tabela_raw |>
+  tabela_raw |>
     mutate(ano = if_else(grepl('^\\d{4}$', periodo), periodo, NA_character_)) |>
     fill(ano, .direction = 'down') |>
     filter(periodo %in% names(MESES_PT)) |>
@@ -226,12 +177,15 @@ coletar_salario_minimo <- function() {
     ) |>
     select(data, sm_nominal, sm_necessario) |>
     arrange(data)
-  
-  saveRDS(resultado, cache_path)
-  resultado
 }
 
-dados_sm <- coletar_salario_minimo()
+dados_sm <- buscar_com_cache(
+  file.path(DIR_CACHE, 'dieese_salario_minimo.rds'),
+  buscar        = coletar_salario_minimo,
+  dias_validade = DIAS_VALIDADE_CACHE,
+  etapa         = 'DIEESE salario minimo',
+  padrao        = tibble(data = as.Date(character()), sm_nominal = double(), sm_necessario = double())
+)
 
 
 # BLOCO 2: INPC/IBGE ===========================================================
@@ -259,19 +213,15 @@ coletar_aluguel_inpc <- function() {
     
     resultado <- tryCatch(
       {
-        dados <- sidrar::get_sidra(
-          x        = info$tabela,
-          variable = VAR_ALUGUEL,
-          period   = info$periodo,
-          category = list(CAT_ALUGUEL),
-          geo      = 'Brazil'
-        )
+        dados <- repetir(\() sidrar::get_sidra(
+          api = paste0('/t/', info$tabela, '/n1/all/v/', VAR_ALUGUEL, '/p/', info$periodo, '/c315/', CAT_ALUGUEL)
+        ))
         saveRDS(dados, cache_path)
         dados
       },
       error = function(e) {
         warning('[AVISO] INPC aluguel tabela ', info$tabela, ': ', conditionMessage(e))
-        NULL
+        if (file.exists(cache_path)) readRDS(cache_path) else NULL
       }
     )
     resultado
@@ -339,3 +289,4 @@ dados_grupo07 <- bind_rows(
 
 dir.create(here('data', 'raw'), showWarnings = FALSE, recursive = TRUE)
 merge_e_gravar(dados_grupo07, ARQUIVO_SAIDA)
+encerrar_coleta(ARQUIVO_SAIDA)

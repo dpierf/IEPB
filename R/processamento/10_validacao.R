@@ -16,7 +16,11 @@ library(tidyr)
 library(purrr)
 library(here)
 
+source(here('R', 'comum', 'comum.R'), encoding = 'UTF-8')
+
 DIR_SAIDA <- here('data', 'processed')
+DIR_CACHE <- here('data', 'raw', 'input', '10_validacao')
+dir.create(DIR_CACHE, showWarnings = FALSE, recursive = TRUE)
 
 
 # --- Carregando os dados ------------------------------------------------------
@@ -35,27 +39,27 @@ message('[IEPB] ', nrow(iepb), ' meses | ', min(iepb$data), ' a ', max(iepb$data
 # --- Preparo dos comparadores -------------------------------------------------
 
 # Coleta de dados
+# (se o BCB estiver fora do ar, usa a última coleta guardada)
 coletar_bcb <- function(serie, nome, data_ini = '2005-01-01') {
-  tryCatch(
-    {
-      dados <- rbcb::get_series(serie, start_date = data_ini) |>
+  dados <- buscar_com_cache(
+    file.path(DIR_CACHE, paste0('sgs_', serie, '.rds')),
+    buscar = function() {
+      rbcb::get_series(serie, start_date = data_ini) |>
         rename(data = date, valor = !!as.character(serie)) |>
         filter(!is.na(valor)) |>
         mutate(data = as.Date(format(data, '%Y-%m-01')))
-      message('[BCB] ', nome, ' (', serie, '): ', nrow(dados), ' obs | ',
-              min(dados$data), ' a ', max(dados$data))
-      dados
     },
-    error = function(e) {
-      warning('[AVISO] BCB serie ', serie, ' (', nome, '): ', conditionMessage(e))
-      tibble(data = as.Date(character()), valor = double())
-    }
+    dias_validade = -1,
+    etapa         = paste0('BCB ', nome, ' (', serie, ')')
   )
+  if (is.null(dados)) stop('[ERRO] ', nome, ' (BCB ', serie, ') indisponivel e sem coleta anterior guardada')
+  message('[BCB] ', nome, ' (', serie, '): ', nrow(dados), ' obs | ', min(dados$data), ' a ', max(dados$data))
+  dados
 }
 
-# ICC: Índice de Confiança do Consumidor (FGV, via BCB)
+# ICC: Índice de Confiança do Consumidor (Fecomercio-SP, via BCB)
 # Polaridade INVERTIDA: icc_estresse = max(icc) - icc (maior = mais estresse)
-dados_icc <- coletar_bcb(4393, 'ICC (FGV)')
+dados_icc <- coletar_bcb(4393, 'ICC (Fecomercio-SP)')
 
 # IBC-Br: proxy mensal de atividade econômica (BCB)
 # Sem inversão de polaridade — comparação direta
@@ -74,7 +78,7 @@ painel <- iepb |>
   left_join(ibcbr, by = 'data') |>
   filter(!is.na(iepb))
 
-write_csv(painel, file.path(DIR_SAIDA, 'iepb_validacao_mensal.csv'))
+gravar_csv(painel, file.path(DIR_SAIDA, 'iepb_validacao_mensal.csv'))
 
 message('\n[Painel mensal] ', nrow(painel), ' meses | ',
         sum(!is.na(painel$iepb_zm)),    ' obs IEPB (zm) | ',

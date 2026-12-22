@@ -1,0 +1,8 @@
+serie,data_inicio,data_fim,motivo
+bolsa_familia_valor,2020-04-01,2020-12-01,Pagamento residual durante o Auxilio Emergencial
+bolsa_familia_valor,2021-04-01,2021-10-01,Pagamento residual durante o Auxilio Emergencial 2021
+energia_suspensoes,2020-04-01,2021-09-01,Cortes proibidos ou restritos na pandemia (efeito de base na variacao anual seguinte)
+mei_variacao_mensal,2018-02-01,2018-02-01,Expurgo de CNPJs MEI
+mei_variacao_mensal,2024-01-01,2024-01-01,Expurgo de CNPJs MEI
+mei_variacao_mensal,2025-01-01,2025-01-01,Expurgo de CNPJs MEI
+mei_variacao_mensal,2026-01-01,2026-01-01,Expurgo de CNPJs MEI

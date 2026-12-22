@@ -19,44 +19,20 @@ library(purrr)
 library(here)
 library(lubridate)
 
+source(here('R', 'comum', 'comum.R'), encoding = 'UTF-8')
+
 DATA_INICIO          <- Sys.getenv('IEPB_DATA_INICIO', unset = '2005-01-01')
 DATA_FIM             <- seq(as.Date(format(Sys.Date(), '%Y-%m-01')), length = 2, by = '-1 month')[2]
 ARQUIVO_SAIDA        <- here('data', 'raw', 'raw_grupo3_beneficios.csv')
 CATALOGO_BEPS        <- here('config', 'beps_catalogo.csv')
 CATALOGO_INDEFERIDOS <- here('config', 'indeferidos_catalogo.csv')
+CATALOGO_PENDENTES   <- here('config', 'pendentes_catalogo.csv')
 
 ANO_INICIO <- as.integer(format(as.Date(DATA_INICIO), '%Y'))
 ANO_FIM    <- as.integer(format(as.Date(DATA_FIM), '%Y'))
 
 DIR_CACHE <- here('data', 'raw', 'input', '03_beneficios')
 dir.create(DIR_CACHE, showWarnings = FALSE, recursive = TRUE)
-
-# Faz merge com o CSV existente por chave (data, area, serie), substituindo
-# apenas o período reprocessado — preserva o histórico fora desse período.
-merge_e_gravar <- function(dados_novos, arquivo_saida) {
-  if (!file.exists(arquivo_saida)) {
-    write_csv(dados_novos, arquivo_saida)
-    message('[GRAVACAO] Arquivo novo criado: ', nrow(dados_novos), ' linhas')
-    return(invisible(dados_novos))
-  }
-  
-  dados_antigos <- read_csv(arquivo_saida, show_col_types = FALSE)
-  
-  chave_nova <- dados_novos |> distinct(data, area, serie)
-  
-  dados_antigos_filtrados <- dados_antigos |>
-    anti_join(chave_nova, by = c('data', 'area', 'serie'))
-  
-  dados_final <- bind_rows(dados_antigos_filtrados, dados_novos) |>
-    arrange(area, serie, data)
-  
-  write_csv(dados_final, arquivo_saida)
-  message(
-    '[GRAVACAO] Merge concluido: ', nrow(dados_antigos_filtrados), ' linhas preservadas + ',
-    nrow(dados_novos), ' linhas novas/atualizadas = ', nrow(dados_final), ' linhas totais'
-  )
-  invisible(dados_final)
-}
 
 
 # --- Utilitários Gerais -------------------------------------------------------
@@ -107,7 +83,7 @@ baixar_arquivo <- function(url, extensao) {
     ) |>
     httr2::req_options(cookiefile = COOKIE_JAR, cookiejar = COOKIE_JAR) |>
     httr2::req_timeout(120) |>
-    httr2::req_retry(max_tries = 3) |>
+    insistir() |>
     httr2::req_perform(path = destino)
   destino
 }
@@ -127,7 +103,7 @@ baixar_csv_url <- function(url) {
     ) |>
     httr2::req_options(cookiefile = COOKIE_JAR, cookiejar = COOKIE_JAR) |>
     httr2::req_timeout(120) |>
-    httr2::req_retry(max_tries = 3) |>
+    insistir() |>
     httr2::req_perform()
   readr::read_csv(I(httr2::resp_body_string(resp)), show_col_types = FALSE)
 }
@@ -465,7 +441,7 @@ coletar_bpc <- function() {
   
   message('[BPC] Coletando série histórica...')
   
-  pagina <- httr2::request('https://aplicacoes.cidadania.gov.br/vis/data3/v.php?vsc=z0jbCH') |>
+  pagina <- httr2::request('https://visdata.mds.gov.br/vis/data3/v.php?vsc=z0jbCH') |>
     httr2::req_user_agent(USER_AGENT_NAVEGADOR) |>
     httr2::req_headers(
       Accept            = 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
@@ -477,7 +453,7 @@ coletar_bpc <- function() {
       `Sec-Fetch-User`  = '?1'
     ) |>
     httr2::req_timeout(60) |>
-    httr2::req_retry(max_tries = 3) |>
+    insistir() |>
     httr2::req_perform() |>
     httr2::resp_body_string() |>
     rvest::read_html()
@@ -516,7 +492,7 @@ coletar_bpc <- function() {
   resultado
 }
 
-dados_bpc <- coletar_bpc()
+dados_bpc <- tentar(coletar_bpc(), 'BPC')
 
 
 # BLOCO 4: Cadastro Único ======================================================
@@ -573,62 +549,47 @@ dados_cadu <- map(seq(ANO_INICIO, ANO_FIM), coletar_cadu_ano) |>
 
 ## --- Helpers -----------------------------------------------------------------
 
-BASE_S3      <- 'https://armazenamento-dadosabertos.s3.sa-east-1.amazonaws.com'
-CAMINHO_S3   <- paste0(
-  'Grupos_de_dados/',
-  'Dados+quantitativos+de+requerimentos+administrativos+',
-  'pendentes+de+an%C3%A1lise'
-)
-
-PREFIXOS_PDA <- c('PDA_2025_2027', 'PDA_2023_2025')
-MIDDLES_PDA <- c('_', '_AC_', '_V2_')
-
-coletar_represados_mes <- function(data_ref) {
-  formatos_data <- c(
-    format(data_ref, '%Y%m'),  # YYYYMM
-    format(data_ref, '%m%Y')   # MMYYYY
-  )
-  
-  for (prefixo in PREFIXOS_PDA) {
-    for (ext in c('xlsx', 'csv')) {
-      for (middle in MIDDLES_PDA) {
-        for (anomes in formatos_data) {
-          url <- paste(
-            BASE_S3, prefixo, CAMINHO_S3,
-            paste0('PDA_ITEM_10_PEND', middle, anomes, '.', ext),
-            sep = '/'
-          )
-          resultado <- tryCatch(
-            {
-              arquivo  <- baixar_arquivo(url, ext)
-              n_linhas <- if (ext == 'csv') {
-                nrow(readr::read_csv(arquivo, show_col_types = FALSE))
-              } else {
-                nrow(readxl::read_excel(arquivo))
-              }
-              tibble(
-                data         = data_ref,
-                area         = 'beneficios_sociais',
-                fonte        = 'INSS',
-                serie        = 'requerimentos_pendentes_contagem',
-                codigo_serie = NA_integer_,
-                valor        = as.numeric(n_linhas)
-              )
-            },
-            error = function(e) NULL
-          )
-          if (!is.null(resultado)) return(resultado)
-        }
-      }
-    }
-  }
-  
-  warning('[AVISO] Represados INSS: nao encontrado para ', format(data_ref, '%Y/%m'))
-  NULL
+# Links em config/pendentes_catalogo.csv, atualizado automaticamente pelo orquestrador
+catalogo_pend <- if (file.exists(CATALOGO_PENDENTES)) {
+  readr::read_delim(CATALOGO_PENDENTES, delim = ';', show_col_types = FALSE) |> filter(!is.na(link))
+} else {
+  tibble(ano = integer(), mes = integer(), link = character(), formato = character())
 }
 
-datas_represados <- seq(max(as.Date('2023-01-01'), as.Date(DATA_INICIO)), DATA_FIM, by = 'month')
-dados_represados <- map(datas_represados, coletar_represados_mes) |>
+coletar_pendentes_mes <- function(data_ref) {
+  cache_path <- file.path(DIR_CACHE, paste0('pendentes_', format(data_ref, '%Y%m'), '.rds'))
+  if (file.exists(cache_path)) return(readRDS(cache_path))
+
+  entrada <- catalogo_pend |>
+    filter(ano == as.integer(format(data_ref, '%Y')), mes == as.integer(format(data_ref, '%m')))
+  if (nrow(entrada) == 0) {
+    warning('[AVISO] Requerimentos pendentes: sem link para ', format(data_ref, '%Y/%m'))
+    return(NULL)
+  }
+
+  tentar({
+    ext      <- tolower(entrada$formato[1])
+    arquivo  <- baixar_arquivo(entrada$link[1], ext)
+    n_linhas <- if (ext == 'csv') {
+      nrow(readr::read_csv(arquivo, show_col_types = FALSE))
+    } else {
+      nrow(readxl::read_excel(arquivo))
+    }
+    resultado <- tibble(
+      data         = data_ref,
+      area         = 'beneficios_sociais',
+      fonte        = 'INSS',
+      serie        = 'requerimentos_pendentes_contagem',
+      codigo_serie = NA_integer_,
+      valor        = as.numeric(n_linhas)
+    )
+    saveRDS(resultado, cache_path)
+    resultado
+  }, paste('Requerimentos pendentes', format(data_ref, '%Y/%m')))
+}
+
+datas_represados <- seq(max(as.Date('2023-08-01'), as.Date(DATA_INICIO)), DATA_FIM, by = 'month')
+dados_represados <- map(datas_represados, coletar_pendentes_mes) |>
   compact() |>
   bind_rows()
 
@@ -688,7 +649,7 @@ processar_zip_hist_indeferidos <- function(zip_nome, anos_cobertos) {
             `Accept-Encoding` = 'gzip, deflate, br'
           ) |>
           httr2::req_timeout(600) |>
-          httr2::req_retry(max_tries = 3) |>
+          insistir() |>
           httr2::req_perform(path = arq_zip)
         file.size(arq_zip) > 0
       },
@@ -888,3 +849,4 @@ dados_grupo03 <- bind_rows(
 
 dir.create(here('data', 'raw'), showWarnings = FALSE, recursive = TRUE)
 merge_e_gravar(dados_grupo03, ARQUIVO_SAIDA)
+encerrar_coleta(ARQUIVO_SAIDA)
