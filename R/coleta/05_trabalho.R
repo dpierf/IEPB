@@ -20,39 +20,14 @@ library(archive)
 library(sidrar)
 library(here)
 
+source(here('R', 'comum', 'comum.R'), encoding = 'UTF-8')
+
 DATA_INICIO   <- Sys.getenv('IEPB_DATA_INICIO', unset = '2007-01-01')
 DATA_FIM      <- as.Date(format(Sys.Date(), '%Y-%m-%d'))
 ARQUIVO_SAIDA <- here('data', 'raw', 'raw_grupo5_trabalho.csv')
 
 DIR_CACHE <- here('data', 'raw', 'input', '05_trabalho')
 dir.create(DIR_CACHE, showWarnings = FALSE, recursive = TRUE)
-
-# Faz merge com o CSV existente por chave (data, area, serie), substituindo
-# apenas o período reprocessado — preserva o histórico fora desse período.
-merge_e_gravar <- function(dados_novos, arquivo_saida) {
-  if (!file.exists(arquivo_saida)) {
-    write_csv(dados_novos, arquivo_saida)
-    message('[GRAVACAO] Arquivo novo criado: ', nrow(dados_novos), ' linhas')
-    return(invisible(dados_novos))
-  }
-  
-  dados_antigos <- read_csv(arquivo_saida, show_col_types = FALSE)
-  
-  chave_nova <- dados_novos |> distinct(data, area, serie)
-  
-  dados_antigos_filtrados <- dados_antigos |>
-    anti_join(chave_nova, by = c('data', 'area', 'serie'))
-  
-  dados_final <- bind_rows(dados_antigos_filtrados, dados_novos) |>
-    arrange(area, serie, data)
-  
-  write_csv(dados_final, arquivo_saida)
-  message(
-    '[GRAVACAO] Merge concluido: ', nrow(dados_antigos_filtrados), ' linhas preservadas + ',
-    nrow(dados_novos), ' linhas novas/atualizadas = ', nrow(dados_final), ' linhas totais'
-  )
-  invisible(dados_final)
-}
 
 FTP_CAGED_ANTIGO <- 'ftp://ftp.mtps.gov.br/pdet/microdados/CAGED/'
 FTP_CAGED_NOVO   <- 'ftp://ftp.mtps.gov.br/pdet/microdados/NOVO%20CAGED/'
@@ -74,28 +49,6 @@ URL_MEI_BASE <- paste0(
 )
 
 
-# --- Utilitários --------------------------------------------------------------
-
-baixar_com_retry <- function(url, destino, tentativas = 3, pausa = 10) {
-  for (i in seq_len(tentativas)) {
-    ok <- tryCatch(
-      {
-        withCallingHandlers(
-          download.file(url, destfile = destino, mode = 'wb',
-                        quiet = TRUE, timeout = 120),
-          warning = function(w) invokeRestart('muffleWarning')
-        )
-        file.size(destino) > 0
-      },
-      error = function(e) FALSE
-    )
-    if (isTRUE(ok)) return(TRUE)
-    Sys.sleep(pausa * i)
-  }
-  FALSE
-}
-
-
 # BLOCO 1: MEI =================================================================
 
 consultar_mei_mes <- function(ano, mes) {
@@ -104,7 +57,7 @@ consultar_mei_mes <- function(ano, mes) {
   
   pagina <- httr2::request(url) |>
     httr2::req_timeout(60) |>
-    httr2::req_retry(max_tries = 3) |>
+    insistir() |>
     httr2::req_perform() |>
     httr2::resp_body_string() |>
     rvest::read_html()
@@ -115,7 +68,7 @@ consultar_mei_mes <- function(ano, mes) {
   
   tabelas <- httr2::request(url) |>
     httr2::req_timeout(60) |>
-    httr2::req_retry(max_tries = 3) |>
+    insistir() |>
     httr2::req_body_form(
       `__EVENTTARGET`                                  = '',
       `__EVENTARGUMENT`                                = '',
@@ -154,7 +107,9 @@ consultar_mei_mes <- function(ano, mes) {
 }
 
 coletar_mei <- function() {
-  datas <- seq(as.Date('2009-07-01'), DATA_FIM, by = 'month')
+  # Só meses encerrados: o do mês em curso ainda está mudando
+  mes_atual <- as.Date(format(DATA_FIM, '%Y-%m-01'))
+  datas     <- seq(as.Date('2009-07-01'), mes_atual - 1, by = 'month')
   
   dados <- map(datas, function(d) {
     ano <- as.integer(format(d, '%Y'))
@@ -178,10 +133,18 @@ coletar_mei <- function() {
   bind_rows(compact(dados))
 }
 
-series_mei <- coletar_mei() |>
+dados_mei <- tentar(coletar_mei(), 'MEI', tibble())
+
+# A variação só vale entre meses vizinhos: se um mês falhou, o seguinte fica de fora
+series_mei <- if (nrow(dados_mei) == 0) tibble() else dados_mei |>
   arrange(data) |>
-  mutate(valor = valor - lag(valor), serie = 'mei_variacao_mensal') |>
-  filter(!is.na(valor))
+  mutate(
+    vizinho = meses_entre(lag(data), data) == 1L,
+    valor   = if_else(vizinho, valor - lag(valor), NA_real_),
+    serie   = 'mei_variacao_mensal'
+  ) |>
+  filter(!is.na(valor)) |>
+  select(-vizinho)
 
 
 # BLOCO 2: CAGED ===============================================================
@@ -189,16 +152,16 @@ series_mei <- coletar_mei() |>
 # Problemas de extração em alguns meses - fallback usando 7z
 CAMINHO_7ZA <- here('tools', '7za.exe')  # ajuste o caminho conforme onde extraiu
 
-extrair_7z_com_fallback <- function(arq_7z, dir_temp_base) {
+extrair_7z_com_fallback <- function(arq_7z, dir_temp_base, preferir_7za = FALSE) {
   dir_archive <- paste0(dir_temp_base, '_archive')
   if (dir.exists(dir_archive)) unlink(dir_archive, recursive = TRUE, force = TRUE)
   dir.create(dir_archive, showWarnings = FALSE, recursive = TRUE)
   
-  ok <- tryCatch(
+  ok <- if (preferir_7za && file.exists(CAMINHO_7ZA)) FALSE else tryCatch(
     { archive::archive_extract(arq_7z, dir = dir_archive); TRUE },
     error = function(e) FALSE
   )
-  
+
   if (ok) {
     if (length(list.files(dir_archive, pattern = '\\.(txt|TXT)$')) > 0) return(dir_archive)
   }
@@ -220,11 +183,11 @@ extrair_7z_com_fallback <- function(arq_7z, dir_temp_base) {
   NULL
 }
 
-processar_caged_antigo_mes <- function(ano, mes) {
+processar_caged_antigo_mes <- function(ano, mes, refazer = FALSE) {
   anomes_inv <- paste0(sprintf('%02d', mes), ano)
   anomes     <- paste0(ano, sprintf('%02d', mes))
   cache_path <- file.path(DIR_CACHE, paste0('caged_ant_', anomes, '.rds'))
-  if (file.exists(cache_path)) return(readRDS(cache_path))
+  if (!refazer && file.exists(cache_path)) return(readRDS(cache_path))
   
   url_7z <- paste0(FTP_CAGED_ANTIGO, ano, '/CAGEDEST_', anomes_inv, '.7z')
   arq_7z <- tempfile(fileext = '.7z')
@@ -238,7 +201,7 @@ processar_caged_antigo_mes <- function(ano, mes) {
   tryCatch(
     {
       dir_temp_base <- file.path(tempdir(), paste0('caged_ant_', anomes))
-      dir_resultado <- extrair_7z_com_fallback(arq_7z, dir_temp_base)
+      dir_resultado <- extrair_7z_com_fallback(arq_7z, dir_temp_base, preferir_7za = refazer)
       if (is.null(dir_resultado)) stop('Falha na extracao (archive e 7za)')
       
       txts <- list.files(dir_resultado, pattern = '\\.txt$|\\.TXT$', full.names = TRUE)
@@ -248,7 +211,8 @@ processar_caged_antigo_mes <- function(ano, mes) {
         txts[1],
         delim          = ';',
         locale         = readr::locale(encoding = 'latin1', decimal_mark = ','),
-        show_col_types = FALSE
+        col_select     = c('Saldo Mov', 'Tipo Mov Desagregado'),  # as unicas usadas
+        col_types      = readr::cols(.default = 'c')
       )
       
       resultado <- raw |>
@@ -264,7 +228,7 @@ processar_caged_antigo_mes <- function(ano, mes) {
           data                = first(data_ref)
         )
       
-      saveRDS(resultado, cache_path)
+      if (!refazer) saveRDS(resultado, cache_path)  # ao refazer, quem chama decide se troca
       resultado
     },
     error = function(e) {
@@ -298,17 +262,20 @@ processar_caged_novo_mes <- function(ano, mes) {
       txts[1],
       delim          = ';',
       locale         = readr::locale(encoding = 'UTF-8', decimal_mark = ','),
-      show_col_types = FALSE
-    ) |>
-      mutate(across(everything(), as.character))
+      col_select     = c('saldomovimentação', 'tipomovimentação'),  # as unicas usadas
+      col_types      = readr::cols(.default = 'c')
+    )
   }
   
   tryCatch(
     {
       raw_mov <- ler_caged_7z('CAGEDMOV')
-      raw_for <- ler_caged_7z('CAGEDFOR')
-      raw     <- bind_rows(compact(list(raw_mov, raw_for)))
-      if (nrow(raw) == 0) stop('Nenhum dado extraido')
+      raw_for <- if (is.null(raw_mov)) NULL else ler_caged_7z('CAGEDFOR')
+      # MOV traz as declarações no prazo; FOR, as entregues com atraso (desde fev/2020).
+      # Com um só dos dois, o mês sairia incompleto e ficaria assim no cache.
+      if (is.null(raw_mov)) stop('arquivo principal (CAGEDMOV) nao baixado')
+      if (is.null(raw_for) && anomes > '202001') stop('arquivo complementar (CAGEDFOR) nao baixado')
+      raw <- bind_rows(compact(list(raw_mov, raw_for)))
       
       resultado <- raw |>
         mutate(
@@ -360,6 +327,28 @@ plan(sequential)
 dados_caged <- compact(c(dados_antigo, dados_novo)) |>
   bind_rows()
 
+# Arquivos lidos pela metade (ver meses_truncados): tenta recuperar; o cache só é trocado se o novo arquivo trouxer mais dados
+for (d in as.list(meses_truncados(dados_caged))) {
+  if (d > as.Date('2019-12-01')) next
+  ano   <- as.integer(format(d, '%Y'))
+  mes   <- as.integer(format(d, '%m'))
+  novo  <- processar_caged_antigo_mes(ano, mes, refazer = TRUE)
+  atual <- dados_caged$desligamentos_total[dados_caged$data == d]
+  if (!is.null(novo) && novo$desligamentos_total > atual) {
+    saveRDS(novo, file.path(DIR_CACHE, paste0('caged_ant_', format(d, '%Y%m'), '.rds')))
+    dados_caged <- bind_rows(filter(dados_caged, data != d), novo) |> arrange(data)
+    message('[CAGED] Mes recuperado: ', format(d, '%m/%Y'),
+            '. Remova-o de config/excecoes_dados.csv para que o dado real seja usado.')
+  }
+}
+
+ainda_truncados <- meses_truncados(dados_caged)
+if (length(ainda_truncados) > 0) {
+  warning('[AVISO] CAGED: mes(es) com arquivo incompleto: ',
+          paste(format(ainda_truncados, '%m/%Y'), collapse = ', '),
+          '. Confira se estao em config/excecoes_dados.csv.')
+}
+
 series_caged <- bind_rows(
   dados_caged |>
     transmute(data, serie = 'caged_rotatividade_ratio',
@@ -376,12 +365,12 @@ series_caged <- bind_rows(
 
 ## Parte 1: Antiga PME ---------------------------------------------------------
 
-dados_informal_pme <- get_sidra(
-  x = SIDRA_INFORMAL_PME,
-  variable = SIDRA_VAR_INFORMAL_PME,
-  period = c('200301-201510'),
-  geo = 'MetroRegion'
-) |>
+# Série encerrada em 2015: basta buscar uma vez
+dados_informal_pme <- buscar_com_cache(
+  file.path(DIR_CACHE, 'pme_informalidade.rds'), dias_validade = Inf, etapa = 'PME', padrao = tibble(),
+  buscar = function() repetir(\() get_sidra(
+    api = paste0('/t/', SIDRA_INFORMAL_PME, '/n7/all/v/', SIDRA_VAR_INFORMAL_PME, '/p/200301-201510/c12071/all')
+  )) |>
   group_by(`Mês (Código)`) |>
   summarise(
     informal = sum(
@@ -411,6 +400,7 @@ dados_informal_pme <- get_sidra(
     codigo_serie = NA_integer_
   ) |>
   select(data, area, fonte, serie, codigo_serie, valor)
+)
 
 
 ## Parte 2: PNADc Mensal -------------------------------------------------------
@@ -421,29 +411,12 @@ coletar_pnad_mensal <- function(tabela, cod_variavel, serie_nome,
     message('[PENDENTE] PNAD-C Mensal: tabela nao configurada para ', serie_nome)
     return(tibble())
   }
-  cache_path <- file.path(DIR_CACHE, paste0('pnad_m_', tabela, '_', cod_variavel, '.rds'))
-  if (file.exists(cache_path)) {
-    idade_dias <- as.numeric(difftime(Sys.time(), file.info(cache_path)$mtime, units = 'days'))
-    if (idade_dias <= dias_validade_cache) {
-      message('[PNAD-C] Cache valido (', round(idade_dias), ' dias) — tabela ', tabela, ' var ', cod_variavel)
-      return(readRDS(cache_path))
-    }
-    message('[PNAD-C] Cache expirado (', round(idade_dias), ' dias) — tabela ', tabela,
-            ' var ', cod_variavel, ', rebuscando...')
-  }
-  message('[PNAD-C] Baixando tabela ', tabela, ' var ', cod_variavel, '...')
-  tryCatch(
-    {
-      dados <- sidrar::get_sidra(
-        api = paste0('/t/', tabela, '/n1/all/v/', cod_variavel, '/p/all')
-      )
-      saveRDS(dados, cache_path)
-      dados
-    },
-    error = function(e) {
-      warning('[AVISO] SIDRA tabela ', tabela, ': ', conditionMessage(e))
-      tibble()
-    }
+  buscar_com_cache(
+    file.path(DIR_CACHE, paste0('pnad_m_', tabela, '_', cod_variavel, '.rds')),
+    buscar        = function() repetir(\() sidrar::get_sidra(api = paste0('/t/', tabela, '/n1/all/v/', cod_variavel, '/p/all'))),
+    dias_validade = dias_validade_cache,
+    etapa         = paste('PNAD-C tabela', tabela),
+    padrao        = tibble()
   )
 }
 
@@ -514,3 +487,4 @@ dados_grupo05 <- bind_rows(
 
 dir.create(here('data', 'raw'), showWarnings = FALSE, recursive = TRUE)
 merge_e_gravar(dados_grupo05, ARQUIVO_SAIDA)
+encerrar_coleta(ARQUIVO_SAIDA)

@@ -17,6 +17,8 @@ library(purrr)
 library(here)
 library(data.table)
 
+source(here('R', 'comum', 'comum.R'), encoding = 'UTF-8')
+
 DATA_INICIO   <- Sys.getenv('IEPB_DATA_INICIO', unset = '2003-01-01')
 DATA_FIM      <- format(Sys.Date(), '%Y-%m-%d')
 ARQUIVO_SAIDA <- here('data', 'raw', 'raw_grupo2_inadimplencia.csv')
@@ -26,45 +28,13 @@ ANOS_SCR      <- seq(2012L, as.integer(format(Sys.Date(), '%Y')))
 DIR_CACHE <- here('data', 'raw', 'input', '02_inadimplencia')
 dir.create(DIR_CACHE, showWarnings = FALSE, recursive = TRUE)
 
-# Faz merge com o CSV existente por chave (data, area, serie), substituindo
-# apenas o período reprocessado — preserva o histórico fora desse período.
-merge_e_gravar <- function(dados_novos, arquivo_saida) {
-  if (!file.exists(arquivo_saida)) {
-    write_csv(dados_novos, arquivo_saida)
-    message('[GRAVACAO] Arquivo novo criado: ', nrow(dados_novos), ' linhas')
-    return(invisible(dados_novos))
-  }
-  
-  dados_antigos <- read_csv(arquivo_saida, show_col_types = FALSE)
-  
-  chave_nova <- dados_novos |> distinct(data, area, serie)
-  
-  dados_antigos_filtrados <- dados_antigos |>
-    anti_join(chave_nova, by = c('data', 'area', 'serie'))
-  
-  dados_final <- bind_rows(dados_antigos_filtrados, dados_novos) |>
-    arrange(area, serie, data)
-  
-  write_csv(dados_final, arquivo_saida)
-  message(
-    '[GRAVACAO] Merge concluido: ', nrow(dados_antigos_filtrados), ' linhas preservadas + ',
-    nrow(dados_novos), ' linhas novas/atualizadas = ', nrow(dados_final), ' linhas totais'
-  )
-  invisible(dados_final)
-}
-
 
 # BLOCO 1: BCB/SGS =============================================================
 
 ## --- Fontes de dados ---------------------------------------------------------
 
-series_bcb <- list(
-  inadimplencia_cartao_rotativo_pf        = 21127L,
-  inadimplencia_pessoal_nao_consignado_pf = 21114L,
-  inadimplencia_cheque_especial_pf        = 21113L,
-  inadimplencia_total_pf                  = 21112L,
-  cheques_sem_fundo_quantidade            = 21130L
-)
+# Códigos SGS em config/indicadores.csv
+series_bcb <- codigos_sgs('inadimplencia')
 
 
 ## --- Funções -----------------------------------------------------------------
@@ -72,7 +42,7 @@ series_bcb <- list(
 coletar_bcb <- function(nome, codigo, inicio, fim) {
   tryCatch(
     {
-      rbcb::get_series(code = codigo, start_date = inicio, end_date = fim) |>
+      repetir(\() rbcb::get_series(code = codigo, start_date = inicio, end_date = fim)) |>
         rename(valor = 2) |>
         mutate(
           serie        = nome,
@@ -106,12 +76,14 @@ processar_scr_ano <- function(ano) {
   cache_path <- file.path(DIR_CACHE, paste0('scr_', ano, '.rds'))
   ano_atual  <- as.integer(format(Sys.Date(), '%Y'))
   
-  # So cacheia permanentemente anos fechados; o ano corrente e sempre
-  # rebuscado, pois o ZIP anual do BCB é cumulativo (ganha meses novos
-  # ao longo do ano).
-  if (ano < ano_atual && file.exists(cache_path)) {
+  # O ZIP anual do BCB é cumulativo. O cache só vale como definitivo se for de um
+  # ano encerrado E já contiver dezembro; senão, um cache salvo durante o ano seria
+  # tratado como completo após a virada.
+  cache <- if (file.exists(cache_path)) readRDS(cache_path) else NULL
+  if (ano < ano_atual && !is.null(cache) &&
+      max(cache$data) >= as.Date(paste0(ano, '-12-01'))) {
     message('[SCR] Cache encontrado — ', ano)
-    return(readRDS(cache_path))
+    return(cache)
   }
   
   url     <- paste0(URL_SCR_BASE, 'scrdata_', ano, '.zip')
@@ -129,8 +101,8 @@ processar_scr_ano <- function(ano) {
   )
   
   if (!ok) {
-    warning('[AVISO] SCR.data: nao baixado para ', ano)
-    return(NULL)
+    warning('[AVISO] SCR.data: nao baixado para ', ano, if (!is.null(cache)) ' (usando cache anterior)')
+    return(cache)
   }
   
   tryCatch(
@@ -175,8 +147,8 @@ processar_scr_ano <- function(ano) {
       resultado
     },
     error = function(e) {
-      warning('[AVISO] SCR.data ', ano, ': ', conditionMessage(e))
-      NULL
+      warning('[AVISO] SCR.data ', ano, ': ', conditionMessage(e), if (!is.null(cache)) ' (usando cache anterior)')
+      cache
     }
   )
 }
@@ -207,3 +179,4 @@ dados_grupo02 <- bind_rows(dados_bcb, dados_scr)
 
 dir.create(here('data', 'raw'), showWarnings = FALSE, recursive = TRUE)
 merge_e_gravar(dados_grupo02, ARQUIVO_SAIDA)
+encerrar_coleta(ARQUIVO_SAIDA)

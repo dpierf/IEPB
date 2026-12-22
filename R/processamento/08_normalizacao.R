@@ -16,39 +16,26 @@ library(forecast)
 library(lubridate)
 library(here)
 
-ARQUIVO_SAIDA <- here('data', 'processed', 'indicadores_normalizados.csv')
+source(here('R', 'comum', 'comum.R'), encoding = 'UTF-8')
+
+ARQUIVO_SAIDA    <- here('data', 'processed', 'indicadores_normalizados.csv')
+ARQUIVO_EXCECOES <- here('config', 'excecoes_dados.csv')
+
+# Fração mínima de séries com dado observado para um mês ser o último do índice
+COBERTURA_MINIMA <- as.numeric(Sys.getenv('IEPB_COBERTURA_MINIMA', unset = '0.7'))
+
 dir.create(here('data', 'processed'), showWarnings = FALSE, recursive = TRUE)
 
-ARQUIVOS_RAW <- c(
-  'raw_grupo1_credito.csv',    'raw_grupo2_inadimplencia.csv',
-  'raw_grupo3_beneficios.csv', 'raw_grupo4_saude.csv',
-  'raw_grupo5_trabalho.csv',   'raw_grupo6_servicos.csv',
-  'raw_grupo7_custos.csv'
-)
+# Transformação e polaridade de cada série vêm do cadastro
+INDICADORES  <- carregar_indicadores()
+ARQUIVOS_RAW <- unique(INDICADORES$arquivo)
 
-SERIES_VARIACAO_ANUAL <- c(
-  'rotativo_cartao_saldo', 'concessoes_pessoal_nao_consignado',
-  'consignado_inss_concessoes', 'cheque_especial_saldo',
-  'auxilio_doenca_concedidos', 'bolsa_familia_familias', 'bolsa_familia_valor',
-  'bpc_pcd', 'bpc_idosos', 'cadunico_familias_extrema_pobreza',
-  'cadunico_familias_baixa_renda', 'cadunico_familias_acima_meio_sm',
-  'requerimentos_pendentes_contagem', 'beneficios_indeferidos_contagem',
-  'internacoes_desnutricao', 'internacoes_causas_evitageis', 'internacoes_alcool',
-  'nascimentos_maes_adolescentes', 'obitos_causas_externas', 'suicidio',
-  'mortalidade_infantil_evitageis',
-  'caged_demissao_sjc', 'pnad_massa_rendimento_real',
-  'energia_suspensoes', 'glp_p13_preco_medio'
-)
+SERIES_VARIACAO_ANUAL       <- INDICADORES$serie[INDICADORES$transformacao == 'variacao_anual']
+SERIES_POLARIDADE_INVERTIDA <- INDICADORES$serie[INDICADORES$polaridade == -1]
 
-SERIES_POLARIDADE_INVERTIDA <- c('pnad_massa_rendimento_real')
 
 
 # --- Utilitários --------------------------------------------------------------
-
-calcular_variacao_anual <- function(valor) {
-  base <- dplyr::lag(valor, 12)
-  dplyr::if_else(is.na(base) | base == 0, NA_real_, (valor / base - 1) * 100)
-}
 
 calcular_zscore <- function(valor) {
   (valor - mean(valor, na.rm = TRUE)) / sd(valor, na.rm = TRUE)
@@ -56,13 +43,13 @@ calcular_zscore <- function(valor) {
 
 # Preenche uma série até data_fim via forecast (SARIMA, com fallback ETS)
 preencher_serie <- function(df, chave, data_fim) {
-  df <- arrange(df, data)
+  df <- completar_calendario(df)
   data_max_atual <- max(df$data)
   
   if (data_max_atual >= data_fim) {
-    return(df |> mutate(estimado = FALSE))
+    return(df)
   }
-  
+
   ano_ini <- as.integer(format(min(df$data), '%Y'))
   mes_ini <- as.integer(format(min(df$data), '%m'))
   serie_ts <- ts(df$valor, start = c(ano_ini, mes_ini), frequency = 12)
@@ -74,7 +61,7 @@ preencher_serie <- function(df, chave, data_fim) {
   
   if (is.null(modelo)) {
     warning('[AVISO] Preenchimento falhou: ', chave$area, '/', chave$serie)
-    return(df |> mutate(estimado = FALSE))
+    return(df)
   }
   
   previsao    <- forecast::forecast(modelo, h = h)
@@ -85,54 +72,64 @@ preencher_serie <- function(df, chave, data_fim) {
     valor = as.numeric(previsao$mean)
   )
   
-  bind_rows(df |> mutate(estimado = FALSE), novas |> mutate(estimado = TRUE))
+  bind_rows(df, novas |> mutate(estimado = TRUE))
 }
 
 
-# --- Etaap 1: Consolidação ----------------------------------------------------
+# --- Etapa 1: Consolidação ----------------------------------------------------
 
 dados_raw <- map_dfr(ARQUIVOS_RAW, function(arq) {
   read_csv(here('data', 'raw', arq), show_col_types = FALSE) |>
     select(data, area, serie, valor)
 })
 
-DATA_FIM_IEPB <- floor_date(Sys.Date() %m-% months(1), 'month')
+# Uma chave repetida contaria o mesmo mês duas vezes
+duplicadas <- dados_raw |> count(area, serie, data) |> filter(n > 1)
+if (nrow(duplicadas) > 0) {
+  stop('[ERRO] Meses duplicados nos CSVs brutos: ', paste(unique(duplicadas$serie), collapse = ', '))
+}
+
+# Cadastro e dados precisam ter exatamente as mesmas séries
+sem_dado     <- setdiff(INDICADORES$serie, dados_raw$serie)
+sem_cadastro <- setdiff(dados_raw$serie, INDICADORES$serie)
+if (length(c(sem_dado, sem_cadastro)) > 0) {
+  stop('[ERRO] config/indicadores.csv e dados brutos nao batem. Sem dado: ',
+       paste(sem_dado, collapse = ', '), ' | sem cadastro: ', paste(sem_cadastro, collapse = ', '))
+}
+
+# Último mês do índice: o mais recente com cobertura observada suficiente. Sem isso, dados
+# brutos antigos fariam o índice ser projetado até o mês passado quase só com estimativas.
+fim_por_serie <- dados_raw |>
+  filter(!is.na(valor)) |>
+  group_by(area, serie) |>
+  summarise(fim = max(data), .groups = 'drop')
+
+meses_candidatos <- seq(min(fim_por_serie$fim), floor_date(Sys.Date() %m-% months(1), 'month'), by = 'month')
+cobertura        <- map_dbl(meses_candidatos, ~ mean(fim_por_serie$fim >= .x))
+if (!any(cobertura >= COBERTURA_MINIMA)) stop('[ERRO] Nenhum mes atinge a cobertura minima de dados.')
+DATA_FIM_IEPB    <- max(meses_candidatos[cobertura >= COBERTURA_MINIMA])
 
 dados_raw <- dados_raw |> filter(data <= DATA_FIM_IEPB)
 
 message('[OK] Consolidado: ', nrow(dados_raw), ' linhas, ',
         n_distinct(dados_raw$serie), ' series | meta: ', DATA_FIM_IEPB)
 
-# Estas safras contêm exlcusões de CNPJs MEI muito altas, devidas a expurgos
-DATAS_MEI_OUTLIER <- as.Date(c(
-  '2018-02-01',
-  '2024-01-01',
-  '2025-01-01',
-  '2026-01-01'
-))
+# Meses com problema conhecido na fonte: viram faltantes e são interpolados na Etapa 2
+excecoes <- read_csv(ARQUIVO_EXCECOES, show_col_types = FALSE)
 
-dados_raw <- dados_raw |>
-  mutate(valor = if_else(
-    serie == 'mei_variacao_mensal' & data %in% DATAS_MEI_OUTLIER,
-    NA_real_,
-    valor
-  ))
+if (length(setdiff(excecoes$serie, dados_raw$serie)) > 0) {
+  stop('[ERRO] config/excecoes_dados.csv cita series inexistentes: ',
+       paste(setdiff(excecoes$serie, dados_raw$serie), collapse = ', '))
+}
 
-# Estas safras têm volumetrias não-esperadas para este indicador
-DATAS_DEMISSAO_OUTLIER <- as.Date(c(
-  '2014-01-01',  
-  '2015-12-01'   
-))
-
-dados_raw <- dados_raw |>
-  mutate(valor = if_else(
-    serie == 'caged_demissao_sjc' & data %in% DATAS_DEMISSAO_OUTLIER,
-    NA_real_,
-    valor
-  ))
+for (k in seq_len(nrow(excecoes))) {
+  alvo <- dados_raw$serie == excecoes$serie[k] &
+    dados_raw$data >= excecoes$data_inicio[k] & dados_raw$data <= excecoes$data_fim[k]
+  dados_raw$valor[alvo] <- NA_real_
+}
 
 
-# --- Etapa 2: Preenchiemnto (SARIMA) ------------------------------------------
+# --- Etapa 2: Preenchimento (interpolação e SARIMA) ------------------------------------------
 
 dados_preenchido <- dados_raw |>
   group_by(area, serie) |>
@@ -199,6 +196,6 @@ print(diagnostico, n = Inf)
 saida <- dados_normalizados |>
   select(data, area, serie, valor = valor_z, estimado)
 
-write_csv(saida, ARQUIVO_SAIDA)
+gravar_csv(saida, ARQUIVO_SAIDA)
 
 message('[OK] indicadores_normalizados.csv gravado | ', nrow(saida), ' linhas')

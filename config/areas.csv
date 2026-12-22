@@ -1,0 +1,8 @@
+area,peso,bloco
+custo_vida,0.250,P
+credito,0.175,P
+trabalho_informalidade,0.150,R
+inadimplencia,0.125,R
+beneficios_sociais,0.125,R
+saude,0.100,R
+energia_combustiveis,0.075,P

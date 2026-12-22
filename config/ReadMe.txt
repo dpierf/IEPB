@@ -1,8 +1,23 @@
 ReadMe para pasta 'config/'
 
-1- Atualizar o arquivo 'indeferidos_catalogo.csv' olhando os links na página https://dadosabertos.inss.gov.br/gl/dataset/beneficios-indeferidos-plano-de-dados-abertos-jun-2023-a-jun-2025
+pipeline.yml              Parâmetros de execução. É o único arquivo que o uso comum precisa editar.
 
-2- Atualizar o arquivo 'beps_catalogo.csv' olhando os links na página
-https://www.gov.br/previdencia/pt-br/assuntos/previdencia-social/Dados-estatisticos-previdencia-social-e-inss/boletins-da-previdencia-social
+indicadores.csv           Cadastro das séries: área, arquivo, fonte, código no BCB, transformação
+                          (nivel ou variacao_anual), polaridade (1 ou -1), uso na PCA (sim ou nao)
+                          e atraso_max_meses (defasagem normal da fonte, usada nos alertas).
 
-3- O arquivo 'icsap_cids.csv' não precisa, a princípio, de mais atualizações.
+areas.csv                 Peso oficial e bloco (P ou R) de cada área. Os pesos precisam somar 1.
+
+excecoes_dados.csv        Meses com problema conhecido na fonte. Viram faltantes e são interpolados.
+                          Apague a linha quando o dado correto for recuperado.
+
+beps_catalogo.csv         Links dos arquivos do BEPS e do INSS. São atualizados sozinhos no início
+indeferidos_catalogo.csv  de cada coleta. Para corrigir um link à mão, edite a linha e ponha
+pendentes_catalogo.csv    origem = manual: ela não será sobrescrita.
+                          Páginas de origem, se precisar conferir:
+                          - BEPS: https://www.gov.br/previdencia/pt-br/assuntos/previdencia-social/Dados-estatisticos-previdencia-social-e-inss/boletins-da-previdencia-social
+                          - INSS: https://dadosabertos.inss.gov.br
+
+icsap_cids.csv            CIDs das causas evitáveis (ICSAP). Não precisa, a princípio, de atualização.
+                          Se mudar a lista, apague os arquivos sih_uf_*.rds em
+                          data/raw/input/04_saude/, para que as internações sejam recontadas.

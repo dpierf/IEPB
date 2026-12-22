@@ -16,28 +16,23 @@ library(purrr)
 library(zoo)
 library(here)
 
+source(here('R', 'comum', 'comum.R'), encoding = 'UTF-8')
+
 ARQUIVO_ENTRADA <- here('data', 'processed', 'indicadores_normalizados.csv')
 DIR_SAIDA       <- here('data', 'processed')
 dir.create(DIR_SAIDA, showWarnings = FALSE, recursive = TRUE)
 
-# Séries excluídas da PCA (histórico curto ou tendência estrutural não-cíclica)
-SERIES_EXCLUIDAS_PCA <- c(
-  'requerimentos_pendentes_contagem',
-  'cadunico_familias_pobreza_pbf',
-  'nascimentos_maes_adolescentes',
-  'mei_variacao_mensal'
-)
+# Séries fora da PCA, pesos e blocos P/R vêm de config/indicadores.csv e config/areas.csv
+INDICADORES          <- carregar_indicadores()
+AREAS                <- carregar_areas(indicadores = INDICADORES)
+SERIES_EXCLUIDAS_PCA <- INDICADORES$serie[INDICADORES$usar_pca == 'nao']
+PESOS_ARBITRARIOS    <- setNames(AREAS$peso, AREAS$area)
 
-# Pesos arbitrários por área (teoria-driven, soma = 1)
-PESOS_ARBITRARIOS <- c(
-  'custo_vida'             = 0.250,
-  'credito'                = 0.175,
-  'trabalho_informalidade' = 0.150,
-  'inadimplencia'          = 0.125,
-  'beneficios_sociais'     = 0.125,
-  'saude'                  = 0.100,
-  'energia_combustiveis'   = 0.075
-)
+# Score histórico de cada área: 'media' (média simples dos indicadores padronizados, a
+# mesma regra da janela móvel) ou 'pca' (primeiro componente). A PCA é sempre calculada,
+# porque os loadings e a variância explicada seguem como diagnóstico.
+METODO_AREA <- Sys.getenv('IEPB_METODO_AREA', unset = 'media')
+if (!METODO_AREA %in% c('media', 'pca')) stop('[ERRO] metodo_area deve ser media ou pca')
 
 # Janela de z-score móvel (meses)
 JANELA_ZSCORE <- as.integer(Sys.getenv('IEPB_JANELA_MOVEL', unset = '30'))
@@ -76,7 +71,7 @@ dados_zscore_movel <- dados_norm |>
   ungroup()
 
 
-# --- Etapa 2: PCA por área ----------------------------------------------------
+# --- Etapa 2: Score por área (e PCA de diagnóstico) -------------------------------------------------
 
 # Criação do PCA
 calcular_pca_area <- function(dados_area) {
@@ -95,10 +90,11 @@ calcular_pca_area <- function(dados_area) {
   flip <- if (cor(pc1, rowMeans(matriz)) < 0) -1L else 1L
   pc1  <- pc1 * flip
   
-  pc1_z <- (pc1 - mean(pc1)) / sd(pc1)
+  score <- if (METODO_AREA == 'pca') pc1 else rowMeans(scale(matriz))
+  score <- (score - mean(score)) / sd(score)
   
   list(
-    score         = tibble(data = completos$data, valor = pc1_z),
+    score         = tibble(data = completos$data, valor = score),
     var_explicada = summary(pca)$importance[2, 1],
     loadings      = pca$rotation[, 1] * flip,
     n_indicadores = ncol(matriz),
@@ -108,9 +104,11 @@ calcular_pca_area <- function(dados_area) {
 }
 
 areas <- unique(dados_zscore_movel$area)
+if (!setequal(areas, AREAS$area)) stop('[ERRO] Areas dos dados diferentes das de config/areas.csv')
 
 resultados_area <- map(areas, function(a) {
   r      <- calcular_pca_area(dados_zscore_movel |> filter(area == a))
+  if (is.null(r)) stop('[ERRO] Dados insuficientes para a PCA da area ', a)
   r$area <- a
   r
 }) |> set_names(areas)
@@ -175,6 +173,10 @@ write_csv(completos_final, file.path(DIR_SAIDA, 'iepb_series_janela_completa.csv
 completos_final_zm <- scores_wide_zm |> drop_na() |> arrange(data)
 write_csv(completos_final_zm, file.path(DIR_SAIDA, 'iepb_series_janela_30meses.csv'))
 
+# Médias móveis e defasagens supõem meses consecutivos
+exigir_meses_consecutivos(completos_final$data,    'Indice historico')
+exigir_meses_consecutivos(completos_final_zm$data, 'Indice em janela movel')
+
 message('\n[Combinação final — z histórico] período: ',
         min(completos_final$data), ' a ', max(completos_final$data),
         ' (', nrow(completos_final), ' meses)')
@@ -194,7 +196,6 @@ combinar_iepb <- function(df_wide, pesos_arb) {
   # (b) Peso arbitrário: reordena pesos conforme colunas presentes
   cols_presentes <- colnames(matriz)
   pesos_ord      <- pesos_arb[cols_presentes]
-  pesos_ord      <- pesos_ord / sum(pesos_ord, na.rm = TRUE)  # renormaliza se alguma área faltar
   peso_arb       <- as.numeric(matriz %*% pesos_ord)
   
   # (c) Meta-PCA
@@ -252,85 +253,44 @@ iepb_com_mm <- iepb_historico |>
 iepb_final <- iepb_com_mm |>
   left_join(iepb_movel, by = 'data')
 
-# Decomposição do IEPB peso igual em dois grupos:
-#   Pressão de Custo  (P): custo_vida, energia_combustiveis, credito
-#   Risco Social      (R): trabalho_informalidade, inadimplencia, beneficios_sociais, saude
+# Decomposição do IEPB oficial (peso arbitrário) em dois blocos (config/areas.csv):
+#   Pressão de Custo (P) e Risco Social (R)
 #
-# IEPB-P e IEPB-R são padronizados com a MESMA média/desvio do
-# peso_igual bruto (não cada um com a sua) para que a decomposição
-# (iepb_p*3 + iepb_r*4)/7 == iepb_peso_igual seja exata, não aproximada.
+# Cada bloco é a média das suas áreas com os pesos oficiais. P e R usam a MESMA média e o
+# MESMO desvio do índice bruto (não cada um os seus), para que a recomposição
+# peso_P * iepb_p + peso_R * iepb_r == iepb_peso_arb seja exata, não aproximada.
+PESO_BLOCO <- tapply(AREAS$peso, AREAS$bloco, sum)
 
-AREAS_PRESSAO_CUSTO <- c('custo_vida', 'energia_combustiveis', 'credito')
-AREAS_RISCO_SOCIAL  <- c('trabalho_informalidade', 'inadimplencia', 'beneficios_sociais', 'saude')
+decompor_pr <- function(scores_wide, sufixo = '') {
+  scores <- as.matrix(scores_wide[AREAS$area])
+  bruto  <- as.numeric(scores %*% AREAS$peso)
+  bloco  <- function(b) {
+    k <- AREAS$bloco == b
+    media <- as.numeric(scores[, k, drop = FALSE] %*% AREAS$peso[k]) / PESO_BLOCO[[b]]
+    (media - mean(bruto)) / sd(bruto)
+  }
+  tibble(data = scores_wide$data, p = bloco('P'), r = bloco('R')) |>
+    rename_with(~ paste0('iepb_', .x, sufixo), c(p, r))
+}
 
-sub_raw <- completos_final |>
-  transmute(
-    data  = data,
-    p_raw = rowMeans(across(all_of(AREAS_PRESSAO_CUSTO)), na.rm = TRUE),
-    r_raw = rowMeans(across(all_of(AREAS_RISCO_SOCIAL)),  na.rm = TRUE)
-  )
-
-peso_igual_raw <- (sub_raw$p_raw * 3 + sub_raw$r_raw * 4) / 7
-mu    <- mean(peso_igual_raw)
-sigma <- sd(peso_igual_raw)
-
-sub_indices <- sub_raw |>
-  mutate(
-    iepb_p = (p_raw - mu) / sigma,
-    iepb_r = (r_raw - mu) / sigma
-  ) |>
-  select(data, iepb_p, iepb_r)
+erro_decomposicao <- function(p, r, total) max(abs(PESO_BLOCO[['P']] * p + PESO_BLOCO[['R']] * r - total), na.rm = TRUE)
 
 iepb_final <- iepb_final |>
-  left_join(sub_indices, by = 'data') |>
+  left_join(decompor_pr(completos_final), by = 'data') |>
   mutate(
     iepb_p_mm3 = mm(iepb_p, 3),
     iepb_r_mm3 = mm(iepb_r, 3),
     iepb_p_mm6 = mm(iepb_p, 6),
     iepb_r_mm6 = mm(iepb_r, 6)
-  )
-
-# Verificação de consistência, deve ser ~0 (ponto flutuante)
-verificacao_decomp <- iepb_final |>
-  mutate(
-    iepb_check = (iepb_p * 3 + iepb_r * 4) / 7,
-    iepb_diff  = abs(iepb_check - iepb_peso_igual)
-  )
-
-message('\n[Verificação] decomposição P/R vs peso_igual — max diff: ',
-        format(max(verificacao_decomp$iepb_diff, na.rm = TRUE), scientific = TRUE))
-
-# Mesma decomposição P/R, agora para a janela móvel de 30 meses: mesma lógica
-sub_raw_zm <- completos_final_zm |>
-  transmute(
-    data  = data,
-    p_raw = rowMeans(across(all_of(AREAS_PRESSAO_CUSTO)), na.rm = TRUE),
-    r_raw = rowMeans(across(all_of(AREAS_RISCO_SOCIAL)),  na.rm = TRUE)
-  )
-
-peso_igual_raw_zm <- (sub_raw_zm$p_raw * 3 + sub_raw_zm$r_raw * 4) / 7
-mu_zm    <- mean(peso_igual_raw_zm)
-sigma_zm <- sd(peso_igual_raw_zm)
-
-sub_indices_zm <- sub_raw_zm |>
-  mutate(
-    iepb_p_zm = (p_raw - mu_zm) / sigma_zm,
-    iepb_r_zm = (r_raw - mu_zm) / sigma_zm
   ) |>
-  select(data, iepb_p_zm, iepb_r_zm)
+  left_join(decompor_pr(completos_final_zm, '_zm'), by = 'data')
 
-iepb_final <- iepb_final |>
-  left_join(sub_indices_zm, by = 'data')
+message('\n[Decomposição P/R] pesos: P = ', PESO_BLOCO[['P']], ' | R = ', PESO_BLOCO[['R']])
 
-# Verificação de consistência análoga, para a janela móvel
-verificacao_decomp_zm <- iepb_final |>
-  mutate(
-    iepb_check_zm = (iepb_p_zm * 3 + iepb_r_zm * 4) / 7,
-    iepb_diff_zm  = abs(iepb_check_zm - iepb_peso_igual_zm)
-  )
-
-message('[Verificação ZM] decomposição P/R vs peso_igual_zm — max diff: ',
-        format(max(verificacao_decomp_zm$iepb_diff_zm, na.rm = TRUE), scientific = TRUE))
+erros <- c(historico = erro_decomposicao(iepb_final$iepb_p,    iepb_final$iepb_r,    iepb_final$iepb_peso_arb),
+           movel     = erro_decomposicao(iepb_final$iepb_p_zm, iepb_final$iepb_r_zm, iepb_final$iepb_peso_arb_zm))
+message('[Verificação] recomposição do índice oficial, erro máximo: ', paste(names(erros), signif(erros, 2), collapse = ' | '))
+if (any(erros > 1e-8)) stop('[ERRO] P e R nao recompoem o indice oficial')
 
 # Percentil empírico e faixas de score: z histórico
 funcao_ecdf <- ecdf(iepb_final$iepb_peso_arb)
@@ -338,19 +298,7 @@ funcao_ecdf <- ecdf(iepb_final$iepb_peso_arb)
 iepb_final <- iepb_final |>
   mutate(
     iepb_percentil = funcao_ecdf(iepb_peso_arb) * 100,
-    iepb_faixa = case_when(
-      iepb_peso_arb < -1.5 ~ 'Muito baixo',
-      iepb_peso_arb < -0.5 ~ 'Baixo',
-      iepb_peso_arb <  0.5 ~ 'Normal',
-      iepb_peso_arb <  1.5 ~ 'Elevado',
-      TRUE                 ~ 'Crítico'
-    ),
-    iepb_faixa = factor(
-      iepb_faixa,
-      levels = c('Muito baixo', 'Baixo', 'Normal',
-                 'Elevado', 'Crítico'),
-      ordered = TRUE
-    )
+    iepb_faixa     = classificar_faixa(iepb_peso_arb)
   )
 
 # Percentil empírico e faixas de score: janela móvel de 30 meses
@@ -359,30 +307,26 @@ funcao_ecdf_zm <- ecdf(iepb_final$iepb_peso_arb_zm)
 iepb_final <- iepb_final |>
   mutate(
     iepb_percentil_zm = funcao_ecdf_zm(iepb_peso_arb_zm) * 100,
-    iepb_faixa_zm = case_when(
-      iepb_peso_arb_zm < -1.5 ~ 'Muito baixo',
-      iepb_peso_arb_zm < -0.5 ~ 'Baixo',
-      iepb_peso_arb_zm <  0.5 ~ 'Normal',
-      iepb_peso_arb_zm <  1.5 ~ 'Elevado',
-      TRUE                    ~ 'Crítico'
-    ),
-    iepb_faixa_zm = factor(
-      iepb_faixa_zm,
-      levels = c('Muito baixo', 'Baixo', 'Normal',
-                 'Elevado', 'Crítico'),
-      ordered = TRUE
-    )
+    iepb_faixa_zm     = classificar_faixa(iepb_peso_arb_zm)
   )
+
+# Quanto de cada mês é projeção: % dos indicadores do índice sem dado observado
+pct_estimado <- dados_norm |>
+  filter(!serie %in% SERIES_EXCLUIDAS_PCA) |>
+  group_by(data) |>
+  summarise(pct_estimado = round(100 * mean(estimado), 1), .groups = 'drop')
+
+iepb_final <- iepb_final |> left_join(pct_estimado, by = 'data')
 
 
 # --- Consolidação e Gravação --------------------------------------------------
 
 write_csv(scores_area,     file.path(DIR_SAIDA, 'iepb_scores_area.csv'))
 write_csv(diagnostico_pca, file.path(DIR_SAIDA, 'iepb_diagnostico_pca.csv'))
-write_csv(iepb_final,      file.path(DIR_SAIDA, 'iepb_final.csv'))
+gravar_csv(iepb_final,     file.path(DIR_SAIDA, 'iepb_final.csv'))
 
 message('\n[OK] Arquivos gravados:')
-message('     iepb_scores_area.csv  — scores PC1 por área')
+message('     iepb_scores_area.csv  — score de cada área')
 message('     iepb_final.csv        — ', ncol(iepb_final) - 1, ' colunas de índice | ',
         nrow(iepb_final), ' meses | ', min(iepb_final$data), ' a ', max(iepb_final$data))
 

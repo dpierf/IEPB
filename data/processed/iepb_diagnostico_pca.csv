@@ -1,8 +1,8 @@
 area,n_indicadores,var_explicada,data_min,data_max
-beneficios_sociais,8,0.317,2013-08-01,2026-06-01
-credito,6,0.398,2012-03-01,2026-06-01
-custo_vida,4,0.669,2003-01-01,2026-05-01
-energia_combustiveis,3,0.492,2013-01-01,2026-06-01
-inadimplencia,7,0.663,2012-07-01,2026-06-01
-saude,6,0.357,2009-01-01,2026-06-01
-trabalho_informalidade,4,0.315,2013-02-01,2026-06-01
+beneficios_sociais,8,0.362,2013-08-01,2026-10-01
+credito,6,0.438,2012-03-01,2026-10-01
+custo_vida,4,0.667,2003-01-01,2026-10-01
+energia_combustiveis,3,0.466,2013-08-01,2026-10-01
+inadimplencia,7,0.696,2012-07-01,2026-10-01
+saude,6,0.483,2009-01-01,2026-10-01
+trabalho_informalidade,4,0.315,2013-02-01,2026-10-01
