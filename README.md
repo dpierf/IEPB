@@ -475,7 +475,7 @@ Se `TcpTestSucceeded` for `False`, tente outra rede. O DataSUS também usa FTP, 
 
 ## Uso de Inteligência Artificial Generativa (GenAI)
 
-Este projeto foi desenvolvido em colaboração extensiva com grandes modelos de linguagem (LLMs) da Anthropic (entre 17/05/2026 e 30/06/2026, **Claude Sonnet 4.6** e, a partir de 01/07/2026, **Claude Sonnet 5**) ao longo de múltiplas sessões de trabalho. Esta seção documenta essa colaboração seguindo os princípios de divulgação adotados por órgãos como ICMJE, COPE e WAME: identificação da ferramenta e versão, descrição de como e em que extensão foi usada, e reafirmação de que a responsabilidade final pelo conteúdo é exclusivamente do autor. 
+Este projeto foi desenvolvido em colaboração extensiva com grandes modelos de linguagem (LLMs) da Anthropic ao longo de múltiplas sessões de trabalho: **Claude Sonnet 4.6** (17/05/2026 a 30/06/2026), **Claude Sonnet 5** (01/07/2026 a 14/07/2026) e **Claude Opus 5.6**, por meio do Claude Code (revisão de 22/12/2026). Esta seção documenta essa colaboração seguindo os princípios de divulgação adotados por órgãos como ICMJE, COPE e WAME: identificação da ferramenta e versão, descrição de como e em que extensão foi usada, e reafirmação de que a responsabilidade final pelo conteúdo é exclusivamente do autor. 
 
 As versões do LLM da Anthropic foram utilizadas conforme descrito a seguir:
 - **Claude Sonnet 4.6**:
@@ -491,7 +491,7 @@ As versões do LLM da Anthropic foram utilizadas conforme descrito a seguir:
   - Investigação de bugs na homologação;
   - Preparação de arquivo `yml` e ambiente `renv`;
   - Preparação (a partir de todo o histórico) deste ReadMe.
-- **Claude Opus 5.6** (via Claude Code, em 22/12/2026):
+- **Claude Opus 5.6**, por meio do Claude Code:
   - Auditoria dos códigos, dados e resultados;
   - Correção dos erros listados no histórico de correções;
   - Reorganização em funções comuns, cadastro de indicadores e testes automáticos;
@@ -499,7 +499,7 @@ As versões do LLM da Anthropic foram utilizadas conforme descrito a seguir:
   - Medição de alternativas metodológicas, com decisão do autor;
   - Revisão deste ReadMe.
 
-O desenho de todos os códigos passou por etapas sequenciais de construção entre o autor e a GenAI. Cada versão de código desenvolvida pela GenAI passou por testagem e validação crítica (a nível de linha) do autor. Cada questão e crítica levou ao desenvolvimento das estratégias de construção do indicador final, bem como suas análises e interpretações visuais.
+O desenho de todos os códigos passou por etapas sequenciais de construção entre o autor e a GenAI. As versões desenvolvidas até 14/07/2026 passaram por testagem e validação crítica do autor, a nível de linha. Na revisão de 22/12/2026, o autor definiu as escolhas metodológicas e acompanhou os resultados; os códigos foram verificados por testes automáticos e pela comparação com os dados originais. Cada questão e crítica levou ao desenvolvimento das estratégias de construção do indicador final, bem como suas análises e interpretações visuais.
 
 O autor mantém responsabilidade integral pela exatidão, integridade e originalidade deste trabalho, incluindo todo o código, resultados e interpretações apresentados. Nenhum conteúdo gerado por IA foi utilizado como fonte primária de dado ou citação sem verificação independente por parte do autor. Conforme as diretrizes de publicação vigentes (ICMJE, COPE), a ferramenta de IA aqui descrita não é listada como autora deste produto.
 
