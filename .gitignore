@@ -4,7 +4,8 @@
 
 # --- Dados brutos e cache -----------------------------------------------------
 # Regenerados a partir das fontes; não fazem sentido no histórico do Git.
-data/raw/
+# Os raw_*.csv (totais mensais) SAO versionados: a rotina mensal do GitHub parte deles.
+data/raw/input/
   
 # --- Figuras geradas ----------------------------------------------------------
 # Recriadas a cada execução do pipeline; versionar infla o histórico com

@@ -1,14 +1,15 @@
 default:
   rodar_coleta: false
 
-  # A partir de que ano os dados devem ser comparados para eventual substituicao?
-  # 0 = ano corrente (de janeiro a junho, inclui tambem o ano anterior)
-  ano_reprocessamento: 0
+  # Quantos meses fechados reler a cada execucao, para captar revisoes das fontes?
+  # Os dados mais antigos ficam como estao. ~ = nao usar janela (so na primeira execucao)
+  meses_revisar: 12
 
-  # Que anos precisam ser apagados e refeitos por inteiro, mesmo com cache valido?
-  # Colocar todos os anos necessários em uma lista. [0] = ano corrente
-  # (de janeiro a junho, o 0 inclui tambem o ano anterior, que ainda recebe dados atrasados)
-  anos_revisar: [0]
+  # Uso ocasional: buscar desde um ano mais antigo (ex.: 2019), sem refazer o que ja esta em cache
+  ano_reprocessamento: ~
+
+  # Uso ocasional: refazer anos inteiros, mesmo com cache valido (ex.: [2019, 2020])
+  anos_revisar: []
 
   # Procurar links novos do BEPS e do INSS antes da coleta e atualizar os catalogos em config/?
   atualizar_catalogos: true
@@ -17,6 +18,10 @@ default:
   # 0 = desativa esse cache por completo
   dias_validade_cache: 0
   
+  # Baixar de novo todos os meses do CAGED no periodo, mesmo os que ja estao no CSV?
+  # false = so os que faltam (cada mes tem ~50 MB)
+  caged_refazer: false
+
   # Qual o tamanho da janela movel (em meses) usada para o z-score "recente"?
   # Recomenda-se entre 24 e 36 meses
   janela_movel_meses: 30

@@ -95,25 +95,35 @@ local({
       saveRDS(1, cam_ano(2024)); saveRDS(1, cam_ano(2025))
       identical(antes, 2024:2025) && length(anos_base_anual(cam_ano, 2026L, 2020L, 2025L)) == 0
     })
+    testar('base anual sem cache: nao rebaixa o que ja esta no CSV, e revisa a cada trimestre', {
+      nada <- function(a) file.path(pasta, paste0('inexistente_', a))
+      f <- function(mes, ok) anos_base_anual(nada, 2026L, 2020L, 2025L, completos = ok, hoje = as.Date(mes))
+      identical(f('2026-12-15', 2020:2024), 2025L) && identical(f('2027-01-15', 2020:2025), 2024:2025) && length(f('2026-12-15', 2020:2025)) == 0
+    })
 
     DIR_CACHE_RAIZ <- file.path(pasta, 'input')
     dir.create(file.path(DIR_CACHE_RAIZ, '03'), recursive = TRUE)
     cam <- function(n) file.path(DIR_CACHE_RAIZ, '03', n)
-    for (n in c('scr_2026.rds', 'mei_202607.rds', 'glp_2026_01.rds', 'beps_202512.rds', 'inpc_aluguel_7063.rds')) saveRDS('velho', cam(n))
-    quieto(limpar_cache_revisao(2026L))
-    testar('separa AAAA, AAAAMM e AAAA_SS do ano pedido, e so dele',
-           setequal(list.files(dirname(cam('x')), pattern = '\\.rds$'), c('beps_202512.rds', 'inpc_aluguel_7063.rds')))
+    for (n in c('scr_2026.rds', 'mei_202607.rds', 'glp_2026_01.rds', 'beps_202512.rds', 'inpc_aluguel_7063.rds', 'caged_nov_202601.rds')) saveRDS('velho', cam(n))
+    quieto(limpar_cache_revisao(as.Date('2026-01-01')))
+    testar('separa AAAA, AAAAMM e AAAA_SS do periodo, e so dele (sem o CAGED)',
+           setequal(list.files(dirname(cam('x')), pattern = '\\.rds$'), c('beps_202512.rds', 'inpc_aluguel_7063.rds', 'caged_nov_202601.rds')))
     saveRDS('novo', cam('scr_2026.rds'))
     quieto(restaurar_cache_revisao())
     testar('cache refeito fica; o que falhou volta', readRDS(cam('scr_2026.rds')) == 'novo' && readRDS(cam('mei_202607.rds')) == 'velho')
     testar('nao sobram arquivos separados', length(list.files(DIR_CACHE_RAIZ, 'revisao', recursive = TRUE)) == 0)
 
 
-    cat('\nAnos do pipeline.yml\n')
-    testar('0 em dezembro e o ano corrente',     identical(resolver_anos(0, as.Date('2026-12-22')), 2026L))
-    testar('0 em janeiro inclui o ano anterior', identical(resolver_anos(0, as.Date('2027-01-10')), c(2026L, 2027L)))
-    testar('ano explicito se soma ao 0',         identical(resolver_anos(list(2019, 0), as.Date('2026-08-01')), c(2019L, 2026L)))
-    testar('[] continua sendo nada',             length(resolver_anos(list())) == 0)
+    cat('\nPeriodo de releitura\n')
+    testar('12 meses em dezembro e em julho',
+           inicio_janela(12, as.Date('2026-12-23')) == as.Date('2025-12-01') && inicio_janela(12, as.Date('2027-07-23')) == as.Date('2026-07-01'))
+    testar('~ desliga a janela, e valor invalido interrompe', is.null(inicio_janela(NULL)) && da_erro(inicio_janela(0), 'meses_revisar'))
+    testar('cache mensal entra pelo mes; anual, pelo ano; tabela do IBGE, nunca', identical(
+      caches_a_reler(c('beps_202511.rds', 'beps_202512.rds', 'sih_uf_2025.rds', 'sih_uf_2024.rds', 'glp_2026_01.rds', 'inpc_aluguel_2951.rds'), as.Date('2025-12-01')),
+      c(FALSE, TRUE, TRUE, FALSE, TRUE, FALSE)))
+    testar('anos pedidos se somam a janela', identical(caches_a_reler(c('scr_2019.rds', 'scr_2020.rds'), as.Date('2025-12-01'), 2019L), c(TRUE, FALSE)))
+    testar('busca parte do mais antigo; sem nada, historico completo',
+           data_inicial_busca(as.Date('2025-12-01'), 2019L) == '2019-01-01' && data_inicial_busca(as.Date('2025-12-01'), integer(0)) == '2025-12-01' && is.null(data_inicial_busca(NULL, integer(0))))
 
 
     cat('\nCatalogos de links\n')
@@ -188,6 +198,36 @@ local({
                      c('Muito baixo', 'Baixo', 'Normal', 'Normal', 'Elevado', 'Crítico', NA)))
 
 
+    cat('\nConferencia antes de publicar\n')
+    source(here('R', 'comum', 'conferencia.R'), encoding = 'UTF-8', local = TRUE)
+    fz <- function(z) as.character(classificar_faixa(z))
+    pub <- tibble(data = meses('2020-01-01', 40), iepb_peso_arb = rep(c(-1, 0, 1, 0), 10), iepb_peso_arb_zm = 0,
+                  iepb_faixa = fz(iepb_peso_arb), iepb_faixa_zm = 'Normal')
+    bru <- tibble(data = pub$data, serie = 'suicidio', valor = 100 + 1:40)
+    eta <- tibble(script = c('01.R', '08.R'), status = 'OK')
+    mais_um <- function(z = 0.2) bind_rows(pub, tibble(data = as.Date('2023-05-01'), iepb_peso_arb = z, iepb_peso_arb_zm = 0, iepb_faixa = fz(z), iepb_faixa_zm = 'Normal'))
+    conf <- function(novo = mais_um(), bruto = bru, etapas = eta) conferir_publicacao(pub, novo, bru, bruto, etapas)
+    testar('mes novo normal e aprovado sem avisos', { x <- conf(); x$aprovado && length(x$avisos) == 0 })
+    testar('script com falha bloqueia; parcial so avisa', {
+      !conf(etapas = mutate(eta, status = c('FALHA', 'OK')))$aprovado &&
+        { x <- conf(etapas = mutate(eta, status = c('PARCIAL', 'OK'))); x$aprovado && length(x$avisos) == 1 }
+    })
+    testar('mes ou dado que some bloqueia', !conf(novo = mais_um()[-5, ])$aprovado && !conf(bruto = bru[-5, ])$aprovado)
+    testar('revisao grande bloqueia em mes antigo, mas nao no preliminar', {
+      muda <- function(i) { x <- mais_um(); x$iepb_peso_arb[i] <- x$iepb_peso_arb[i] + 0.7; x }
+      !conf(novo = muda(10))$aprovado && conf(novo = muda(40))$aprovado
+    })
+    testar('indice implausivel bloqueia', !conf(novo = mais_um(9))$aprovado && !conf(novo = mais_um(NA))$aprovado)
+    testar('dado antigo que muda muito gera aviso', {
+      x <- conf(bruto = mutate(bru, valor = if_else(row_number() <= 3, valor * 1.2, valor)))
+      x$aprovado && any(grepl('suicidio \\(3 meses\\)', x$avisos))
+    })
+    testar('salto em dado bruto gera aviso', {
+      x <- conf(bruto = bind_rows(bru, tibble(data = as.Date('2023-05-01'), serie = 'suicidio', valor = 991)))
+      x$aprovado && any(grepl('suicidio', x$avisos))
+    })
+    
+    
     cat('\nEdicoes e pipeline\n')
     final <- tibble(data = meses('2020-01-01', 3), iepb_peso_arb = c(-1, 0, 1), iepb_peso_arb_zm = 0,
                     iepb_faixa = as.character(classificar_faixa(c(-1, 0, 1))), iepb_faixa_zm = 'Normal', pct_estimado = 0)

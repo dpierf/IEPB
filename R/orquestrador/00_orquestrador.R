@@ -68,16 +68,12 @@ mostrar_configuracao <- function(cfg, campos_lista = c('anos_revisar')) {
   message('')
 }
 
-# Traduz o 0 do YAML para o(s) ano(s) corrente(s). De janeiro a junho inclui o ano anterior:
-# as fontes publicam com atraso, e os últimos meses dele ainda estão chegando.
-resolver_anos <- function(anos, hoje = Sys.Date()) {
-  if (length(anos) == 0) return(integer(0))
-  ano_atual <- as.integer(format(hoje, '%Y'))
-  mes_atual <- as.integer(format(hoje, '%m'))
-  correntes <- if (mes_atual <= 6L) c(ano_atual - 1L, ano_atual) else ano_atual
-
-  anos <- as.integer(unlist(anos))
-  sort(unique(c(anos[anos != 0L], if (0L %in% anos) correntes)))
+# Início da janela de releitura: os últimos N meses fechados, mais o mês em curso. É móvel,
+# e não por ano do calendário, para a releitura ser igual em qualquer época do ano.
+inicio_janela <- function(meses, hoje = Sys.Date()) {
+  if (is.null(meses) || length(meses) == 0 || is.na(meses)) return(NULL)
+  if (!is.numeric(meses) || meses < 1) stop('[ERRO] meses_revisar deve ser um numero a partir de 1, ou ~')
+  seq(as.Date(format(hoje, '%Y-%m-01')), length.out = 2, by = paste0('-', as.integer(meses), ' months'))[2]
 }
 
 
@@ -99,40 +95,50 @@ restaurar_cache_revisao <- function() {
   refeitos  <- file.exists(originais)
   file.remove(separados[refeitos])
   file.rename(separados[!refeitos], originais[!refeitos])
-  message('[ANOS_REVISAR] Cache: ', sum(refeitos), ' arquivo(s) atualizado(s), ',
+  message('[RELEITURA] Cache: ', sum(refeitos), ' arquivo(s) atualizado(s), ',
           sum(!refeitos), ' mantido(s) da versao anterior (nova busca nao trouxe dado)')
   invisible(sum(!refeitos))
 }
 
-# Varre as subpastas de 'data/raw/input/' e separa (sem apagar) os caches .rds com ano no
-# nome; 'restaurar_cache_revisao()' conclui a troca depois da coleta
-limpar_cache_revisao <- function(anos_validos) {
-  if (length(anos_validos) == 0) return(invisible(NULL))
-  message('\n[ANOS_REVISAR] Separando cache de: ', paste(anos_validos, collapse = ', '))
+# Quais caches cobrem o período a reler? O nome traz o ano e, às vezes, o mês: 'beps_202607'
+# entra se 07/2026 estiver na janela; 'scr_2026' e 'glp_2026_01', se o ano estiver
+caches_a_reler <- function(nomes, inicio = NULL, anos = integer(0)) {
+  partes  <- regmatches(nomes, regexec('(?:^|[^0-9])(20[0-9]{2})(0[1-9]|1[0-2])?(?:[^0-9]|$)', nomes, perl = TRUE))
+  ano     <- vapply(partes, function(p) if (length(p) == 3) as.integer(p[2]) else NA_integer_, integer(1))
+  mes     <- vapply(partes, function(p) if (length(p) == 3 && nzchar(p[3])) as.integer(p[3]) else 12L, integer(1))
+  na_janela <- if (is.null(inicio)) FALSE else
+    ano * 100L + mes >= as.integer(format(inicio, '%Y%m'))
+  !is.na(ano) & (na_janela | ano %in% anos)
+}
 
-  # O ano pode vir seguido do mês: '2024', '202405' e '2024_02' são todos de 2024
-  padrao <- paste0('(^|[^0-9])(', paste(anos_validos, collapse = '|'), ')([0-9]{2})?([^0-9]|$)')
+# Varre as subpastas de 'data/raw/input/' e separa (sem apagar) os caches .rds do período; 'restaurar_cache_revisao()' conclui a troca depois da coleta
+# (os do CAGED só entram com caged_refazer: true, porque aqueles arquivos não são revisados)
+limpar_cache_revisao <- function(inicio = NULL, anos = integer(0), incluir_caged = FALSE) {
+  if (is.null(inicio) && length(anos) == 0) return(invisible(NULL))
+  message('\n[RELEITURA] Separando cache',
+          if (!is.null(inicio)) paste0(' desde ', format(inicio, '%m/%Y')),
+          if (length(anos) > 0) paste0(' e dos anos ', paste(anos, collapse = ', ')))
+
   total  <- 0L
   for (pasta in list.dirs(DIR_CACHE_RAIZ, full.names = TRUE, recursive = FALSE)) {
     arquivos <- list.files(pasta, pattern = '\\.rds$', full.names = TRUE)
-    alvo     <- arquivos[grepl(padrao, basename(arquivos))]
+    alvo     <- arquivos[caches_a_reler(basename(arquivos), inicio, anos)]
+    if (!incluir_caged) alvo <- alvo[!grepl('^caged_', basename(alvo))]
     if (length(alvo) > 0) {
       separar_caches(alvo)
       message('  ', basename(pasta), ': ', length(alvo), ' arquivo(s) a refazer')
       total <- total + length(alvo)
     }
   }
-  if (total == 0) message('  Nenhum arquivo de cache encontrado para esses anos')
+  if (total == 0) message('  Nenhum arquivo de cache encontrado para o periodo')
   invisible(NULL)
 }
 
-# Deriva o piso efetivo de data_reprocessamento a partir de anos_revisar
-calcular_data_reprocessamento_efetiva <- function(data_config, anos_validos) {
-  candidatos <- as.Date(character(0))
-  if (!is.null(data_config) && !is.na(data_config)) candidatos <- c(candidatos, as.Date(data_config))
-  if (length(anos_validos) > 0) candidatos <- c(candidatos, as.Date(paste0(min(anos_validos), '-01-01')))
-  if (length(candidatos) == 0) return(NULL)
-  as.character(min(candidatos))
+# Desde quando buscar: o mais antigo entre a janela de releitura e os anos pedidos no YAML.
+# NULL (nada configurado) significa o histórico completo de cada fonte.
+data_inicial_busca <- function(inicio, anos) {
+  candidatos <- c(inicio, if (length(anos) > 0) as.Date(paste0(min(anos), '-01-01')))
+  if (length(candidatos) == 0) NULL else as.character(min(candidatos))
 }
 
 
@@ -185,6 +191,7 @@ executar_pipeline <- function(cfg) {
 
   Sys.setenv(
     IEPB_JANELA_MOVEL        = as.character(cfg$janela_movel_meses  %||% 30),
+    IEPB_CAGED_REFAZER       = if (isTRUE(cfg$caged_refazer)) 'sim' else '',
     IEPB_METODO_AREA         = cfg$metodo_area %||% 'media',
     IEPB_COBERTURA_MINIMA    = as.character(cfg$cobertura_minima    %||% 0.7),
     IEPB_DIAS_VALIDADE_CACHE = as.character(cfg$dias_validade_cache %||% 25)
@@ -205,14 +212,12 @@ executar_pipeline <- function(cfg) {
       })
     }
 
-    # ~ e [] significam "nada"; 0 e [0], o(s) ano(s) corrente(s)
-    anos_validos <- filtrar_anos_validos(resolver_anos(cfg$anos_revisar))
-    data_config  <- if (!is.null(cfg$ano_reprocessamento)) {
-      paste0(min(resolver_anos(cfg$ano_reprocessamento)), '-01-01')
-    }
-    data_efetiva <- calcular_data_reprocessamento_efetiva(data_config, anos_validos)
+    # ~ e [] significam "nada"
+    janela       <- inicio_janela(cfg$meses_revisar)
+    anos_validos <- filtrar_anos_validos(as.integer(unlist(cfg$anos_revisar)))
+    data_efetiva <- data_inicial_busca(janela, c(anos_validos, as.integer(unlist(cfg$ano_reprocessamento))))
 
-    limpar_cache_revisao(anos_validos)
+    limpar_cache_revisao(janela, anos_validos, incluir_caged = isTRUE(cfg$caged_refazer))
 
     if (is.null(data_efetiva)) {
       Sys.unsetenv('IEPB_DATA_INICIO')
@@ -249,6 +254,8 @@ executar_pipeline <- function(cfg) {
   relatorio  <- file.path(dir_log, 'relatorio.md')
   escrever_relatorio(relatorio, etapas, comparacao, catalogos, dir_raw = DIR_RAW,
                      arquivo_final = file.path(DIR_PROCESSADOS, 'iepb_final.csv'), inicio = inicio)
+
+  readr::write_csv(etapas, file.path(dir_log, 'etapas.csv'))
 
   message('\n========================================')
   message('[PIPELINE COMPLETO] em ', round(as.numeric(difftime(Sys.time(), inicio, units = 'mins')), 1), ' min')

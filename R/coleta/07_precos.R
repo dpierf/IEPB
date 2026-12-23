@@ -202,7 +202,7 @@ TABELAS_INPC_ALUGUEL <- list(
 
 coletar_aluguel_inpc <- function() {
   resultados <- map(TABELAS_INPC_ALUGUEL, function(info) {
-    cache_path <- file.path(DIR_CACHE, paste0('inpc_aluguel_', info$tabela, '.rds'))
+    cache_path <- file.path(DIR_CACHE, paste0('inpc_item', CAT_ALUGUEL, '_', info$tabela, '.rds'))
     
     # Tabela 7063 e a unica com periodo em aberto (202001-DATA_FIM); as
     # demais cobrem periodos historicos fechados e nunca mudam.
@@ -216,6 +216,9 @@ coletar_aluguel_inpc <- function() {
         dados <- repetir(\() sidrar::get_sidra(
           api = paste0('/t/', info$tabela, '/n1/all/v/', VAR_ALUGUEL, '/p/', info$periodo, '/c315/', CAT_ALUGUEL)
         ))
+        # Sem o filtro certo, o SIDRA devolve o INPC geral no lugar do aluguel
+        item <- unique(unlist(dados[grepl('subitem', names(dados)) & !grepl('digo', names(dados))]))
+        if (length(item) != 1 || !grepl('Aluguel', item)) stop('item inesperado: ', paste(head(item, 3), collapse = ', '))
         saveRDS(dados, cache_path)
         dados
       },

@@ -180,7 +180,8 @@ processar_glp_semestre <- function(ano, sem) {
 }
 
 descobrir_e_processar_glp_semestral <- function() {
-  anos      <- 2004:as.integer(format(Sys.Date(), '%Y'))
+  # O que é anterior a DATA_INICIO já está no CSV
+  anos      <- max(2004L, as.integer(substr(DATA_INICIO, 1, 4))):as.integer(format(Sys.Date(), '%Y'))
   semestres <- c('01', '02')
   
   combinacoes <- expand.grid(ano = anos, sem = semestres, stringsAsFactors = FALSE)
@@ -284,12 +285,12 @@ processar_glp_mensal <- function(url) {
 ## --- Consolidação ------------------------------------------------------------
 
 coletar_glp <- function() {
-  message('[GLP] Processando arquivos semestrais (2004-presente)...')
+  message('[GLP] Processando arquivos semestrais...')
   dados_sem <- descobrir_e_processar_glp_semestral()
   
   # Os mensais só completam o que o semestral ainda não traz, para não contar preços em dobro
   ja_tem    <- distinct(bind_rows(tibble(ano = integer(), mes = integer()), dados_sem), ano, mes)
-  mensais   <- descobrir_glp_mensal(as.integer(format(Sys.Date(), '%Y')) - 1L) |>
+  mensais   <- descobrir_glp_mensal(max(as.integer(format(Sys.Date(), '%Y')) - 1L, as.integer(substr(DATA_INICIO, 1, 4)))) |>
     anti_join(ja_tem, by = c('ano', 'mes'))
   message('[GLP] ', nrow(mensais), ' arquivo(s) mensal(is) a mais: ',
           paste(sprintf('%02d/%d', mensais$mes, mensais$ano), collapse = ', '))

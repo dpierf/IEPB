@@ -1,0 +1,87 @@
+# Rotina mensal do IEPB: coleta, calcula, confere e propõe a publicação em um pull request.
+# Nada muda no painel até alguém clicar em Merge.
+name: Atualização mensal
+
+on:
+  schedule:
+    - cron: '17 11 23 * *'   # todo dia 23, por volta de 08h17 (Brasília)
+  workflow_dispatch:          # e quando alguém clica em "Run workflow"
+
+permissions:
+  contents: write        # criar o branch da atualização
+  pull-requests: write   # abrir o pull request
+
+concurrency:
+  group: atualizacao-mensal
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      TZ: America/Sao_Paulo
+      IEPB_RODAR_COLETA: sim
+      GITHUB_PAT: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Guardar a versão publicada, para comparar depois
+        run: |
+          mkdir -p "$RUNNER_TEMP/publicado/raw"
+          cp -r data/processed "$RUNNER_TEMP/publicado/processed"
+          cp data/raw/raw_*.csv "$RUNNER_TEMP/publicado/raw/"
+
+      - name: Bibliotecas do sistema
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libcurl4-openssl-dev libssl-dev libxml2-dev libarchive-dev libpoppler-cpp-dev libfontconfig1-dev libfreetype-dev
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: renv
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-renv@v2
+
+      - name: Testes
+        run: Rscript tests/rodar_testes.R
+
+      - name: Coleta e cálculo
+        run: Rscript R/rodar_pipeline.R
+
+      - name: Conferência
+        run: Rscript .github/scripts/conferir.R "$RUNNER_TEMP/publicado" "$RUNNER_TEMP/pr.md"
+
+      - name: Mostrar o relatório na página da execução
+        if: always()
+        run: if [ -f "$RUNNER_TEMP/pr.md" ]; then cat "$RUNNER_TEMP/pr.md" >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Guardar logs e figuras
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-e-figuras
+          path: |
+            logs/
+            output/figuras/
+          if-no-files-found: ignore
+
+      - name: Abrir o pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DONO: ${{ github.repository_owner }}
+        run: |
+          ramo="atualizacao-$(date +%Y-%m)"
+          titulo="Atualização mensal: $(cat "$RUNNER_TEMP/pr.md.titulo")"
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$ramo"
+          git add data/raw/raw_*.csv data/processed data/edicoes docs config/*_catalogo.csv
+          if git diff --cached --quiet; then echo "Nada mudou neste mês." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          git commit -m "$titulo"
+          git push --force origin "$ramo"
+          if [ -n "$(gh pr list --head "$ramo" --state open --json number --jq '.[].number')" ]; then
+            gh pr edit "$ramo" --title "$titulo" --body-file "$RUNNER_TEMP/pr.md"
+          else
+            gh pr create --base main --head "$ramo" --title "$titulo" --body-file "$RUNNER_TEMP/pr.md" --assignee "$DONO"
+          fi

@@ -23,7 +23,7 @@ ARQUIVO_SAIDA  <- here('data', 'raw', 'raw_grupo4_saude.csv')
 ANO_INICIO     <- as.integer(format(as.Date(DATA_INICIO), '%Y'))
 
 # Limites de coleta por sistema (anos completos disponíveis)
-ANO_FIM_SIH    <- as.integer(format(DATA_FIM - 90,  '%Y'))  # 3 meses de lag
+ANO_FIM_SIH    <- as.integer(format(DATA_FIM - 60,  '%Y'))  # 2 meses de lag
 ANO_FIM_SINASC <- as.integer(format(DATA_FIM - 365, '%Y'))  # 12 meses de lag
 ANO_FIM_SIM    <- as.integer(format(DATA_FIM - 365, '%Y'))  # 12 meses de lag
 
@@ -134,8 +134,9 @@ baixar_filtrar_sih_uf_mes <- function(uf, ano, mes, cids_desnutricao, cids_icsap
   )
 }
 
-# Último mês já disponível no SIH (defasagem de ~3 meses)
-ULTIMO_MES_SIH <- seq(as.Date(format(DATA_FIM, '%Y-%m-01')), length.out = 2, by = '-3 months')[2]
+# Último mês que pode estar no SIH (sai entre 2 e 3 meses depois). Se ainda não saiu, ou se
+# falta alguma UF, o mês fica de fora sem prejuízo
+ULTIMO_MES_SIH <- seq(as.Date(format(DATA_FIM, '%Y-%m-01')), length.out = 2, by = '-2 months')[2]
 
 # Processador por ano. O cache guarda o detalhe por UF/mês, então uma nova execução
 # baixa apenas o que faltou; só entram na soma nacional os meses com as 27 UFs.
@@ -288,7 +289,8 @@ processar_sinasc_ano <- function(ano) {
 
 # Também busca anos anteriores a ANO_INICIO que ainda faltem (ver anos_base_anual)
 anos_sinasc <- anos_base_anual(\(a) file.path(DIR_CACHE, paste0('sinasc_', a, '.rds')),
-                               ANO_INICIO, 2008L, ANO_FIM_SINASC)
+                               ANO_INICIO, 2008L, ANO_FIM_SINASC,
+                               completos = anos_completos(ARQUIVO_SAIDA, 'nascimentos_maes_adolescentes'))
 dados_sinasc <- map(anos_sinasc, processar_sinasc_ano) |> 
   compact() |>
   bind_rows()
@@ -342,7 +344,8 @@ processar_sim_ano <- function(ano) {
 }
 
 anos_sim <- anos_base_anual(\(a) file.path(DIR_CACHE, paste0('sim_', a, '.rds')),
-                            ANO_INICIO, 2008L, ANO_FIM_SIM)
+                            ANO_INICIO, 2008L, ANO_FIM_SIM,
+                            completos = anos_completos(ARQUIVO_SAIDA, 'suicidio'))
 dados_sim <- map(anos_sim, processar_sim_ano) |> 
   compact() |>
   bind_rows()

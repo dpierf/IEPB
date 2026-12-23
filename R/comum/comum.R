@@ -228,10 +228,31 @@ buscar_com_cache <- function(cache_path, buscar, dias_validade, etapa, padrao = 
 # Anos que uma base anual precisa processar: os pedidos (a partir de 'inicio'), os que
 # ainda não têm cache e os dois mais recentes, se o cache deles já passou da validade
 # (o DATASUS publica primeiro uma versão preliminar). Assim, um ano publicado com atraso
-# é buscado mesmo que o pipeline.yml só peça o ano corrente.
-anos_base_anual <- function(caches, inicio, primeiro, ultimo, dias_validade = 90) {
-  anos <- seq(primeiro, ultimo)
-  anos[anos >= inicio | cache_a_revisar(caches(anos), anos, ultimo, dias_validade)]
+# é buscado mesmo que a janela de releitura não chegue até ele.
+#
+# completos: anos que já têm os 12 meses no CSV. Sem cache (máquina nova, como a do
+# GitHub), eles não são baixados de novo; os dois últimos são revistos a cada trimestre.
+anos_base_anual <- function(caches, inicio, primeiro, ultimo, dias_validade = 90,
+                            completos = integer(0), hoje = Sys.Date()) {
+  anos      <- seq(primeiro, ultimo)
+  sem_cache <- !file.exists(caches(anos))
+  trimestre <- as.integer(format(hoje, '%m')) %% 3L == 1L
+  revisar   <- ifelse(
+    sem_cache & anos %in% completos,
+    anos >= ultimo - 1L & trimestre,
+    cache_a_revisar(caches(anos), anos, ultimo, dias_validade)
+  )
+  anos[anos >= inicio | revisar]
+}
+
+# Anos com os 12 meses de uma série já gravados no CSV
+anos_completos <- function(arquivo, serie_alvo) {
+  if (!file.exists(arquivo)) return(integer(0))
+  datas <- readr::read_csv(arquivo, show_col_types = FALSE) |>
+    filter(serie == serie_alvo, !is.na(valor)) |>
+    pull(data)
+  n <- table(format(datas, '%Y'))
+  as.integer(names(n)[n == 12])
 }
 
 cache_a_revisar <- function(caminhos, anos, ultimo, dias_validade = 90) {

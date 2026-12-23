@@ -46,12 +46,12 @@ O cadastro completo das séries (fonte, código, transformação, polaridade e d
 | Área | Indicadores | Variância explicada (PCA) | Origem (safra) |
 |---|---|---|---|
 | `credito` | cheque_especial_saldo, comprometimento_renda_familias, rotativo_cartao_saldo, concessoes_pessoal_nao_consignado, juros_cartao_rotativo, consignado_inss_saldo | 43,8% | 2005-03 |
-| `inadimplencia` | inadimplencia_total_pf, scr_inadimplencia_pf_ratio, scr_ativo_problematico_pf_ratio, inadimplencia_pessoal_nao_consignado_pf, inadimplencia_desconto_cheques_pf, inadimplencia_cheque_especial_pf, inadimplencia_cartao_rotativo_pf | 69,6% | 2011-03 |
+| `inadimplencia` | inadimplencia_total_pf, scr_inadimplencia_pf_ratio, scr_ativo_problematico_pf_ratio, inadimplencia_pessoal_nao_consignado_pf, inadimplencia_desconto_cheques_pf, inadimplencia_cheque_especial_pf, inadimplencia_cartao_rotativo_pf | 69,7% | 2011-03 |
 | `beneficios_sociais` | bpc_idosos, bpc_pcd, cadunico_familias_acima_meio_sm, auxilio_doenca_concedidos, bolsa_familia_familias, cadunico_familias_baixa_renda, bolsa_familia_valor, beneficios_indeferidos_contagem | 36,2% | 2006-01 |
 | `saude` | internacoes_desnutricao, internacoes_causas_evitaveis, internacoes_alcool, mortalidade_infantil_evitaveis, obitos_causas_externas, suicidio | 48,3% | 2008-01 |
 | `trabalho_informalidade` | caged_rotatividade_ratio, caged_demissao_sjc, pnad_massa_rendimento_real, pnad_taxa_informalidade | 31,5% | 2003-01 |
 | `energia_combustiveis` | energia_suspensoes, glp_p13_preco_medio, energia_inadimplencia_pct | 46,6% | 2005-05 |
-| `custo_vida` | sm_necessario_ratio, cesta_basica_sm_ratio, cesta_basica_desvio_sm, aluguel_residencial_var | 66,7% | 2003-01 |
+| `custo_vida` | sm_necessario_ratio, cesta_basica_sm_ratio, cesta_basica_desvio_sm, aluguel_residencial_var | 65,1% | 2003-01 |
 
 **Importante**: nem todos os indicadores de cada área estão disponíveis desde o início da cobertura temporal (por exemplo, o SCR contém dados públicos a partir de 2012-07). Para outras áreas, optou-se por iniciar a coleta de dados entre 2003 e 2008 (por exemplo, dados do DataSUS). Todos os indicadores existem a partir de 2012-08; como parte deles entra em variação anual, a série histórica do IEPB começa 12 meses depois, em **2013-08**.
 
@@ -211,9 +211,9 @@ Um índice de estresse deveria se mover **contra** a atividade econômica e **ju
 
 | Comparador | Esperado | Histórico | Janela móvel |
 |---|---|---|---|
-| **IBC-Br**, nível (BCB, série 24363) | negativo | 0,30 | -0,18 |
-| **IBC-Br**, variação em 12 meses | negativo | 0,29 | -0,11 |
-| **ICC invertido** (Fecomercio-SP, BCB série 4393) | positivo | -0,10 | **0,37** |
+| **IBC-Br**, nível (BCB, série 24363) | negativo | 0,32 | -0,17 |
+| **IBC-Br**, variação em 12 meses | negativo | 0,29 | -0,09 |
+| **ICC invertido** (Fecomercio-SP, BCB série 4393) | positivo | -0,13 | **0,34** |
 
 - **Janela móvel**: tem os sinais esperados, embora as correlações sejam fracas a moderadas. É a versão mais indicada para leituras de conjuntura.
 - **Índice histórico**: os sinais são contrários ao esperado. Ele não deve ser apresentado como validado por esses comparadores; seu uso é comparar a magnitude do estresse entre períodos.
@@ -235,6 +235,7 @@ IEPB/
 │   ├── activate.R
 │   ├── settings.json
 │   └── library/                    # NÃO versionado
+├── .github/                        # rotina mensal e teste de acesso às fontes (GitHub Actions)
 ├── config/
 │   ├── pipeline.yml                # interface de parametrização do pipeline
 │   ├── indicadores.csv             # cadastro das séries: área, fonte, código, transformação, polaridade, uso na PCA, defasagem normal
@@ -245,8 +246,8 @@ IEPB/
 │   ├── excecoes_dados.csv          # meses com problema na fonte, tratados como faltantes no 08 (série, período, motivo)
 │   └── icsap_cids.csv              # CIDs de causas evitáveis (ICSAP) para 04_saude.R
 ├── data/
-│   ├── raw/                        # NÃO versionado: contém CSVs brutos + cache .rds por script
-│   │   └── input/
+│   ├── raw/                        # versionado: um raw_*.csv por grupo, com os totais mensais das fontes
+│   │   └── input/                  # NÃO versionado: cache .rds por script
 │   │       ├── 02_inadimplencia/
 │   │       ├── 03_beneficios/
 │   │       ├── 04_saude/
@@ -258,9 +259,10 @@ IEPB/
 │   └── processed/                  # versionado: CSVs finais (iepb_final.csv, etc.) para análise de resultados
 ├── R/
 │   ├── rodar_pipeline.R            # único arquivo que precisa ser aberto para execução do pipeline
+│   ├── atualizar_catalogos.R       # atualiza só os links do BEPS e do INSS
 │   ├── orquestrador/
 │   │   └── 00_orquestrador.R       # toda a lógica interna do pipeline
-│   ├── comum/                      # funções compartilhadas: comum.R, catalogos.R, relatorio.R
+│   ├── comum/                      # funções compartilhadas: comum.R, catalogos.R, relatorio.R, conferencia.R
 │   ├── coleta/                     # scripts 01-07: coleta de dados, preparação de arquivos CSVs brutos
 │   └── processamento/              # scripts 08-12: tratamento de dados, normalização, testagem, visualização e painel
 ├── docs/                           # painel de resultados: index.html + dados.js e iepb_final.csv, gerados pelo 12
@@ -327,12 +329,12 @@ Automatiza um conjunto de regras que, sem ele, dependeriam inteiramente da memó
 
 #### Funções principais de `00_orquestrador.R`
 
-- `filtrar_anos_validos(anos)`: descarta anos no futuro de qualquer lista de anos recebida (usado tanto por `limpar_cache_revisao` quanto por `calcular_data_reprocessamento_efetiva`, para que os dois nunca discordem sobre o que é válido).
+- `filtrar_anos_validos(anos)`: descarta anos no futuro de qualquer lista de anos recebida (o mesmo resultado alimenta a separação do cache e a data de busca).
 - `atualizar_catalogos(dir_config)` (em `R/comum/catalogos.R`): procura links novos do BEPS e do INSS e atualiza os catálogos.
-- `resolver_anos(anos)`: traduz o `0` do YAML para o(s) ano(s) corrente(s).
-- `limpar_cache_revisao(anos_validos)`: varre todas as subpastas de `data/raw/input/` e separa (renomeia para `.rds.revisao`) qualquer `.rds` cujo nome contenha um dos anos (aceita `2024`, `202405` e `2024_02`, sem confundir com parte de um número maior).
+- `inicio_janela(meses)`: calcula desde quando reler, a partir de `meses_revisar`.
+- `limpar_cache_revisao(inicio, anos)`: varre todas as subpastas de `data/raw/input/` e separa (renomeia para `.rds.revisao`) os `.rds` do período a reler (entende `2024`, `202405` e `2024_02`). Os do CAGED só entram com `caged_refazer: true`.
 - `restaurar_cache_revisao()`: depois da coleta, descarta os caches separados que foram refeitos e devolve ao lugar os que a nova busca não conseguiu substituir.
-- `calcular_data_reprocessamento_efetiva(data_config, anos_validos)`: deriva o piso efetivo de reprocessamento como o menor entre a data configurada e `1º de janeiro do menor ano em anos_revisar`. Isto evita que o cache seja apagado sem que o laço de busca volte a cobri-lo.
+- `data_inicial_busca(inicio, anos)`: define desde quando buscar: o mais antigo entre a janela de releitura e os anos pedidos.
 - `rodar_script(caminho, dir_log, parar_se_falhar)`: dispara um script como subprocesso, com o mesmo R da sessão, e devolve OK, PARCIAL ou FALHA.
 - `guardar_edicao()` e `escrever_relatorio()` (em `R/comum/relatorio.R`): guardam a edição e escrevem o relatório.
 - `mostrar_configuracao(cfg)`: imprime a configuração ativa no console antes de rodar, para conferência sem precisar abrir o YAML.
@@ -361,14 +363,15 @@ Os endereços desses arquivos variam muito, então o pipeline não tenta adivinh
 default:
   rodar_coleta: true
 
-  # A partir de que ano os dados devem ser comparados para eventual substituicao?
-  # 0 = ano corrente (de janeiro a junho, inclui tambem o ano anterior)
-  ano_reprocessamento: 0
+  # Quantos meses fechados reler a cada execucao, para captar revisoes das fontes?
+  # Os dados mais antigos ficam como estao. ~ = nao usar janela (so na primeira execucao)
+  meses_revisar: 12
 
-  # Que anos precisam ser apagados e refeitos por inteiro, mesmo com cache valido?
-  # Colocar todos os anos necessários em uma lista. [0] = ano corrente
-  # (de janeiro a junho, o 0 inclui tambem o ano anterior, que ainda recebe dados atrasados)
-  anos_revisar: [0]
+  # Uso ocasional: buscar desde um ano mais antigo (ex.: 2019), sem refazer o que ja esta em cache
+  ano_reprocessamento: ~
+
+  # Uso ocasional: refazer anos inteiros, mesmo com cache valido (ex.: [2019, 2020])
+  anos_revisar: []
 
   # Procurar links novos do BEPS e do INSS antes da coleta e atualizar os catalogos em config/?
   atualizar_catalogos: true
@@ -376,6 +379,10 @@ default:
   # Quantos dias os caches dos grupos 05, 06 e 07 podem ser reaproveitado sem nova busca?
   # 0 = desativa esse cache por completo
   dias_validade_cache: 0
+
+  # Baixar de novo todos os meses do CAGED no periodo, mesmo os que ja estao no CSV?
+  # false = so os que faltam (cada mes tem ~50 MB)
+  caged_refazer: false
   
   # Qual o tamanho da janela movel (em meses) usada para o z-score "recente"?
   # Recomenda-se entre 24 e 36 meses
@@ -390,21 +397,50 @@ default:
   cobertura_minima: 0.7
 ```
 
-### Convenção de valores
+### O que é relido a cada execução
 
-- Um ano específico (ex.: `2024`) refere-se literalmente àquele ano.
-- **`0`** (para `ano_reprocessamento`) e **`[0]`** (para `anos_revisar`) são resolvidos como o ano corrente **no momento da execução**. De janeiro a junho, incluem também o ano anterior, porque os últimos meses dele ainda estão sendo publicados. Isto permite uma rotina recorrente (mensal, por exemplo) sem precisar editar o YAML a cada virada de ano.
-- **`~`** (para `ano_reprocessamento`) e **`[]`** (para `anos_revisar`) significam "nenhum". Nenhum recorte é aplicado: tudo é coletado, desde a data inicial existente em cada script de `01` a `07`.
+As fontes revisam dados já publicados, então cada execução relê os **últimos 12 meses** (`meses_revisar`), em qualquer época do ano. Nas internações do DataSUS, as revisões observadas quase desaparecem depois de 6 meses.
 
-### Distinção conceitual entre `ano_reprocessamento` e `anos_revisar`
+| Fonte | Relido | Não é tocado |
+|---|---|---|
+| Banco Central, BEPS, INSS, MDS, MEI, PNAD, DIEESE, aluguel | Últimos 12 meses | O que é mais antigo |
+| Internações (SIH), SCR e gás de cozinha | Últimos 12 meses, arredondados para o ano inteiro, porque os arquivos são anuais ou semestrais | O que é mais antigo |
+| Óbitos e nascimentos (SIM e SINASC) | Os dois últimos anos publicados, a cada três meses | O que é mais antigo |
+| Energia (ANEEL) | A série inteira, porque é encadeada | Nada |
+| CAGED | Nada: só entram os meses que faltam, a não ser com `caged_refazer: true` | O que já existe |
 
-- **`ano_reprocessamento`** é um **piso de busca**: "a partir de quando devo procurar". Não apaga nada: para fontes com cache já bem-sucedido, o cache continua sendo usado (exceto para o ano corrente, que algumas fontes sempre rebuscam por regra própria). Serve principalmente para **preencher lacunas**.
-- **`anos_revisar`** é uma lista de anos em que **não se confia** no que já está guardado: separa o `.rds` correspondente e força rebusca real, mesmo do que já tinha dado certo antes. Se a nova busca falhar, o cache anterior volta ao lugar. É a única ferramenta que captura revisão retroativa silenciosa de uma fonte externa.
-- **Composição**: como o piso efetivo de `ano_reprocessamento` é sempre puxado para baixo pelo menor valor em `anos_revisar`, configurar `anos_revisar` com um ano isolado e distante (ex.: `[2019]`) amplia a janela de busca de **todas** as fontes que respeitam `data_reprocessamento` até hoje. Isto é inofensivo para fontes com cache (os anos intermediários já estão salvos), mas gera rebusca real nas poucas fontes sem cache algum (a API do BCB).
+Para casos especiais:
+
+- **`ano_reprocessamento`** (ex.: `2019`) estende a busca até um ano mais antigo, aproveitando o que está em cache. Serve para **preencher lacunas**.
+- **`anos_revisar`** (ex.: `[2019, 2020]`) refaz anos inteiros, mesmo com cache. Serve quando **não se confia** no que está guardado. Se a nova busca falhar, o cache anterior volta ao lugar.
+- **`~`** e **`[]`** significam "nenhum". Com os três desligados, é buscado o histórico completo de cada fonte.
 
 ### Defasagem dos dados de saúde
 
-O SIH (internações) sai com cerca de 3 meses de atraso; SINASC e SIM (nascimentos e óbitos), com um ano ou mais. Não é preciso ajustar o `pipeline.yml` para isso: o `04_saude.R` sempre busca os anos que ainda faltam e, quando o cache tem mais de 90 dias, baixa de novo os dois mais recentes, porque o DataSUS publica primeiro uma versão preliminar.
+O SIH (internações) sai entre 2 e 3 meses depois; SINASC e SIM (nascimentos e óbitos), com um ano ou mais. Não é preciso ajustar o `pipeline.yml` para isso: o `04_saude.R` sempre busca os anos que ainda faltam e, quando o cache tem mais de 90 dias, baixa de novo os dois mais recentes, porque o DataSUS publica primeiro uma versão preliminar. Numa máquina sem cache, como a do GitHub, essa revisão é trimestral.
+
+---
+
+## Atualização mensal no GitHub
+
+Todo dia 23, por volta das 8h, o GitHub Actions executa `.github/workflows/atualizacao-mensal.yml`:
+
+1. Roda os testes, a coleta e o cálculo, a partir dos dados já versionados.
+2. Compara o resultado com o publicado (`R/comum/conferencia.R`).
+3. Se não houver bloqueio, abre um **pull request** com a conferência e o relatório da execução.
+   O dia 23 foi escolhido pelas datas das fontes: um mês fica razoavelmente completo cerca de dois meses depois, quando já saíram as internações (DataSUS) e o SCR (Banco Central).
+4. **Nada é publicado até alguém clicar em *Merge***. Depois disso, o painel se atualiza sozinho.
+
+| Situação | O que acontece |
+|---|---|
+| Script com falha, mês ou dado que sumiu, revisão acima de 0,5 em mês consolidado, mais de 10% dos meses mudando de faixa, índice acima de 5 em módulo | **Bloqueio**: não abre o pull request, e o GitHub avisa por e-mail |
+| Coleta parcial, valor muito fora do comum, dado antigo que mudou mais de 5%, nenhum mês novo | **Aviso** no pull request, para quem for aprovar |
+
+Para rodar fora da data: aba *Actions → Atualização mensal → Run workflow*. Os limites estão em `LIMITES`, em `R/comum/conferencia.R`.
+
+**Links do INSS**: o portal do INSS recusa acessos vindos do GitHub. Antes do dia 23, rode `R/atualizar_catalogos.R` no computador e envie as mudanças em `config/`. Sem isso, a série de benefícios indeferidos fica projetada no mês novo, e o relatório avisa.
+
+**Antes de trabalhar no computador**, faça *Pull origin*, para receber o que a rotina publicou.
 
 ---
 
@@ -416,8 +452,9 @@ Configure apenas os parâmetros abaixo do arquivo `config/pipeline.yml` para os 
 
 ```yaml
 rodar_coleta: true
-ano_reprocessamento: 0
-anos_revisar: [0]
+meses_revisar: 12
+ano_reprocessamento: ~
+anos_revisar: []
 ```
 
 Abra `R/rodar_pipeline.R` e execute. A configuração ativa é impressa no console antes de qualquer coisa rodar, para conferência.
@@ -428,6 +465,7 @@ Altere apenas os parâmetros abaixo do arquivo `config/pipeline.yml` para os val
 
 ```yaml
 rodar_coleta: true
+meses_revisar: ~
 ano_reprocessamento: ~
 anos_revisar: []
 ```
@@ -436,14 +474,14 @@ Isso faz cada uma das 7 fontes buscar seu histórico completo desde a origem (20
 
 Alguns boletins antigos do BEPS têm nomes sem data, que não podem ser descobertos sozinhos. Por isso, mantenha o `beps_catalogo.csv` que acompanha o projeto.
 
-**Após o bootstrap, volte para a configuração de manutenção/uso mensal acima.** Deixar `~`/`[]` permanentemente faz toda execução futura reprocessar décadas de histórico desnecessariamente — inofensivo para fontes com cache, mas desperdício real de rede para as que não têm (ex.: `01_credito.R`).
+**Após o bootstrap, volte para a configuração de manutenção/uso mensal acima.** Deixar `meses_revisar: ~` permanentemente faz toda execução futura reprocessar décadas de histórico desnecessariamente — inofensivo para fontes com cache, mas desperdício real de rede para as que não têm (ex.: `01_credito.R`).
 
 ### O que o console mostra, em ordem
 
 1. Configuração ativa (via `mostrar_configuracao()`)
 2. `[CATALOGOS]`: links novos, alterados e meses sem link
-3. `[ANOS_REVISAR]`: quantos arquivos de cache serão refeitos, por pasta
-4. `[REPROCESSAMENTO]`: período efetivo de busca, e se foi ajustado por `anos_revisar`
+3. `[RELEITURA]`: quantos arquivos de cache serão refeitos, por pasta
+4. `[REPROCESSAMENTO]`: período efetivo de busca
 5. Um bloco por script (01 a 12), com horário de início e duração (em min.)
 6. `[PIPELINE COMPLETO]`: duração total e pasta do relatório e dos logs
 
@@ -528,6 +566,7 @@ O autor mantém responsabilidade integral pela exatidão, integridade e original
 | `08` | Nomes digitados errado (`evitageis`) deixavam duas séries em nível, em vez de variação anual | Regras no cadastro; nome inexistente interrompe a execução |
 | `08`/`09` | Seis meses sumiam do índice, e médias móveis tratavam os vizinhos como consecutivos | Lacunas preenchidas; buraco interrompe a execução |
 | `05`/`08` | Dez meses do CAGED (2008 a 2014) vinham de downloads cortados no meio, aceitos como completos, e o `08` excluía o mês errado (12 meses depois) | Arquivos baixados de novo e recontados; download incompleto conta como falha, e o `05` detecta e refaz meses truncados |
+| `07` | A série de aluguel era, na verdade, o **INPC geral**: a consulta ao IBGE ignorava o filtro do item. Entre 22 e 23/12/2026, a edição publicada misturou as duas | Série inteira refeita com o aluguel residencial; o script para se o IBGE devolver outro item |
 | `03` | Links trocados no catálogo do BEPS em 2007-12, 2012-07 e 2013-07 | Links corrigidos; repetição passa a gerar aviso |
 | `06` | Entrada de distribuidoras parecia aumento de cortes e queda da inadimplência; meses finais incompletos pareciam queda; uma taxa de 991% passava sem filtro | Séries encadeadas; meses incompletos e taxas acima de 100% descartados |
 | `05` | Mês do CAGED podia ser gravado só com o arquivo complementar | Exige os dois arquivos |

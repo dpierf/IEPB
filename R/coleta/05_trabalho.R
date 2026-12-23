@@ -109,7 +109,9 @@ consultar_mei_mes <- function(ano, mes) {
 coletar_mei <- function() {
   # Só meses encerrados: o do mês em curso ainda está mudando
   mes_atual <- as.Date(format(DATA_FIM, '%Y-%m-01'))
-  datas     <- seq(as.Date('2009-07-01'), mes_atual - 1, by = 'month')
+  # Um mês antes do início, porque a série é a variação entre meses vizinhos
+  inicio    <- max(as.Date('2009-07-01'), seq(as.Date(DATA_INICIO), length.out = 2, by = '-1 month')[2])
+  datas     <- seq(inicio, mes_atual - 1, by = 'month')
   
   dados <- map(datas, function(d) {
     ano <- as.integer(format(d, '%Y'))
@@ -300,6 +302,16 @@ processar_caged_novo_mes <- function(ano, mes) {
   )
 }
 
+# Os arquivos do CAGED não mudam depois de publicados e são grandes (~50 MB por mês), então
+# só se baixa o que falta no CSV. Para refazer tudo: caged_refazer: true no pipeline.yml
+CAGED_REFAZER <- Sys.getenv('IEPB_CAGED_REFAZER') == 'sim'
+caged_que_temos <- if (CAGED_REFAZER || !file.exists(ARQUIVO_SAIDA)) character(0) else {
+  read_csv(ARQUIVO_SAIDA, show_col_types = FALSE) |>
+    filter(serie == 'caged_demissao_sjc', !is.na(valor)) |>
+    pull(data) |>
+    as.character()
+}
+
 plan(multisession, workers = 3)
 
 datas_antigo <- if (as.Date(DATA_INICIO) <= as.Date('2019-12-01')) {
@@ -309,6 +321,10 @@ datas_antigo <- if (as.Date(DATA_INICIO) <= as.Date('2019-12-01')) {
 }
 
 datas_novo <- seq(max(as.Date('2020-01-01'), as.Date(DATA_INICIO)), DATA_FIM, by = 'month')
+
+datas_antigo <- datas_antigo[!as.character(datas_antigo) %in% caged_que_temos]
+datas_novo   <- datas_novo[!as.character(datas_novo) %in% caged_que_temos]
+message('[CAGED] Meses a buscar: ', length(datas_antigo) + length(datas_novo))
 
 dados_antigo <- furrr::future_map(
   datas_antigo,
@@ -324,8 +340,11 @@ dados_novo <- furrr::future_map(
 
 plan(sequential)
 
-dados_caged <- compact(c(dados_antigo, dados_novo)) |>
-  bind_rows()
+dados_caged <- bind_rows(
+  tibble(data = as.Date(character()), admissoes_total = integer(),
+         desligamentos_total = integer(), demissao_sjc = integer()),
+  compact(c(dados_antigo, dados_novo))
+)
 
 # Arquivos lidos pela metade (ver meses_truncados): tenta recuperar; o cache só é trocado se o novo arquivo trouxer mais dados
 for (d in as.list(meses_truncados(dados_caged))) {

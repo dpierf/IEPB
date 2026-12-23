@@ -1,0 +1,1146 @@
+data,area,fonte,serie,codigo_serie,valor
+2007-01-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,626850
+2007-02-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,613990
+2007-03-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,697136
+2007-04-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,559323
+2007-05-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,653265
+2007-06-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,612574
+2007-07-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,623654
+2007-08-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,653885
+2007-09-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,562627
+2007-10-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,628416
+2007-11-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,623362
+2007-12-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,705594
+2008-01-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,681827
+2008-02-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,697134
+2008-03-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,709815
+2008-04-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,693033
+2008-05-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,691237
+2008-06-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,676030
+2008-07-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,751088
+2008-08-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,525985
+2008-09-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,695434
+2008-10-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,774537
+2008-11-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,787717
+2008-12-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,943246
+2009-01-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,817479
+2009-02-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,791986
+2009-03-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,879264
+2009-04-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,766332
+2009-05-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,754743
+2009-06-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,500400
+2009-07-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,768180
+2009-08-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,437626
+2009-09-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,724217
+2009-10-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,693367
+2009-11-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,664311
+2009-12-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,834353
+2010-01-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,692736
+2010-02-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,761127
+2010-03-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,904554
+2010-04-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,754264
+2010-05-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,449374
+2010-06-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,539882
+2010-07-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,743568
+2010-08-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,786178
+2010-09-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,795585
+2010-10-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,776633
+2010-11-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,815346
+2010-12-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,677314
+2011-01-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,789880
+2011-02-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,852257
+2011-03-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,563681
+2011-04-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,792608
+2011-05-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,900448
+2011-06-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,875322
+2011-07-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,842361
+2011-08-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,872817
+2011-09-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,832160
+2011-10-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,810515
+2011-11-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,861343
+2011-12-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,911329
+2012-01-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,833139
+2012-02-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,860688
+2012-03-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,959559
+2012-04-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,821467
+2012-05-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,574397
+2012-06-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,859302
+2012-07-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,848060
+2012-08-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,602461
+2012-09-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,784241
+2012-10-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,869044
+2012-11-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,867846
+2012-12-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,899943
+2013-01-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,927264
+2013-02-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,909123
+2013-03-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,955546
+2013-04-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,911686
+2013-05-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,950772
+2013-06-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,894243
+2013-07-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,938536
+2013-08-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,922797
+2013-09-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,842450
+2013-10-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,948827
+2013-11-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,867742
+2013-12-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,812978
+2014-01-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,906169
+2014-02-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,966347
+2014-03-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,777454
+2014-04-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,936906
+2014-05-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,982098
+2014-06-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,895591
+2014-07-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,948637
+2014-08-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,895199
+2014-09-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,731179
+2014-10-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,959735
+2014-11-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,904163
+2014-12-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,929002
+2015-01-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,893319
+2015-02-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,948448
+2015-03-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,956343
+2015-04-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,909523
+2015-05-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,924643
+2015-06-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,942372
+2015-07-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,945131
+2015-08-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,879717
+2015-09-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,864599
+2015-10-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,869473
+2015-11-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,819447
+2015-12-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,885576
+2016-01-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,776427
+2016-02-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,867669
+2016-03-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,952823
+2016-04-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,813542
+2016-05-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,822483
+2016-06-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,834388
+2016-07-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,791324
+2016-08-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,788744
+2016-09-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,721453
+2016-10-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,731645
+2016-11-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,777910
+2016-12-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,781143
+2017-01-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,767510
+2017-02-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,764166
+2017-03-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,828460
+2017-04-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,654864
+2017-05-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,733242
+2017-06-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,726202
+2017-07-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,676637
+2017-08-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,727733
+2017-09-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,662372
+2017-10-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,656476
+2017-11-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,680726
+2017-12-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,680379
+2018-01-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,678226
+2018-02-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,709418
+2018-03-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,761685
+2018-04-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,677428
+2018-05-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,727046
+2018-06-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,693904
+2018-07-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,680491
+2018-08-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,724355
+2018-09-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,625755
+2018-10-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,689800
+2018-11-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,647557
+2018-12-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,701304
+2019-01-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,705260
+2019-02-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,740666
+2019-03-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,750920
+2019-04-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,694744
+2019-05-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,748003
+2019-06-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,694260
+2019-07-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,728568
+2019-08-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,705944
+2019-09-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,653799
+2019-10-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,725222
+2019-11-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,658956
+2019-12-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,660306
+2020-01-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,680496
+2020-02-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,719605
+2020-03-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,974048
+2020-04-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,1160420
+2020-05-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,807972
+2020-06-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,634230
+2020-07-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,604688
+2020-08-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,584877
+2020-09-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,592009
+2020-10-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,610957
+2020-11-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,571974
+2020-12-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,653046
+2021-01-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,662132
+2021-02-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,708045
+2021-03-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,813158
+2021-04-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,718998
+2021-05-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,819427
+2021-06-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,742543
+2021-07-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,691701
+2021-08-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,736333
+2021-09-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,730166
+2021-10-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,795504
+2021-11-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,759491
+2021-12-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,842078
+2022-01-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,795179
+2022-02-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,864777
+2022-03-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,926131
+2022-04-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,837815
+2022-05-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,798847
+2022-06-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,791370
+2022-07-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,786243
+2022-08-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,841737
+2022-09-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,768674
+2022-10-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,769644
+2022-11-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,783757
+2022-12-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,863931
+2023-01-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,860363
+2023-02-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,848573
+2023-03-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,953467
+2023-04-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,809749
+2023-05-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,881374
+2023-06-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,861125
+2023-07-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,826074
+2023-08-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,885325
+2023-09-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,792516
+2023-10-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,826442
+2023-11-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,832893
+2023-12-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,889331
+2024-01-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,851168
+2024-02-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,934414
+2024-03-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,937863
+2024-04-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,904930
+2024-05-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,902546
+2024-06-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,840314
+2024-07-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,876161
+2024-08-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,873205
+2024-09-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,813245
+2024-10-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,920193
+2024-11-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,845641
+2024-12-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,905435
+2025-01-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,919652
+2025-02-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,981440
+2025-03-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,949068
+2025-04-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,895874
+2025-05-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,926665
+2025-06-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,864736
+2025-07-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,932580
+2025-08-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,913483
+2025-09-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,906123
+2025-10-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,976680
+2025-11-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,839866
+2025-12-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,931001
+2026-01-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,881433
+2026-02-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,958105
+2026-03-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,989476
+2026-04-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,952712
+2026-05-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,914527
+2026-06-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,896128
+2026-07-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,956582
+2026-08-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,900273
+2026-09-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,905807
+2026-10-01,trabalho_informalidade,CAGED,caged_demissao_sjc,NA,954678
+2007-01-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9078111574477532
+2007-02-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8699005130359653
+2007-03-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.88361141419048606
+2007-04-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.7627630600078086
+2007-05-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8359354524981504
+2007-06-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8483085881953125
+2007-07-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8933319893997237
+2007-08-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8936365746779277
+2007-09-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.7948454896605126
+2007-10-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8397283987441253
+2007-11-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.894682103212452
+2007-12-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.3517279502448991
+2008-01-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8908101475870984
+2008-02-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8511425599967464
+2008-03-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8558717222323011
+2008-04-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8040645095192921
+2008-05-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8539251534086698
+2008-06-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.7926062849058109
+2008-07-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.864774475515169
+2008-08-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8244822337435685
+2008-09-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8180584868751571
+2008-10-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.957689644123332
+2008-11-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.031999554745178
+2008-12-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.7381344958125728
+2009-01-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.0836365130902963
+2009-02-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.992558898921328
+2009-03-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9754718350192424
+2009-04-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9213556114054172
+2009-05-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.90244739817956
+2009-06-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8930745093143736
+2009-07-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9010128159372786
+2009-08-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8119082716759285
+2009-09-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8306379812011424
+2009-10-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8389332701031791
+2009-11-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8254157870638048
+2009-12-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.3885815470747724
+2010-01-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.871376187376902
+2010-02-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8627909856445662
+2010-03-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8536217511105495
+2010-04-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8162323991385931
+2010-05-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8313009735479311
+2010-06-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8878161156181392
+2010-07-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.892542074723659
+2010-08-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8279875610329192
+2010-09-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8537977063636122
+2010-10-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8736195145430368
+2010-11-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.912328331024966
+2010-12-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.3190227725059531
+2011-01-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9078819887661403
+2011-02-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8437589895933546
+2011-03-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.984305495766968
+2011-04-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8465800410059187
+2011-05-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8682116314148061
+2011-06-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8791160932912864
+2011-07-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9171630237679764
+2011-08-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8959493990398405
+2011-09-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8814095764895129
+2011-10-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.924218685230865
+2011-11-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9736272403114744
+2011-12-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.3127632559953597
+2012-01-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9305312914478028
+2012-02-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9134513597791344
+2012-03-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.940596248950762
+2012-04-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8793315837097027
+2012-05-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9177401777003372
+2012-06-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9318043405558588
+2012-07-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9187242369987926
+2012-08-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9480665093029714
+2012-09-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9096955873775414
+2012-10-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9608390136678788
+2012-11-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9716217264480954
+2012-12-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.410285200988098
+2013-01-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9838931889925272
+2013-02-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9304298722223882
+2013-03-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9391882099215424
+2013-04-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8984025644822511
+2013-05-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.960578439753886
+2013-06-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.930122774368946
+2013-07-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9767232842383238
+2013-08-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9308483868433812
+2013-09-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8830944835050164
+2013-10-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9484586981955412
+2013-11-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.970659146602934
+2013-12-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.410630393907112
+2014-01-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9833556139582256
+2014-02-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.868879202043454
+2014-03-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.0022014811519564
+2014-04-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9434184422675792
+2014-05-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9681897241065728
+2014-06-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9845291620689676
+2014-07-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9932470687778832
+2014-08-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9420036847745162
+2014-09-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9230289768303412
+2014-10-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.0176230655393212
+2014-11-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9948041110820418
+2014-12-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.4720111207787263
+2015-01-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.0511057475373322
+2015-02-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.001466566830813
+2015-03-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9887844422380162
+2015-04-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.064036929175659
+2015-05-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.078926292719396
+2015-06-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.0765129856502458
+2015-07-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.1129997073121165
+2015-08-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.062156379570264
+2015-09-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.0720580975100529
+2015-10-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.136676595655273
+2015-11-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.1107890141373056
+2015-12-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.650150322071991
+2016-01-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.082730863705769
+2016-02-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.0819210101674734
+2016-03-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.0864149117669528
+2016-04-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.0499169956392924
+2016-05-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.0600128430707336
+2016-06-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.0755600894117765
+2016-07-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.08109855129789
+2016-08-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.027081631741494
+2016-09-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.0343735589085377
+2016-10-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.0676800995263624
+2016-11-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.1057714173371735
+2016-12-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.531798090492835
+2017-01-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.0333512342666302
+2017-02-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9715293273032088
+2017-03-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.0504419137863783
+2017-04-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9475798047028944
+2017-05-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9724307065250198
+2017-06-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.991690709263662
+2017-07-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9692576449129536
+2017-08-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.971746307226338
+2017-09-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.970049821171516
+2017-10-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9355129022182672
+2017-11-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.011055965202312
+2017-12-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.3607995290944512
+2018-01-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.93941446386059
+2018-02-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9520080943398446
+2018-03-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9581010526410044
+2018-04-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9112045815855504
+2018-05-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.973654013538138
+2018-06-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.000566151990825
+2018-07-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9611880704108556
+2018-08-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9184060847244984
+2018-09-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8887599213018724
+2018-10-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9548785386814558
+2018-11-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9506782331467428
+2018-12-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.347982874592283
+2019-01-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9741069723955108
+2019-02-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8808636164713848
+2019-03-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.0342505453239317
+2019-04-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.905719220036257
+2019-05-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.976144953180574
+2019-06-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9611923987225444
+2019-07-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9670820597225488
+2019-08-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.912191561529998
+2019-09-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8828269171717412
+2019-10-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9480958262457015
+2019-11-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.923185355427968
+2019-12-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.310149488115231
+2020-01-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9330838001250554
+2020-02-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8652453470464542
+2020-03-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.1465473705474378
+2020-04-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,2.274404428241471
+2020-05-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.512537947273806
+2020-06-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.057909094409965
+2020-07-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.898063896277785
+2020-08-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8356001218591306
+2020-09-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.7984814401293608
+2020-10-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.7651784405068448
+2020-11-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.7513803020968456
+2020-12-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.0739021562647455
+2021-01-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8615876184124062
+2021-02-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.7900582995816735
+2021-03-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9069765020063778
+2021-04-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.928072970025447
+2021-05-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9278810536326794
+2021-06-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8515759443899135
+2021-07-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8309390849676206
+2021-08-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8232704605108659
+2021-09-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8306586436679746
+2021-10-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8611655320231726
+2021-11-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8208364188588693
+2021-12-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.1659460440011584
+2022-01-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.907623658369977
+2022-02-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8419915857629888
+2022-03-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9305246361456014
+2022-04-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9171144786759494
+2022-05-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8587954046878548
+2022-06-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8525740591246769
+2022-07-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8817859475067982
+2022-08-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.860822772507242
+2022-09-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8496480351893635
+2022-10-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.906601337331207
+2022-11-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.918430265626554
+2022-12-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.3005243068545245
+2023-01-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.958904881130748
+2023-02-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8802622659768321
+2023-03-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9106245400850624
+2023-04-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9073201001030348
+2023-05-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9243558240441746
+2023-06-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9220861430071748
+2023-07-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.927175749039064
+2023-08-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.896226277492466
+2023-09-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8915272411287792
+2023-10-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9072764990555334
+2023-11-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9324384466601
+2023-12-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.2850912858716752
+2024-01-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9187278407021982
+2024-02-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8728517661797744
+2024-03-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8957322887822147
+2024-04-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8965733747834465
+2024-05-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.939842170835379
+2024-06-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9009179748434372
+2024-07-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.913889941890858
+2024-08-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.896630032273297
+2024-09-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8845967064665717
+2024-10-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9396179902773296
+2024-11-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9469191697661236
+2024-12-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.342793420469793
+2025-01-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9431657743835083
+2025-02-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8320352636318358
+2025-03-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9661200311357968
+2025-04-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8841599431498124
+2025-05-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9452150989094114
+2025-06-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9225009594662416
+2025-07-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9456541601347848
+2025-08-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9324386819137792
+2025-09-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.90785571546556
+2025-10-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9633807342012628
+2025-11-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9533780846623708
+2025-12-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,1.3976151865910638
+2026-01-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9539836625202424
+2026-02-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.8940953977590631
+2026-03-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.906474072979186
+2026-04-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9630920046368072
+2026-05-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9702019758712552
+2026-06-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.93248857637047
+2026-07-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9780395143391792
+2026-08-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.929106050137645
+2026-09-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.9489210217036044
+2026-10-01,trabalho_informalidade,CAGED,caged_rotatividade_ratio,NA,0.99354856882722975
+2009-08-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,6935
+2009-09-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,-6612
+2009-10-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,23403
+2009-11-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,10895
+2009-12-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,8311
+2010-01-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,26090
+2010-02-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,45824
+2010-03-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,61659
+2010-04-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,52817
+2010-05-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,-201233
+2010-06-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,316291
+2010-07-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,65296
+2010-08-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,66846
+2010-09-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,67540
+2010-10-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,103311
+2010-11-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,84022
+2010-12-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,39064
+2011-01-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,72019
+2011-02-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,59439
+2011-03-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,57220
+2011-04-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,56462
+2011-05-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,71756
+2011-06-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,77495
+2011-07-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,99404
+2011-08-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,88196
+2011-09-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,88576
+2011-10-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,81825
+2011-11-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,79265
+2011-12-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,53581
+2012-01-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,113441
+2012-02-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,78358
+2012-03-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,101073
+2012-04-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,79765
+2012-05-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,95016
+2012-06-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,83952
+2012-07-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,92211
+2012-08-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,94032
+2012-09-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,80262
+2012-10-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,87631
+2012-11-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,68774
+2012-12-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,34137
+2013-01-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,70539
+2013-02-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,72403
+2013-03-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,79641
+2013-04-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,87914
+2013-05-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,89526
+2013-06-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,79334
+2013-07-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,101945
+2013-08-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,94500
+2013-09-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,95062
+2013-10-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,97774
+2013-11-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,79497
+2013-12-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,46041
+2014-01-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,153106
+2014-02-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,10762
+2014-03-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,75644
+2014-04-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,96307
+2014-05-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,82166
+2014-06-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,82651
+2014-07-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,73608
+2014-08-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,108560
+2014-09-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,88179
+2014-10-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,96503
+2014-11-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,79645
+2014-12-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,46168
+2015-01-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,71498
+2015-02-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,64386
+2015-03-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,87177
+2015-04-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,88261
+2015-05-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,90056
+2015-06-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,93349
+2015-07-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,80222
+2015-08-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,124397
+2015-09-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,98814
+2015-10-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,94695
+2015-11-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,88198
+2015-12-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,46481
+2016-01-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,87221
+2016-02-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,78801
+2016-03-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,93406
+2016-04-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,79782
+2016-05-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,90629
+2016-06-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,85861
+2016-07-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,90479
+2016-08-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,99970
+2016-09-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,58189
+2016-10-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,95891
+2016-11-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,71461
+2016-12-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,37592
+2017-01-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,103139
+2017-02-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,87915
+2017-03-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,96701
+2017-04-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,74892
+2017-05-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,106889
+2017-06-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,91313
+2017-07-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,99569
+2017-08-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,112746
+2017-09-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,86777
+2017-10-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,98768
+2017-11-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,86942
+2017-12-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,43043
+2018-01-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,113095
+2018-02-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,-1266941
+2018-03-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,117006
+2018-04-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,122135
+2018-05-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,120180
+2018-06-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,103473
+2018-07-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,119516
+2018-08-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,138549
+2018-09-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,120018
+2018-10-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,136799
+2018-11-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,113041
+2018-12-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,63991
+2019-01-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,153369
+2019-02-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,136420
+2019-03-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,125437
+2019-04-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,146396
+2019-05-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,127167
+2019-06-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,122936
+2019-07-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,156959
+2019-08-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,163428
+2019-09-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,159600
+2019-10-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,171709
+2019-11-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,141904
+2019-12-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,85661
+2020-01-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,174730
+2020-02-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,144248
+2020-03-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,169567
+2020-04-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,119531
+2020-05-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,120343
+2020-06-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,164569
+2020-07-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,194859
+2020-08-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,175890
+2020-09-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,206282
+2020-10-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,184135
+2020-11-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,171064
+2020-12-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,61197
+2021-01-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,211653
+2021-02-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,193511
+2021-03-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,194024
+2021-04-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,170217
+2021-05-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,177953
+2021-06-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,182464
+2021-07-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,122928
+2021-08-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,182343
+2021-09-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,140119
+2021-10-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,147539
+2021-11-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,158995
+2021-12-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,86097
+2022-01-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,151769
+2022-02-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,157557
+2022-03-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,165593
+2022-04-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,140057
+2022-05-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,151515
+2022-06-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,138750
+2022-07-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,118901
+2022-08-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,153203
+2022-09-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,120553
+2022-10-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,107928
+2022-11-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,93503
+2022-12-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,36389
+2023-01-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,5057
+2023-02-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,73138
+2023-03-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,94485
+2023-04-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,73541
+2023-05-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,95059
+2023-06-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,86988
+2023-07-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,107881
+2023-08-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,109126
+2023-09-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,67009
+2023-10-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,101408
+2023-11-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,69346
+2023-12-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,15173
+2024-01-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,-291787
+2024-02-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,105746
+2024-03-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,84498
+2024-04-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,86704
+2024-05-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,70483
+2024-06-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,91302
+2024-07-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,111674
+2024-08-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,91212
+2024-09-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,108552
+2024-10-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,77484
+2024-11-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,56042
+2024-12-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,35862
+2025-01-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,-734211
+2025-02-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,168294
+2025-03-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,130867
+2025-04-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,122106
+2025-05-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,102721
+2025-06-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,120655
+2025-07-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,129160
+2025-08-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,119882
+2025-09-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,144040
+2025-10-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,127790
+2025-11-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,75174
+2025-12-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,-102488
+2026-01-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,-391627
+2026-02-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,201729
+2026-03-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,192354
+2026-04-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,148193
+2026-05-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,119023
+2026-06-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,143190
+2026-07-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,82484
+2026-08-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,240867
+2026-09-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,138494
+2026-10-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,148616
+2026-11-01,trabalho_informalidade,Receita Federal,mei_variacao_mensal,NA,155769
+2012-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,270918
+2012-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,273802
+2012-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,274072
+2012-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,275073
+2012-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,276848
+2012-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,278646
+2012-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,279069
+2012-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,279450
+2012-10-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,279602
+2012-11-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,278994
+2012-12-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,279179
+2013-01-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,279647
+2013-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,280554
+2013-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,282393
+2013-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,283877
+2013-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,287117
+2013-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,289885
+2013-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,292392
+2013-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,293114
+2013-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,294535
+2013-10-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,294426
+2013-11-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,292504
+2013-12-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,291152
+2014-01-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,293537
+2014-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,296478
+2014-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,297125
+2014-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,297302
+2014-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,296290
+2014-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,295585
+2014-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,297643
+2014-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,299909
+2014-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,302142
+2014-10-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,300758
+2014-11-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,301023
+2014-12-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,300466
+2015-01-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,298347
+2015-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,297247
+2015-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,297238
+2015-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,295845
+2015-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,296801
+2015-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,294682
+2015-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,293090
+2015-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,293302
+2015-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,292907
+2015-10-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,290701
+2015-11-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,289630
+2015-12-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,288892
+2016-01-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,285645
+2016-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,285429
+2016-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,283680
+2016-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,285307
+2016-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,282172
+2016-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,281373
+2016-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,283070
+2016-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,281969
+2016-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,282540
+2016-10-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,283765
+2016-11-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,285197
+2016-12-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,284613
+2017-01-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,283787
+2017-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,284029
+2017-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,283710
+2017-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,284715
+2017-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,285374
+2017-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,286581
+2017-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,287309
+2017-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,289533
+2017-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,291639
+2017-10-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,294084
+2017-11-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,294835
+2017-12-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,294618
+2018-01-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,294013
+2018-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,292456
+2018-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,294014
+2018-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,294600
+2018-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,295022
+2018-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,295444
+2018-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,298054
+2018-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,298445
+2018-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,299876
+2018-10-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,301142
+2018-11-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,302706
+2018-12-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,302882
+2019-01-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,302554
+2019-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,301099
+2019-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,301477
+2019-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,300945
+2019-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,302078
+2019-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,301984
+2019-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,303681
+2019-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,304553
+2019-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,307794
+2019-10-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,310484
+2019-11-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,309917
+2019-12-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,309484
+2020-01-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,308288
+2020-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,305668
+2020-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,298964
+2020-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,292194
+2020-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,287450
+2020-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,285977
+2020-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,284818
+2020-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,287805
+2020-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,289911
+2020-10-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,291149
+2020-11-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,288984
+2020-12-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,288167
+2021-01-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,285922
+2021-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,285970
+2021-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,283969
+2021-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,285803
+2021-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,285318
+2021-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,286758
+2021-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,286017
+2021-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,284849
+2021-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,283776
+2021-10-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,283075
+2021-11-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,283321
+2021-12-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,285057
+2022-01-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,284797
+2022-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,286071
+2022-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,288911
+2022-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,293900
+2022-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,298579
+2022-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,303972
+2022-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,307773
+2022-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,312967
+2022-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,316108
+2022-10-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,319438
+2022-11-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,319213
+2022-12-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,318471
+2023-01-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,316694
+2023-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,316440
+2023-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,316020
+2023-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,316725
+2023-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,319629
+2023-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,322346
+2023-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,324287
+2023-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,328095
+2023-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,330409
+2023-10-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,334406
+2023-11-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,334857
+2023-12-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,337343
+2024-01-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,337610
+2024-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,337187
+2024-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,340907
+2024-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,344846
+2024-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,348744
+2024-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,347329
+2024-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,350789
+2024-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,351479
+2024-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,355459
+2024-10-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,358182
+2024-11-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,359254
+2024-12-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,357978
+2025-01-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,358231
+2025-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,359029
+2025-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,360602
+2025-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,364377
+2025-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,369429
+2025-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,369662
+2025-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,369515
+2025-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,370806
+2025-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,373062
+2025-10-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,378852
+2025-11-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,382131
+2025-12-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,383984
+2026-01-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,383081
+2026-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,384505
+2026-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,383920
+2026-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,381881
+2026-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,382652
+2026-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,384812
+2026-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,387065
+2026-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,388312
+2026-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_massa_rendimento_real,NA,390272
+2003-01-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,48.577322022978635
+2003-02-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,48.12470828628273
+2003-03-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,48.82075633863343
+2003-04-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,49.41162953020134
+2003-05-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,49.41920094132749
+2003-06-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,49.69373297002725
+2003-07-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,49.50578803912137
+2003-08-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,50.00277969338497
+2003-09-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,50.63596247576123
+2003-10-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,49.72618508970378
+2003-11-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,50.32127360699234
+2003-12-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,50.835204981837045
+2004-01-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,50.56849133591224
+2004-02-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,50.56657836176751
+2004-03-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,50.606636771300444
+2004-04-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,50.99893126571668
+2004-05-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,50.371404803992924
+2004-06-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,50.22158496816604
+2004-07-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,50.46346992153443
+2004-08-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,50.746460720130926
+2004-09-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,50.91200810331729
+2004-10-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,50.67725434694703
+2004-11-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,50.27883976231241
+2004-12-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,50.69461077844311
+2005-01-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,50.000346921075455
+2005-02-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,49.13621378109961
+2005-03-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,49.18836156467775
+2005-04-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,48.878995781877315
+2005-05-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,48.75922671353251
+2005-06-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,49.09780186690755
+2005-07-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,49.288037796542014
+2005-08-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,49.461013215859026
+2005-09-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,49.323202144027
+2005-10-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,49.45270471464019
+2005-11-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,49.19051532102372
+2005-12-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,48.70185185185184
+2006-01-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,48.34234180368709
+2006-02-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,47.98970919465438
+2006-03-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,47.69737145145947
+2006-04-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,47.34239059438275
+2006-05-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,47.56295852073963
+2006-06-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,48.115090224072965
+2006-07-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,48.099141080067135
+2006-08-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,48.1285679410185
+2006-09-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,48.61995077457651
+2006-10-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,48.25753398152179
+2006-11-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,48.25305177899913
+2006-12-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,48.39445220322658
+2007-01-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,47.83292890902889
+2007-02-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,47.46816156670746
+2007-03-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,47.917855926844695
+2007-04-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,47.47353314458654
+2007-05-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,47.45773226042428
+2007-06-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,47.753272648461206
+2007-07-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,47.33158324919467
+2007-08-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,46.27300499643112
+2007-09-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,46.75452873779999
+2007-10-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,46.59790147273326
+2007-11-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,46.31888203402505
+2007-12-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,46.81255100605037
+2008-01-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,46.09501626667923
+2008-02-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,45.212395754359356
+2008-03-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,45.494650516095575
+2008-04-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,44.85193245778611
+2008-05-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,45.14012804336651
+2008-06-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,45.42706648800998
+2008-07-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,45.57575532900833
+2008-08-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,45.85367335665623
+2008-09-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,45.52562391443458
+2008-10-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,44.872535945933684
+2008-11-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,44.94940988835725
+2008-12-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,44.53390924797672
+2009-01-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,43.93708342962792
+2009-02-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,44.338691309623826
+2009-03-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,44.16446435237028
+2009-04-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,43.932105804280766
+2009-05-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,44.16706101537028
+2009-06-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,44.02359898359899
+2009-07-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,44.09506365051744
+2009-08-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,44.416177810165784
+2009-09-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,44.75092592592592
+2009-10-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,44.98297601744186
+2009-11-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,44.831850244167114
+2009-12-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,44.89461056401075
+2010-01-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,43.84359298752936
+2010-02-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,43.04277477477478
+2010-03-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,43.02372850922475
+2010-04-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,42.68228136882129
+2010-05-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,42.910323904702416
+2010-06-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,42.58621704803961
+2010-07-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,42.901878433457384
+2010-08-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,42.822739291380216
+2010-09-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,42.28614199422217
+2010-10-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,42.44368207411287
+2010-11-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,42.019890272576845
+2010-12-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,41.81672025723473
+2011-01-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,41.5234873244413
+2011-02-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,41.06394127214383
+2011-03-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,40.83481228668941
+2011-04-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,41.038580853759775
+2011-05-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,41.32555531406215
+2011-06-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,40.74521144549453
+2011-07-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,40.26342182890855
+2011-08-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,40.17728937728937
+2011-09-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,39.80544914561184
+2011-10-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,39.785157492157616
+2011-11-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,40.06834891763801
+2011-12-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,39.70977230822005
+2012-01-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,39.69292054557263
+2012-02-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,39.01512460118996
+2012-03-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,39.394385602342204
+2012-04-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,39.57870879120879
+2012-05-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,39.307921967769296
+2012-06-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,39.4571733287829
+2012-07-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,39.09651282051282
+2012-08-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,38.721484374999996
+2012-09-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,39.14793367561653
+2012-10-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,39.25009801059348
+2012-11-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,39.59903658485943
+2012-12-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,39.22846454401862
+2013-01-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,38.599823239762635
+2013-02-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,38.400983759487765
+2013-03-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,38.45307944064266
+2013-04-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,38.31367677713021
+2013-05-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,38.24449244060475
+2013-06-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,38.004002374289826
+2013-07-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,37.76591157894736
+2013-08-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,37.76900109032962
+2013-09-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,37.30691971783674
+2013-10-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,37.176139881201365
+2013-11-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,37.49110823126124
+2013-12-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,37.3704816762668
+2014-01-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,37.18427704752275
+2014-02-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,37.32681976103719
+2014-03-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,37.48923808714856
+2014-04-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,37.35093795093795
+2014-05-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,36.93527464131081
+2014-06-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,37.43791501224972
+2014-07-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,37.74874013743955
+2014-08-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,37.57985102891049
+2014-09-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,37.37721967047322
+2014-10-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,37.650250920040136
+2014-11-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,37.440905874026896
+2014-12-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,37.19902741678544
+2015-01-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,38.36861218097938
+2015-02-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,37.67857417617643
+2015-03-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,38.01687149402646
+2015-04-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,37.88301644947661
+2015-05-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,37.70584468257695
+2015-06-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,37.568023255813955
+2015-07-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,38.14280949326491
+2015-08-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,38.45744134269567
+2015-09-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,37.9960356958984
+2015-10-01,trabalho_informalidade,PME,pnad_taxa_informalidade,NA,38.08424245050041
+2015-11-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.3
+2015-12-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.1
+2016-01-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.3
+2016-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.3
+2016-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.5
+2016-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.7
+2016-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.7
+2016-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.7
+2016-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.5
+2016-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.4
+2016-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.5
+2016-10-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.7
+2016-11-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.1
+2016-12-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.2
+2017-01-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.3
+2017-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.3
+2017-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.5
+2017-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.7
+2017-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.8
+2017-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.9
+2017-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40
+2017-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.2
+2017-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.2
+2017-10-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.3
+2017-11-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.3
+2017-12-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.3
+2018-01-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.3
+2018-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.2
+2018-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.4
+2018-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.4
+2018-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.3
+2018-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.2
+2018-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.3
+2018-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.7
+2018-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.8
+2018-10-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.8
+2018-11-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.8
+2018-12-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.6
+2019-01-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.4
+2019-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.5
+2019-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.6
+2019-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.7
+2019-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.9
+2019-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,41
+2019-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,41.1
+2019-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,41
+2019-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.9
+2019-10-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.8
+2019-11-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.7
+2019-12-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.4
+2020-01-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.3
+2020-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.6
+2020-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.4
+2020-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,37.3
+2020-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,36.6
+2020-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,37.2
+2020-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,37.7
+2020-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.1
+2020-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.5
+2020-10-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.8
+2020-11-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.1
+2020-12-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.2
+2021-01-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.1
+2021-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.2
+2021-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.4
+2021-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.5
+2021-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.1
+2021-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.3
+2021-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.7
+2021-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.7
+2021-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.8
+2021-10-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.7
+2021-11-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.8
+2021-12-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.5
+2022-01-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.3
+2022-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.2
+2022-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.2
+2022-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40.2
+2022-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,40
+2022-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.9
+2022-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.8
+2022-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.5
+2022-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.2
+2022-10-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39
+2022-11-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.9
+2022-12-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.1
+2023-01-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39
+2023-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39
+2023-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.9
+2023-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39
+2023-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.2
+2023-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.2
+2023-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.2
+2023-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.1
+2023-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.2
+2023-10-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.3
+2023-11-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39.2
+2023-12-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,39
+2024-01-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.8
+2024-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.9
+2024-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.8
+2024-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.7
+2024-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.7
+2024-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.7
+2024-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.9
+2024-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.8
+2024-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.9
+2024-10-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.8
+2024-11-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.6
+2024-12-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.4
+2025-01-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38.1
+2025-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38
+2025-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38
+2025-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,37.8
+2025-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,37.8
+2025-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,37.8
+2025-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,38
+2025-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,37.8
+2025-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,37.8
+2025-10-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,37.7
+2025-11-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,37.6
+2025-12-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,37.5
+2026-01-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,37.5
+2026-02-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,37.3
+2026-03-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,37.2
+2026-04-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,37.3
+2026-05-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,37.4
+2026-06-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,37.5
+2026-07-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,37.5
+2026-08-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,37.5
+2026-09-01,trabalho_informalidade,PNAD-C Mensal,pnad_taxa_informalidade,NA,37.5

@@ -23,7 +23,7 @@ DATA_INICIO   <- Sys.getenv('IEPB_DATA_INICIO', unset = '2003-01-01')
 DATA_FIM      <- format(Sys.Date(), '%Y-%m-%d')
 ARQUIVO_SAIDA <- here('data', 'raw', 'raw_grupo2_inadimplencia.csv')
 URL_SCR_BASE  <- 'https://www.bcb.gov.br/pda/desig/'
-ANOS_SCR      <- seq(2012L, as.integer(format(Sys.Date(), '%Y')))
+ANOS_SCR      <- seq(max(2012L, as.integer(substr(DATA_INICIO, 1, 4))), as.integer(format(Sys.Date(), '%Y')))
 
 DIR_CACHE <- here('data', 'raw', 'input', '02_inadimplencia')
 dir.create(DIR_CACHE, showWarnings = FALSE, recursive = TRUE)
@@ -157,7 +157,7 @@ processar_scr_ano <- function(ano) {
 
 dados_scr <- map(ANOS_SCR, processar_scr_ano) |>
   compact() |>
-  bind_rows() |>
+  bind_rows(tibble(data = as.Date(character()))) |>
   filter(data >= as.Date('2012-06-01'), data <= as.Date(DATA_FIM)) |>
   pivot_longer(
     cols      = starts_with('scr_'),
