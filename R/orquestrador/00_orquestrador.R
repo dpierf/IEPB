@@ -30,7 +30,8 @@ ETAPAS_COLETA <- c(
 )
 
 ETAPAS_PROCESSAMENTO <- c(
-  '08_normalizacao.R', '09_indicador.R', '10_validacao.R', '11_visualizacao.R'
+  '08_normalizacao.R', '09_indicador.R', '10_validacao.R', '11_visualizacao.R',
+  '12_painel.R'
 )
 
 
@@ -236,8 +237,8 @@ executar_pipeline <- function(cfg) {
          '. Rode com rodar_coleta: true, ou veja os logs em ', dir_log)
   }
 
-  ## --- Fase 2: Processamento (08-11) — sequencial, bloqueante ----------------
-  message('\n### FASE 2: PROCESSAMENTO (08-11) ###')
+  ## --- Fase 2: Processamento (08-12) — sequencial, bloqueante ----------------
+  message('\n### FASE 2: PROCESSAMENTO (08-12) ###')
 
   for (script in ETAPAS_PROCESSAMENTO) {
     etapas <- rbind(etapas, rodar_script(file.path(DIR_PROCESSAMENTO, script), dir_log, parar_se_falhar = TRUE))

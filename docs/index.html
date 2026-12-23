@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IEPB: Índice de Estresse Populacional Brasileiro</title>
+<meta name="description" content="Painel mensal do IEPB, índice que mede o estresse econômico e social conjuntural da população brasileira a partir de registros administrativos.">
+<script>
+// Antes de desenhar, para a página não piscar na cor errada
+try { const t = localStorage.getItem('iepb-tema'); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --plano: #f9f9f9; --sup: #ffffff; --tinta: #191919; --tinta2: #666666;
+  --grade: #e7e7e7; --eixo: #c2c2c2; --borda: rgba(11,11,11,.10); --lavagem: rgba(11,11,11,.05);
+  --hist: #257de0; --movel: #f47230; --p: #008a17; --r: #6a4ce2;
+  --mais: #ec4647; --menos: #257de0;
+  --f1: #1b64be; --f2: #9dc8f7; --f3: #e2e2e2; --f4: #f3a5a0; --f5: #b92728;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    color-scheme: dark;
+    --plano: #0b0b0b; --sup: #191919; --tinta: #efefef; --tinta2: #9c9c9c;
+    --grade: #303030; --eixo: #474747; --borda: rgba(255,255,255,.10); --lavagem: rgba(255,255,255,.07);
+    --hist: #338ced; --movel: #e76624; --p: #0aac23; --r: #9887ef;
+    --mais: #eb6263; --menos: #338ced;
+    --f1: #6aabf1; --f2: #1d4f8a; --f3: #3a3a3a; --f4: #853737; --f5: #f07a78;
+  }
+}
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --plano: #0b0b0b; --sup: #191919; --tinta: #efefef; --tinta2: #9c9c9c;
+  --grade: #303030; --eixo: #474747; --borda: rgba(255,255,255,.10); --lavagem: rgba(255,255,255,.07);
+  --hist: #338ced; --movel: #e76624; --p: #0aac23; --r: #9887ef;
+  --mais: #eb6263; --menos: #338ced;
+  --f1: #6aabf1; --f2: #1d4f8a; --f3: #3a3a3a; --f4: #853737; --f5: #f07a78;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--plano); color: var(--tinta); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main, header, footer { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 40px; }
+h1 { font-size: 20px; font-weight: 600; margin: 0; }
+.topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.tema { font: inherit; font-size: 14px; color: var(--tinta); cursor: pointer; white-space: nowrap; }
+h2 { font-size: 20px; font-weight: 600; line-height: 1.3; margin: 0 0 4px; }
+h3 { font-size: 15px; font-weight: 600; margin: 0; }
+p { margin: 0 0 12px; max-width: 68ch; }
+a { color: inherit; text-underline-offset: 3px; }
+.sec { color: var(--tinta2); font-size: 14px; }
+.manchete { font-size: clamp(28px, 5vw, 44px); font-weight: 600; line-height: 1.15; letter-spacing: -.01em; margin: 28px 0 12px; max-width: 22ch; text-wrap: balance; }
+.aviso { border: 1px solid var(--borda); background: var(--sup); border-radius: 8px; padding: 12px 16px; margin: 20px 0 0; font-size: 15px; max-width: 76ch; }
+.leituras { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 28px 0 0; }
+.cartao { background: var(--sup); border: 1px solid var(--borda); border-radius: 8px; padding: 20px; }
+.leituras .valor { font-size: 32px; font-weight: 600; line-height: 1.2; margin: 6px 0 2px; }
+.leituras .rot { font-size: 14px; color: var(--tinta2); }
+.filtros { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 40px 0 16px; align-items: center; }
+.grupo { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--tinta2); flex-wrap: wrap; }
+.seg { display: inline-flex; border: 1px solid var(--eixo); border-radius: 8px; overflow: hidden; background: var(--sup); }
+.seg button { font: inherit; border: 0; background: none; color: var(--tinta); padding: 8px 12px; min-height: 40px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--grade); }
+.seg button:hover { background: var(--lavagem); }
+.seg button[aria-pressed="true"] { background: var(--tinta); color: var(--sup); }
+:focus-visible { outline: 2px solid var(--hist); outline-offset: 2px; }
+section { margin: 0 0 16px; }
+.legenda { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--tinta2); margin: 12px 0 4px; }
+.legenda span { display: inline-flex; align-items: center; gap: 7px; }
+.traco { width: 16px; height: 2px; border-radius: 2px; display: inline-block; }
+.quad { width: 13px; height: 13px; border-radius: 3px; display: inline-block; }
+.graf { position: relative; width: 100%; }
+.graf svg { display: block; width: 100%; touch-action: pan-y; }
+.graf text { font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--tinta2); font-variant-numeric: tabular-nums; }
+.graf text.fim { fill: var(--tinta); font-weight: 600; font-variant-numeric: normal; }
+.dica { position: fixed; z-index: 9; pointer-events: none; background: var(--sup); border: 1px solid var(--eixo); border-radius: 8px; padding: 9px 12px; font-size: 13px; box-shadow: 0 4px 14px rgba(0,0,0,.14); max-width: 270px; display: none; }
+.dica .t { color: var(--tinta2); margin-bottom: 3px; }
+.dica .l { display: flex; align-items: center; gap: 7px; }
+.dica b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.barras { margin-top: 14px; display: grid; gap: 4px; }
+.barra { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: center; min-height: 34px; border-radius: 6px; font-size: 14px; }
+.barra:hover { background: var(--lavagem); }
+.trilho { position: relative; height: 18px; }
+.trilho i { position: absolute; top: 0; height: 18px; }
+.trilho .zero { position: absolute; top: -8px; bottom: -8px; width: 1px; background: var(--eixo); }
+.trilho em { position: absolute; top: -2px; font-style: normal; font-weight: 600; font-size: 13px; padding: 0 6px; white-space: nowrap; }
+.mini { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px 22px; margin-top: 16px; }
+.mapa { margin-top: 14px; display: grid; grid-template-columns: 40px repeat(12, 1fr); gap: 2px; font-size: 12px; color: var(--tinta2); font-variant-numeric: tabular-nums; }
+.mapa div { min-height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 3px; }
+.mapa .ano { justify-content: flex-start; }
+.mapa .c:hover { outline: 2px solid var(--tinta); }
+details { margin-top: 8px; }
+summary { cursor: pointer; font-weight: 600; min-height: 40px; display: flex; align-items: center; }
+summary::before { content: "+"; width: 18px; color: var(--tinta2); }
+details[open] > summary::before { content: "–"; }
+.rolagem { overflow-x: auto; max-height: 460px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--grade); white-space: nowrap; }
+th { position: sticky; top: 0; background: var(--sup); font-weight: 600; color: var(--tinta2); }
+th:first-child, td:first-child, .esq { text-align: left; }
+.texto { padding: 24px 0 8px; }
+.texto h2 { margin-top: 28px; }
+.texto li { margin-bottom: 6px; max-width: 68ch; }
+.botao { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border: 1px solid var(--eixo); border-radius: 8px; background: var(--sup); text-decoration: none; font-size: 14px; }
+.botao:hover { background: var(--lavagem); }
+footer { padding: 24px 20px 48px; border-top: 1px solid var(--grade); margin-top: 24px; }
+@media (max-width: 760px) {
+  .duas { grid-template-columns: 1fr; }
+  .cartao { padding: 16px 14px; }
+  .barra { grid-template-columns: 118px 1fr; gap: 8px; font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="topo">
+    <h1>Índice de Estresse Populacional Brasileiro (IEPB)</h1>
+    <button type="button" class="botao tema" id="tema">Modo escuro</button>
+  </div>
+  <div class="manchete" id="manchete"></div>
+  <p id="resumo"></p>
+  <div class="aviso" id="aviso" hidden></div>
+  <div class="leituras" id="leituras"></div>
+</header>
+
+<main>
+  <div class="filtros">
+    <div class="grupo"><span id="r1">Período</span><div class="seg" role="group" aria-labelledby="r1" id="periodo"></div></div>
+    <div class="grupo"><span id="r2">Leitura dos blocos e áreas</span><div class="seg" role="group" aria-labelledby="r2" id="leitura"></div></div>
+  </div>
+
+  <section class="cartao">
+    <h2>Estresse ao longo do tempo</h2>
+    <p class="sec">Zero é o normal de cada leitura. Quanto mais alto, mais estresse.</p>
+    <div class="legenda" id="leg1"></div>
+    <div class="graf" id="g1"></div>
+  </section>
+
+  <div class="duas">
+    <section class="cartao">
+      <h2>De onde vem a pressão</h2>
+      <p class="sec" id="sub2"></p>
+      <div class="legenda" id="leg2"></div>
+      <div class="graf" id="g2"></div>
+    </section>
+    <section class="cartao">
+      <h2 id="tit3"></h2>
+      <p class="sec" id="sub3"></p>
+      <div class="barras" id="g3"></div>
+    </section>
+  </div>
+
+  <section class="cartao">
+    <h2>As sete áreas</h2>
+    <p class="sec" id="sub4"></p>
+    <div class="mini" id="g4"></div>
+  </section>
+
+  <section class="cartao">
+    <h2>Temperatura mês a mês</h2>
+    <p class="sec" id="sub5"></p>
+    <div class="legenda" id="leg5"></div>
+    <div class="mapa" id="g5" role="img"></div>
+  </section>
+
+  <section class="cartao">
+    <h2>Os números</h2>
+    <p class="sec">Valores passados mudam um pouco a cada edição. Ao citar um número, informe a data da edição.</p>
+    <p><a class="botao" href="iepb_final.csv" download>Baixar a série completa (CSV)</a></p>
+    <details><summary>Ver a tabela</summary><div class="rolagem"><table id="tab"></table></div></details>
+  </section>
+
+  <div class="texto">
+    <h2>O que o índice mede</h2>
+    <p>O IEPB acompanha o estresse <strong>conjuntural</strong>: o quanto crédito, emprego, benefícios, saúde e orçamento das famílias estão sob pressão em relação ao normal. Ele não mede pobreza estrutural. Reúne 38 indicadores mensais de fontes públicas, em sete áreas.</p>
+    <h2>Duas leituras, duas perguntas</h2>
+    <ul>
+      <li><strong>Histórico</strong> compara cada mês com toda a série, desde 2013. Serve para comparar períodos distantes.</li>
+      <li><strong>Janela móvel</strong> compara cada mês com os <span class="jan"></span> meses mais recentes. Serve para ler a conjuntura.</li>
+    </ul>
+    <h2>O que levar em conta</h2>
+    <ul>
+      <li>As fontes são registros administrativos. Quem está fora dos sistemas formais aparece pouco.</li>
+      <li>Os meses mais recentes têm parte dos indicadores estimada, porque algumas fontes demoram a publicar.</li>
+      <li>A divisão entre Pressão de Custo e Risco Social é conceitual, não um resultado estatístico.</li>
+      <li>O índice histórico não foi confirmado por comparadores externos. A janela móvel anda junto com o pessimismo do consumidor, com correlação moderada.</li>
+    </ul>
+    <p><a href="https://github.com/dpierf/IEPB">Metodologia completa, código e histórico de correções no GitHub</a></p>
+  </div>
+</main>
+
+<footer class="sec">
+  <p>Pier Francesco De Maria. Edição de <span id="edicao"></span>. Fontes: BCB, DataSUS, DIEESE, IBGE, INSS, MDS, Ministério do Trabalho, ANEEL e ANP.</p>
+</footer>
+<div class="dica" id="dica" role="status"></div>
+
+<script src="dados.js"></script>
+<script>
+// Claro ou escuro: na primeira visita vale a configuração do aparelho; depois, a escolha da pessoa
+(() => {
+  const raiz = document.documentElement, botao = document.getElementById('tema'), sistema = matchMedia('(prefers-color-scheme: dark)');
+  const escuro = () => raiz.dataset.tema ? raiz.dataset.tema === 'escuro' : sistema.matches;
+  const rotular = () => { botao.textContent = escuro() ? 'Modo claro' : 'Modo escuro'; };
+  botao.addEventListener('click', () => {
+    raiz.dataset.tema = escuro() ? 'claro' : 'escuro';
+    try { localStorage.setItem('iepb-tema', raiz.dataset.tema); } catch (e) {}
+    rotular();
+  });
+  sistema.addEventListener('change', rotular);
+  rotular();
+})();
+
+(() => {
+const D = window.IEPB;
+if (!D) { document.getElementById('manchete').textContent = 'Os dados não carregaram. Recarregue a página.'; return; }
+const N = D.datas.length, U = N - 1;
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...filhos) => { const e = document.createElement(tag); Object.assign(e, props); e.append(...filhos); return e; };
+const NS = 'http://www.w3.org/2000/svg';
+const sv = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+const MES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const FAIXAS = ['Muito baixo','Baixo','Normal','Elevado','Crítico'];
+const CORTES = [-1.5, -0.5, 0.5, 1.5];
+const AREAS = { custo_vida: 'Custo de vida', credito: 'Crédito', trabalho_informalidade: 'Trabalho', inadimplencia: 'Inadimplência', beneficios_sociais: 'Benefícios sociais', saude: 'Saúde', energia_combustiveis: 'Energia e gás' };
+const LEITURAS = { historico: 'Histórico', movel: 'Janela móvel' };
+const PRELIMINAR = 20;   // % de indicadores estimados a partir do qual o mês é tratado como preliminar
+const num = (v, c = 2) => { if (v == null) return '–'; const t = Math.abs(v).toFixed(c); return (v < 0 && +t ? '−' : '') + t.replace('.', ','); };
+const sinal = v => (v > 0 ? '+' : '') + num(v);
+const mesAno = d => { const [a, m] = d.split('-'); return `${MES[m - 1]} de ${a}`; };
+const curto = d => { const [a, m] = d.split('-'); return `${m}/${a}`; };
+const estado = { inicio: 0, leitura: 'movel' };
+
+/* ---------- Dica ---------- */
+const dica = $('dica');
+function mostrarDica(x, y, titulo, linhas) {
+  dica.replaceChildren(el('div', { className: 't', textContent: titulo }), ...linhas.map(([v, nome, cor]) => {
+    const l = el('div', { className: 'l' });
+    if (cor) { const t = el('span', { className: 'traco' }); t.style.background = cor; l.append(t); }
+    l.append(el('b', { textContent: v }), document.createTextNode(nome));
+    return l;
+  }));
+  dica.style.display = 'block';
+  const r = dica.getBoundingClientRect();
+  dica.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x + 14 + r.width > innerWidth ? x - r.width - 14 : x + 14)) + 'px';
+  dica.style.top = Math.max(8, Math.min(innerHeight - r.height - 8, y - r.height - 12)) + 'px';
+}
+const esconderDica = () => { dica.style.display = 'none'; };
+addEventListener('scroll', esconderDica, { passive: true });
+
+/* ---------- Gráfico de linhas ---------- */
+function linhas(caixa, series, op) {
+  const L = caixa.clientWidth; if (!L) return;
+  const mini = op.mini, A = op.altura, nomes = op.faixas && L > 520, m = mini ? { t: 8, r: 40, b: 20, l: 2 } : { t: 18, r: nomes ? 112 : 48, b: 26, l: 38 };
+  const i0 = estado.inicio, n = N - i0;
+  const todos = op.dominio || series.flatMap(s => s.dados.slice(i0));
+  let lo = Math.min(-1, ...todos), hi = Math.max(1, ...todos); const fo = (hi - lo) * .06; lo -= fo; hi += fo;
+  const x = i => m.l + (n < 2 ? 0 : (i - i0) / (n - 1)) * (L - m.l - m.r), y = v => m.t + (hi - v) / (hi - lo) * (A - m.t - m.b);
+  const s = sv('svg', { viewBox: `0 0 ${L} ${A}`, height: A, role: 'img', tabindex: 0, 'aria-label': op.rotulo });
+  const texto = (px, py, t, at = {}) => { const e = sv('text', { x: px, y: py, ...at }); e.textContent = t; s.append(e); };
+  const reta = (y1, cor) => s.append(sv('line', { x1: m.l, x2: L - m.r, y1, y2: y1, stroke: cor, 'stroke-width': 1 }));
+
+  if (op.faixas) {
+    CORTES.forEach(c => { reta(y(c), 'var(--grade)'); texto(m.l - 7, y(c) + 4, num(c, 1), { 'text-anchor': 'end' }); });
+    const lim = [lo, ...CORTES, hi];
+    if (nomes) FAIXAS.forEach((f, k) => { if (y(lim[k]) - y(lim[k + 1]) > 15) texto(L - m.r + 34, (y(lim[k]) + y(lim[k + 1])) / 2 + 4, f, { opacity: .85 }); });
+  } else if (!mini) for (let v = Math.ceil(lo); v <= hi; v++) { reta(y(v), 'var(--grade)'); texto(m.l - 7, y(v) + 4, num(v, 0), { 'text-anchor': 'end' }); }
+  reta(y(0), 'var(--eixo)');
+
+  const anos = []; for (let i = i0; i < N; i++) if (D.datas[i].endsWith('-01')) anos.push(i);
+  const passo = Math.max(1, Math.ceil(anos.length / Math.max(1, Math.floor((L - m.l - m.r) / (mini ? 62 : 58)))));
+  anos.filter((_, k) => k % passo === 0).forEach(i => texto(x(i), A - 6, D.datas[i].slice(0, 4), { 'text-anchor': x(i) < 16 ? 'start' : 'middle' }));
+
+  let pre = U + 1; while (pre > i0 && D.estimado[pre - 1] >= PRELIMINAR) pre--;
+  if (!mini && pre <= U) {
+    const px = x(Math.max(i0, pre - 1));
+    s.append(sv('rect', { x: px, y: m.t, width: x(U) - px + 5, height: A - m.t - m.b, fill: 'var(--lavagem)' }));
+    texto(x(U) + 5, m.t - 6, 'preliminar', { 'text-anchor': 'end' });
+  }
+  const guia = sv('line', { y1: m.t, y2: A - m.b, stroke: 'var(--tinta2)', 'stroke-width': 1, visibility: 'hidden' }); s.append(guia);
+  series.forEach(q => s.append(sv('path', { d: q.dados.slice(i0).map((v, k) => (k ? 'L' : 'M') + x(i0 + k).toFixed(1) + ' ' + y(v).toFixed(1)).join(''), fill: 'none', stroke: q.cor, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' })));
+  const pontos = series.map(q => { const c = sv('circle', { r: 4.5, fill: q.cor, stroke: 'var(--sup)', 'stroke-width': 2, cx: x(U), cy: y(q.dados[U]) }); s.append(c); return c; });
+  const fins = series.map(q => y(q.dados[U])).sort((a, b) => a - b);
+  if (fins.every((v, k) => !k || v - fins[k - 1] > 14)) series.forEach(q => texto(x(U) + 7, y(q.dados[U]) + 4, num(q.dados[U], mini ? 1 : 2), { class: 'fim' }));
+
+  let atual = null;
+  const ir = (i, px, py) => {
+    atual = Math.max(i0, Math.min(U, i));
+    guia.setAttribute('x1', x(atual)); guia.setAttribute('x2', x(atual)); guia.setAttribute('visibility', 'visible');
+    pontos.forEach((c, k) => { c.setAttribute('cx', x(atual)); c.setAttribute('cy', y(series[k].dados[atual])); });
+    const r = s.getBoundingClientRect();
+    const est = D.estimado[atual] ? [[num(D.estimado[atual], 0) + '%', 'dos indicadores estimados']] : [];
+    mostrarDica(px ?? r.left + x(atual), py ?? r.top + 60, mesAno(D.datas[atual]), [...series.map(q => [num(q.dados[atual]), q.nome + (q.faixa ? `: ${q.faixa[atual]}` : ''), q.cor]), ...est]);
+  };
+  const sair = () => { atual = null; guia.setAttribute('visibility', 'hidden'); pontos.forEach((c, k) => { c.setAttribute('cx', x(U)); c.setAttribute('cy', y(series[k].dados[U])); }); esconderDica(); };
+  const mover = e => { const r = s.getBoundingClientRect(); ir(i0 + Math.round((e.clientX - r.left - m.l) / (L - m.l - m.r) * (n - 1)), e.clientX, e.clientY); };
+  s.addEventListener('pointermove', mover); s.addEventListener('pointerdown', mover); s.addEventListener('pointerleave', sair); s.addEventListener('blur', sair);
+  s.addEventListener('keydown', e => { const p = { ArrowLeft: -1, ArrowRight: 1, PageUp: -12, PageDown: 12 }[e.key]; if (p) { e.preventDefault(); ir((atual ?? U) + (atual == null ? 0 : p)); } else if (e.key === 'Escape') sair(); });
+  caixa.replaceChildren(s);
+}
+const legenda = (id, itens, classe) => $(id).replaceChildren(...itens.map(([nome, cor]) => { const t = el('i', { className: classe }); t.style.background = cor; return el('span', {}, t, nome); }));
+
+/* ---------- Textos do topo ---------- */
+const maior = Object.entries(D.historico.areas).map(([a, v]) => [a, v[U]]).sort((a, b) => b[1] - a[1])[0];
+const [fh, fm] = [D.historico.faixa[U], D.movel.faixa[U]];
+$('manchete').textContent = `Estresse ${fm.toLowerCase()} em ${mesAno(D.datas[U])}`;
+$('resumo').textContent = (fh === fm ? `As duas leituras apontam para a mesma faixa.` : `Na comparação com toda a série, a faixa é ${fh.toLowerCase()}.`) + ` A área mais distante do normal é ${AREAS[maior[0]].toLowerCase()}, ${num(maior[1], 1)} desvios-padrão acima da sua média desde 2013.`;
+if (D.estimado[U] >= PRELIMINAR) { $('aviso').hidden = false; $('aviso').textContent = `Resultado preliminar: ${num(D.estimado[U], 0)}% dos indicadores de ${mesAno(D.datas[U])} ainda são estimativas, porque as fontes não publicaram. O valor pode mudar nas próximas edições.`; }
+const quadro = (rot, valor, sub) => el('div', { className: 'cartao' }, el('div', { className: 'rot', textContent: rot }), el('div', { className: 'valor', textContent: valor }), el('div', { className: 'rot', textContent: sub }));
+const passado = k => `${num(D[k].indice[U])} no índice, ${sinal(D[k].indice[U] - D[k].indice[U - 1])} em relação ao mês anterior`;
+$('leituras').append(
+  quadro(`Janela móvel: contra os últimos ${D.janela} meses`, fm, passado('movel')),
+  quadro('Histórico: contra toda a série', fh, passado('historico')),
+  quadro('Dados já publicados pelas fontes', `${num(100 - D.estimado[U], 0)}%`, `dos indicadores de ${curto(D.datas[U])}`)
+);
+document.querySelectorAll('.jan').forEach(e => { e.textContent = D.janela; });
+$('edicao').textContent = D.edicao.split('-').reverse().join('/');
+
+/* ---------- Desenho ---------- */
+function desenhar() {
+  const k = estado.leitura, X = D[k], nome = LEITURAS[k].toLowerCase(), lista = Object.keys(AREAS);
+  const s1 = [{ nome: 'Janela móvel', cor: 'var(--movel)', dados: D.movel.indice, faixa: D.movel.faixa }, { nome: 'Histórico', cor: 'var(--hist)', dados: D.historico.indice, faixa: D.historico.faixa }];
+  legenda('leg1', s1.map(q => [q.nome, q.cor]), 'traco');
+  linhas($('g1'), s1, { altura: 340, faixas: true, rotulo: 'Linhas do índice histórico e da janela móvel. Use as setas para percorrer os meses.' });
+
+  const s2 = [{ nome: 'Pressão de Custo', cor: 'var(--p)', dados: X.p }, { nome: 'Risco Social', cor: 'var(--r)', dados: X.r }];
+  $('sub2').textContent = `Leitura: ${nome}. O índice é a média dos dois blocos.`;
+  legenda('leg2', s2.map(q => [q.nome, q.cor]), 'traco');
+  linhas($('g2'), s2, { altura: 270, rotulo: 'Linhas de Pressão de Custo e Risco Social. Use as setas para percorrer os meses.' });
+
+  const ord = lista.map(a => [a, X.areas[a][U]]).sort((a, b) => b[1] - a[1]);
+  const lim = Math.max(1, ...ord.map(o => Math.abs(o[1])));
+  $('tit3').textContent = `As áreas em ${mesAno(D.datas[U])}`;
+  $('sub3').textContent = `Leitura: ${nome}. À direita, mais estresse que o normal; à esquerda, menos.`;
+  const neg = ord.some(o => o[1] < 0) ? Math.max(.12, -Math.min(...ord.map(o => o[1])) / lim) : 0, zero = neg / (1 + neg) * 72 + 12, esc = (86 - zero) / lim;
+  $('g3').replaceChildren(...ord.map(([a, v]) => {
+    const w = Math.abs(v) * esc, b = el('i'), t = el('em', { textContent: num(v) }), z = el('span', { className: 'zero' }), tr = el('div', { className: 'trilho' }, z, b, t);
+    z.style.left = zero + '%'; b.style.width = w + '%'; b.style.left = (v < 0 ? zero - w : zero) + '%';
+    b.style.background = v < 0 ? 'var(--menos)' : 'var(--mais)'; b.style.borderRadius = v < 0 ? '4px 0 0 4px' : '0 4px 4px 0';
+    if (v < 0) t.style.right = (100 - zero + w) + '%'; else t.style.left = (zero + w) + '%';
+    const l = el('div', { className: 'barra', tabIndex: 0 }, el('span', { textContent: AREAS[a] }), tr);
+    const abrir = (x, y) => mostrarDica(x, y, AREAS[a], [[num(v), 'neste mês'], [num(X.areas[a][U - 1]), 'no mês anterior'], [num(D.pesos[a] * 100, 1) + '%', 'do peso do índice'], ['', D.blocos[a] === 'P' ? 'Bloco Pressão de Custo' : 'Bloco Risco Social']]);
+    l.addEventListener('pointermove', e => abrir(e.clientX, e.clientY)); l.addEventListener('focus', () => { const r = l.getBoundingClientRect(); abrir(r.left + 120, r.top); });
+    l.addEventListener('pointerleave', esconderDica); l.addEventListener('blur', esconderDica);
+    return l;
+  }));
+
+  $('sub4').textContent = `Leitura: ${nome}. Todas na mesma escala; a linha horizontal é o normal.`;
+  const dom = lista.flatMap(a => X.areas[a].slice(estado.inicio));
+  const caixas = lista.map(a => { const g = el('div', { className: 'graf' }); return [a, g, el('div', {}, el('h3', { textContent: AREAS[a] }), g)]; });
+  $('g4').replaceChildren(...caixas.map(c => c[2]));
+  caixas.forEach(([a, g]) => linhas(g, [{ nome: AREAS[a], cor: 'var(--hist)', dados: X.areas[a] }], { altura: 118, mini: true, dominio: dom, rotulo: `Linha de ${AREAS[a]}. Use as setas para percorrer os meses.` }));
+
+  $('sub5').textContent = `Leitura: ${nome}. Cada quadro é um mês.`;
+  legenda('leg5', FAIXAS.map((f, i) => [f, `var(--f${i + 1})`]), 'quad');
+  const pos = Object.fromEntries(D.datas.map((d, i) => [d, i])), a0 = +D.datas[estado.inicio].slice(0, 4), a1 = +D.datas[U].slice(0, 4), cel = [el('div')];
+  MES.forEach(q => cel.push(el('div', { textContent: innerWidth < 600 ? q[0].toUpperCase() : q.slice(0, 3) })));
+  for (let a = a0; a <= a1; a++) {
+    cel.push(el('div', { className: 'ano', textContent: a }));
+    for (let q = 1; q <= 12; q++) {
+      const i = pos[`${a}-${String(q).padStart(2, '0')}`], c = el('div'); cel.push(c);
+      if (i == null || i < estado.inicio) continue;
+      c.className = 'c'; c.style.background = `var(--f${FAIXAS.indexOf(X.faixa[i]) + 1})`;
+      const abrir = e => mostrarDica(e.clientX, e.clientY, mesAno(D.datas[i]), [[X.faixa[i], ''], [num(X.indice[i]), 'no índice']]);
+      c.addEventListener('pointermove', abrir); c.addEventListener('pointerdown', abrir); c.addEventListener('pointerleave', esconderDica);
+    }
+  }
+  $('g5').replaceChildren(...cel); $('g5').setAttribute('aria-label', 'Faixa de estresse de cada mês, por ano. Os valores estão na tabela.');
+
+  const linha = (c, tag) => el('tr', {}, ...c.map(([t, e]) => el(tag, { textContent: t, className: e ? 'esq' : '' })));
+  const corpo = el('tbody'); for (let i = U; i >= estado.inicio; i--) corpo.append(linha([[curto(D.datas[i])], [num(D.movel.indice[i])], [D.movel.faixa[i], 1], [num(D.historico.indice[i])], [D.historico.faixa[i], 1], [num(X.p[i])], [num(X.r[i])], [num(D.estimado[i], 0) + '%']], 'td'));
+  $('tab').replaceChildren(el('thead', {}, linha([['Mês'], ['Janela móvel'], ['Faixa', 1], ['Histórico'], ['Faixa', 1], [`Custo (${nome})`], [`Social (${nome})`], ['Estimado']], 'th')), corpo);
+}
+
+/* ---------- Controles ---------- */
+function controle(id, opcoes, ativo, aoMudar) {
+  const bs = opcoes.map(([v, t]) => { const b = el('button', { type: 'button', textContent: t }); b.setAttribute('aria-pressed', v === ativo); b.addEventListener('click', () => { bs.forEach(o => o.setAttribute('aria-pressed', o === b)); aoMudar(v); esconderDica(); desenhar(); }); return b; });
+  $(id).append(...bs);
+}
+controle('periodo', [[0, 'Tudo'], [60, '5 anos'], [24, '2 anos']], 0, v => { estado.inicio = v ? Math.max(0, N - v) : 0; });
+controle('leitura', [['movel', 'Janela móvel'], ['historico', 'Histórico']], 'movel', v => { estado.leitura = v; });
+let larg = 0; new ResizeObserver(() => { if (innerWidth !== larg) { larg = innerWidth; desenhar(); } }).observe(document.body);
+desenhar();
+})();
+</script>
+</body>
+</html>

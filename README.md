@@ -6,6 +6,12 @@ Este README documenta, com o máximo de detalhe possível, os detalhes metodoló
 
 ---
 
+## Painel de resultados
+
+Os resultados podem ser consultados em um painel interativo, na pasta `docs/` (abra `docs/index.html` no navegador). O `12_painel.R` atualiza os dados dele a cada execução.
+
+---
+
 ## Autoria
 
 **Pier Francesco De Maria**  
@@ -254,7 +260,8 @@ IEPB/
 │   │   └── 00_orquestrador.R       # toda a lógica interna do pipeline
 │   ├── comum/                      # funções compartilhadas: comum.R, catalogos.R, relatorio.R
 │   ├── coleta/                     # scripts 01-07: coleta de dados, preparação de arquivos CSVs brutos
-│   └── processamento/              # scripts 08-11: tratamento de dados, normalização, testagem e visualização
+│   └── processamento/              # scripts 08-12: tratamento de dados, normalização, testagem, visualização e painel
+├── docs/                           # painel de resultados: index.html + dados.js e iepb_final.csv, gerados pelo 12
 ├── output/
 │   └── figuras/                    # NÃO versionado: PNGs recriados a cada execução
 ├── tests/
@@ -270,7 +277,7 @@ Diferente dos outros 6 scripts de coleta, `01_credito.R` não tem `DIR_CACHE`. O
 
 ---
 
-## O pipeline: scripts 01 a 11
+## O pipeline: scripts 01 a 12
 
 ### Fase 1 - coleta (01-07): cada um busca e grava um CSV bruto em `data/raw/`
 
@@ -292,7 +299,7 @@ DATA_INICIO <- Sys.getenv('IEPB_DATA_INICIO', unset = '<data padrão de cada scr
 
 e terminam com `merge_e_gravar(dados_novos, ARQUIVO_SAIDA)` e `encerrar_coleta(ARQUIVO_SAIDA)` em vez de `write_csv()` direto. `merge_e_gravar` funde por chave (`data`, `area`, `serie`) com o CSV existente, preserva o histórico fora do período reprocessado e recusa séries fora do cadastro ou meses repetidos. `encerrar_coleta` confere se alguma série ficou mais atrasada do que o normal da fonte; se ficou, o script termina como **PARCIAL**, em vez de OK.
 
-### Fase 2 - processamento (08-11): sempre roda, estritamente sequencial e bloqueante
+### Fase 2 - processamento (08-12): sempre roda, estritamente sequencial e bloqueante
 
 | Script | Função |
 |---|---|
@@ -300,10 +307,11 @@ e terminam com `merge_e_gravar(dados_novos, ARQUIVO_SAIDA)` e `encerrar_coleta(A
 | `09_indicador.R` | Score por área (média simples) e PCA de diagnóstico, combinação em índice (peso igual/arbitrário/meta-PCA), decomposição P/R, percentil empírico e faixas, grava `iepb_final.csv` e diagnósticos |
 | `10_validacao.R` | Busca ICC/IBC-Br (BCB), calcula correlações e CCF, grava `iepb_validacao_mensal.csv` |
 | `11_visualizacao.R` | Lê os CSVs de `09`/`10`, gera as figuras de análise do indicador em `output/figuras/` |
+| `12_painel.R` | Gera `docs/dados.js` e a cópia do CSV lidos pelo painel; a página em si não muda |
 
 ### O orquestrador - por que existe?
 
-Automatiza um conjunto de regras que, sem ele, dependeriam inteiramente da memória de quem opera o pipeline. Por exemplo, na virada do ano os últimos meses do ano anterior ainda estão sendo publicados e precisam continuar sendo buscados; um cache só pode ser descartado depois que o novo chegou; rodar os 11 scripts na mesma sessão R quebraria por colisão de nomes de variável.
+Automatiza um conjunto de regras que, sem ele, dependeriam inteiramente da memória de quem opera o pipeline. Por exemplo, na virada do ano os últimos meses do ano anterior ainda estão sendo publicados e precisam continuar sendo buscados; um cache só pode ser descartado depois que o novo chegou; rodar os 12 scripts na mesma sessão R quebraria por colisão de nomes de variável.
 
 #### Decisões de arquitetura
 
@@ -434,7 +442,7 @@ Alguns boletins antigos do BEPS têm nomes sem data, que não podem ser descober
 2. `[CATALOGOS]`: links novos, alterados e meses sem link
 3. `[ANOS_REVISAR]`: quantos arquivos de cache serão refeitos, por pasta
 4. `[REPROCESSAMENTO]`: período efetivo de busca, e se foi ajustado por `anos_revisar`
-5. Um bloco por script (01 a 11), com horário de início e duração (em min.)
+5. Um bloco por script (01 a 12), com horário de início e duração (em min.)
 6. `[PIPELINE COMPLETO]`: duração total e pasta do relatório e dos logs
 
 ---
