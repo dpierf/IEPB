@@ -564,8 +564,8 @@ data,area,fonte,serie,codigo_serie,valor
 2025-12-01,custo_vida,DIEESE,cesta_basica_desvio_sm,NA,0.05351495029844879
 2026-01-01,custo_vida,DIEESE,cesta_basica_desvio_sm,NA,0.05171326685924588
 2026-02-01,custo_vida,DIEESE,cesta_basica_desvio_sm,NA,0.04907350649861059
-2026-03-01,custo_vida,DIEESE,cesta_basica_desvio_sm,NA,0.04988363334157678
-2026-04-01,custo_vida,DIEESE,cesta_basica_desvio_sm,NA,0.050458025985023
+2026-03-01,custo_vida,DIEESE,cesta_basica_desvio_sm,NA,0.049883633341576784
+2026-04-01,custo_vida,DIEESE,cesta_basica_desvio_sm,NA,0.050458025985023004
 2026-05-01,custo_vida,DIEESE,cesta_basica_desvio_sm,NA,0.05389195441310967
 2026-06-01,custo_vida,DIEESE,cesta_basica_desvio_sm,NA,0.05810449320462143
 2026-07-01,custo_vida,DIEESE,cesta_basica_desvio_sm,NA,0.05324566843921953
@@ -853,11 +853,11 @@ data,area,fonte,serie,codigo_serie,valor
 2026-02-01,custo_vida,DIEESE,cesta_basica_sm_ratio,NA,0.42671327712660223
 2026-03-01,custo_vida,DIEESE,cesta_basica_sm_ratio,NA,0.44506865903534626
 2026-04-01,custo_vida,DIEESE,cesta_basica_sm_ratio,NA,0.4584972696323714
-2026-05-01,custo_vida,DIEESE,cesta_basica_sm_ratio,NA,0.4810656430644093
+2026-05-01,custo_vida,DIEESE,cesta_basica_sm_ratio,NA,0.48106564306440924
 2026-06-01,custo_vida,DIEESE,cesta_basica_sm_ratio,NA,0.48115360888340536
 2026-07-01,custo_vida,DIEESE,cesta_basica_sm_ratio,NA,0.4563755797747161
 2026-08-01,custo_vida,DIEESE,cesta_basica_sm_ratio,NA,0.4482667306418077
-2026-09-01,custo_vida,DIEESE,cesta_basica_sm_ratio,NA,0.464475061119108
+2026-09-01,custo_vida,DIEESE,cesta_basica_sm_ratio,NA,0.46447506111910797
 2026-10-01,custo_vida,DIEESE,cesta_basica_sm_ratio,NA,0.4811165946946329
 2026-11-01,custo_vida,DIEESE,cesta_basica_sm_ratio,NA,0.5240135261726873
 2003-01-01,custo_vida,DIEESE,sm_necessario_ratio,NA,6.929550000000001
