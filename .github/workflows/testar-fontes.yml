@@ -1,0 +1,19 @@
+# Teste manual: o GitHub alcança as fontes de dados do IEPB?
+# Só roda quando alguém clica em "Run workflow" e não altera o repositório.
+name: Testar acesso às fontes
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Bater à porta de cada fonte
+        shell: pwsh
+        run: ./.github/scripts/testar_fontes.ps1

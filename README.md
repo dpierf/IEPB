@@ -8,7 +8,9 @@ Este README documenta, com o máximo de detalhe possível, os detalhes metodoló
 
 ## Painel de resultados
 
-Os resultados podem ser consultados em um painel interativo, na pasta `docs/` (abra `docs/index.html` no navegador). O `12_painel.R` atualiza os dados dele a cada execução.
+**[dpierf.github.io/IEPB](https://dpierf.github.io/IEPB/)**: situação do último mês, série desde 2013, blocos, áreas e download dos dados.
+
+A página fica em `docs/`. O `12_painel.R` atualiza os dados dela a cada execução, e a publicação acontece quando eles são enviados ao GitHub.
 
 ---
 
