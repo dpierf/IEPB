@@ -71,6 +71,12 @@ local({
     testar('merge atualiza o mes repetido e preserva o resto', identical(read_csv(f, show_col_types = FALSE)$valor, c(1, 20, 3)))
     quieto(merge_e_gravar(novo('2020-01-01', NA_real_), f, ind))
     testar('valor vazio nao apaga o que ja existia', read_csv(f, show_col_types = FALSE)$valor[1] == 1)
+    testar('ruido entre maquinas nao muda o arquivo gravado', {
+      a <- file.path(pasta, 'm1.csv'); b <- file.path(pasta, 'm2.csv')
+      gravar_resultado(tibble(data = as.Date('2020-01-01'), v = 0.464475061119108), a)
+      gravar_resultado(tibble(data = as.Date('2020-01-01'), v = 0.46447506111910797), b)
+      identical(readLines(a), readLines(b)) && readLines(a)[2] == '2020-01-01,0.464475'
+    })
     testar('coleta vazia mantem o arquivo', { quieto(merge_e_gravar(tibble(), f, ind)); nrow(read_csv(f, show_col_types = FALSE)) == 3 })
     testar('mes repetido na coleta interrompe', da_erro(merge_e_gravar(novo(c('2020-01-01', '2020-01-01'), 1:2), f, ind), 'repetidos'))
     testar('serie fora do cadastro interrompe', da_erro(merge_e_gravar(novo('2020-01-01', 1) |> mutate(serie = 'suicidios'), f, ind), 'fora de'))

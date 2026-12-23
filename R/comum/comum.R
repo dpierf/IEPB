@@ -79,6 +79,15 @@ gravar_csv <- function(dados, caminho, gravar = readr::write_csv) {
   invisible(dados)
 }
 
+# Windows e Linux diferem na 16ª casa decimal. Sem arredondar, cada execução em outra máquina
+# mudaria milhares de linhas, e a revisão do pull request não mostraria o que importa.
+# Resultados: 6 casas decimais. Dados brutos: 12 algarismos significativos.
+gravar_resultado <- function(dados, caminho) {
+  arredondar <- vapply(dados, function(x) is.double(x) && !inherits(x, 'Date'), logical(1))
+  dados[arredondar] <- lapply(dados[arredondar], round, digits = 6)
+  gravar_csv(dados, caminho)
+}
+
 # Faz merge com o CSV existente por chave (data, area, serie), substituindo apenas o
 # que foi coletado agora e preservando o resto do histórico.
 merge_e_gravar <- function(dados_novos, arquivo_saida, indicadores = carregar_indicadores()) {
@@ -111,7 +120,9 @@ merge_e_gravar <- function(dados_novos, arquivo_saida, indicadores = carregar_in
     dados_novos[0, ]
   }
 
-  dados_final <- bind_rows(preservados, dados_novos) |> arrange(area, serie, data)
+  dados_final <- bind_rows(preservados, dados_novos) |>
+    mutate(valor = signif(valor, 12)) |>
+    arrange(area, serie, data)
   gravar_csv(dados_final, arquivo_saida)
 
   message('[GRAVACAO] ', nrow(preservados), ' linhas preservadas + ', nrow(dados_novos),

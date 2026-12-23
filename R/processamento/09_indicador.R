@@ -139,7 +139,7 @@ loadings_long <- map_dfr(resultados_area, function(r) {
   tibble(area = r$area, indicador = names(r$loadings), loading = r$loadings)
 })
 
-write_csv(loadings_long, file.path(DIR_SAIDA, 'iepb_loadings_pca.csv'))
+gravar_resultado(loadings_long, file.path(DIR_SAIDA, 'iepb_loadings_pca.csv'))
 
 
 # --- Etapa 3: Construção final ------------------------------------------------
@@ -168,10 +168,10 @@ scores_wide    <- scores_area    |> pivot_wider(names_from = area, values_from =
 scores_wide_zm <- scores_area_zm |> pivot_wider(names_from = area, values_from = valor)
 
 completos_final    <- scores_wide    |> drop_na() |> arrange(data)
-write_csv(completos_final, file.path(DIR_SAIDA, 'iepb_series_janela_completa.csv'))
+gravar_resultado(completos_final, file.path(DIR_SAIDA, 'iepb_series_janela_completa.csv'))
 
 completos_final_zm <- scores_wide_zm |> drop_na() |> arrange(data)
-write_csv(completos_final_zm, file.path(DIR_SAIDA, 'iepb_series_janela_30meses.csv'))
+gravar_resultado(completos_final_zm, file.path(DIR_SAIDA, 'iepb_series_janela_30meses.csv'))
 
 # Médias móveis e defasagens supõem meses consecutivos
 exigir_meses_consecutivos(completos_final$data,    'Indice historico')
@@ -321,9 +321,9 @@ iepb_final <- iepb_final |> left_join(pct_estimado, by = 'data')
 
 # --- Consolidação e Gravação --------------------------------------------------
 
-write_csv(scores_area,     file.path(DIR_SAIDA, 'iepb_scores_area.csv'))
-write_csv(diagnostico_pca, file.path(DIR_SAIDA, 'iepb_diagnostico_pca.csv'))
-gravar_csv(iepb_final,     file.path(DIR_SAIDA, 'iepb_final.csv'))
+gravar_resultado(scores_area,     file.path(DIR_SAIDA, 'iepb_scores_area.csv'))
+gravar_resultado(diagnostico_pca, file.path(DIR_SAIDA, 'iepb_diagnostico_pca.csv'))
+gravar_resultado(iepb_final,      file.path(DIR_SAIDA, 'iepb_final.csv'))
 
 message('\n[OK] Arquivos gravados:')
 message('     iepb_scores_area.csv  — score de cada área')

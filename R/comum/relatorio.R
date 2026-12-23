@@ -36,7 +36,7 @@ comparar_edicoes <- function(anterior, atual) {
   )
   dif <- pmax(abs(j$z - j$z_ant), abs(j$zm - j$zm_ant), na.rm = TRUE)
   list(
-    mudou        = nrow(anterior) != nrow(atual) || nrow(j) != nrow(atual) || any(dif > 1e-9),
+    mudou        = nrow(anterior) != nrow(atual) || nrow(j) != nrow(atual) || any(dif > 1e-5),
     meses_comuns = nrow(j),
     meses_novos  = setdiff(as.character(atual$data), as.character(anterior$data)),
     maior_dif    = if (nrow(j) > 0) max(dif) else NA_real_,

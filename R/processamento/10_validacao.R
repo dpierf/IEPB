@@ -78,7 +78,7 @@ painel <- iepb |>
   left_join(ibcbr, by = 'data') |>
   filter(!is.na(iepb))
 
-gravar_csv(painel, file.path(DIR_SAIDA, 'iepb_validacao_mensal.csv'))
+gravar_resultado(painel, file.path(DIR_SAIDA, 'iepb_validacao_mensal.csv'))
 
 message('\n[Painel mensal] ', nrow(painel), ' meses | ',
         sum(!is.na(painel$iepb_zm)),    ' obs IEPB (zm) | ',

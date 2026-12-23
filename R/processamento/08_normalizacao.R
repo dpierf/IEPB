@@ -196,6 +196,6 @@ print(diagnostico, n = Inf)
 saida <- dados_normalizados |>
   select(data, area, serie, valor = valor_z, estimado)
 
-gravar_csv(saida, ARQUIVO_SAIDA)
+gravar_resultado(saida, ARQUIVO_SAIDA)
 
 message('[OK] indicadores_normalizados.csv gravado | ', nrow(saida), ' linhas')
