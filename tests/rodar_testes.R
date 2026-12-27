@@ -285,12 +285,67 @@ local({
              readLines(arqs[1]) == 'antigo' && readLines(arqs[2]) == 'antigo' && nrow(x) == 4 && tail(x$status, 1) == 'MANTIDO' && !any(x$status == 'FALHA'))
       x <- quieto(executar_regional(pasta, FALSE, falso(), arqs))
       testar('regional sem falha publica a edicao nova', readLines(arqs[1]) == 'novo' && readLines(arqs[2]) == 'novo' && all(x$status == 'OK') && nrow(x) == 4)
+
+      contraste <- file.path(pasta, 'pub', 'contrastes.csv')
+      escreve   <- function(status) function(script, ...) { writeLines('novo', contraste); data.frame(script = basename(script), status = status, minutos = 0) }
+      writeLines('antigo', contraste)
+      y <- quieto(executar_contrastes(pasta, x, escreve('FALHA'), contraste))
+      testar('falha nos contrastes restaura a pagina e nao mexe no regional',
+             readLines(contraste) == 'antigo' && identical(y$status, 'MANTIDO') && readLines(arqs[1]) == 'novo')
+      testar('regional mantido: os contrastes nem rodam', {
+        z <- quieto(executar_contrastes(pasta, data.frame(script = 'x', status = 'MANTIDO', minutos = 0), escreve('OK'), contraste))
+        is.null(z) && readLines(contraste) == 'antigo'
+      })
+      testar('contrastes sem falha publicam a edicao nova', {
+        y <- quieto(executar_contrastes(pasta, x, escreve('OK'), contraste)); y$status == 'OK' && readLines(contraste) == 'novo'
+      })
     })
     f <- here('data', 'processed', 'regional_iepb.csv')
     if (file.exists(f)) testar('indice regional gravado: P e R recompoem o total, sem mes faltando', {
       x <- read_csv(f, show_col_types = FALSE); w <- tapply(ar$peso, ar$bloco, sum)
       max(abs(w[['P']] * x$iepb_p + w[['R']] * x$iepb_r - x$iepb), abs(w[['P']] * x$iepb_p_zm + w[['R']] * x$iepb_r_zm - x$iepb_zm)) < 1e-5 &&
         n_distinct(count(x, unidade)$n) == 1 && !anyNA(x)
+    })
+
+
+    cat('\nContrastes entre as regioes\n')
+    source(here('R', 'comum', 'contrastes.R'), encoding = 'UTF-8', local = TRUE)
+    cad <- carregar_contrastes()
+    testar('cadastro dos contrastes e valido, e serie de outra area interrompe', {
+      f <- file.path(pasta, 'contrastes.csv'); write_csv(mutate(cad, area = replace(area, 1, 'saude')), f)
+      nrow(cad) == 30 && da_erro(carregar_contrastes(f), 'outra area')
+    })
+    testar('taxa: divide, tira a media de 12 meses e repete o ultimo valor', {
+      d <- tibble(data = meses('2020-01-01', 24), valor = rep(c(10, 30), 12)); den <- tibble(data = as.Date('2020-07-01'), valor = 4)
+      x <- taxa_movel(d, den, 100, meses('2021-06-01', 10))
+      all(abs(x$taxa - 500) < 1e-9) && identical(which(x$repetido), 8:10)
+    })
+    testar('denominador ignora periodo sem as 27 UFs, e o pais e a soma das regioes', {
+      d <- bind_rows(tibble(data = as.Date('2020-01-01'), uf = reg$uf, valor = 1), tibble(data = as.Date('2021-01-01'), uf = reg$uf[-1], valor = 1))
+      x <- denominador_regional(d, unidades_regionais(reg))
+      n_distinct(x$data) == 1 && x$valor[x$unidade == ESPELHO] == 27 && sum(x$valor) == 54
+    })
+    testar('nota: o Brasil e o zero, e o sentido negativo inverte', {
+      t <- tidyr::expand_grid(serie = c('a', 'b'), data = meses('2020-01-01', 2), unidade = c('x', 'y', ESPELHO)) |>
+        mutate(taxa = c(x = 3, y = 1, 2)[match(unidade, c('x', 'y', ESPELHO))], sentido = if_else(serie == 'a', 1, -1))
+      x <- notas_contraste(t)
+      !ESPELHO %in% x$unidade && all(abs(x$nota[x$serie == 'a'] - rep(c(1, -1) / sqrt(2), 2)) < 1e-9) && all(abs(x$nota[x$serie == 'a'] + x$nota[x$serie == 'b']) < 1e-9)
+    })
+    testar('pesos sorteados somam 1 e ficam entre a metade e o dobro antes da escala', {
+      w <- sortear_pesos(c(a = .5, b = .3, c = .2), 500); r <- (w[, 'a'] / w[, 'b']) / (.5 / .3)
+      max(abs(rowSums(w) - 1)) < 1e-12 && min(r) >= 1 / 4 && max(r) <= 4
+    })
+    testar('grupo: perto do Brasil quando a faixa cruza o zero', identical(grupo_contraste(c(.1, -.1, -.3), c(.3, .1, -.1)), GRUPOS))
+    f <- here('data', 'processed', 'contrastes.csv')
+    if (file.exists(f)) testar('contrastes gravados: as areas recompoem o total, com 9 regioes em todo mes', {
+      x <- read_csv(f, show_col_types = FALSE)
+      max(abs(as.matrix(x[ar$area]) %*% ar$peso - x$contraste)) < 1e-5 && all(count(x, data)$n == 9) && !anyNA(x) &&
+        identical(x$grupo, grupo_contraste(x$minimo, x$maximo)) && all(x$minimo <= x$contraste & x$contraste <= x$maximo)
+    })
+    testar('mapa da pagina tem as mesmas regioes e estados do cadastro (senao, rode R/gerar_mapa_regioes.R)', {
+      x <- jsonlite::fromJSON(sub(';$', '', sub('^[^{]*', '', paste(readLines(here('docs', 'mapa_regioes.js'), encoding = 'UTF-8', warn = FALSE), collapse = ''))))
+      certo <- vapply(split(reg$uf, reg$regiao), function(u) paste(sort(u), collapse = ', '), '')
+      setequal(names(x$regioes), names(certo)) && all(unlist(x$composicao)[names(certo)] == certo)
     })
 
 
@@ -311,6 +366,10 @@ local({
     testar('regional mantido na edicao anterior avisa, mas nao bloqueia o nacional', {
       x <- conf(etapas = bind_rows(eta, tibble(script = '16_regional_validacao.R', status = 'MANTIDO')))
       x$aprovado && any(grepl('regional', x$avisos))
+    })
+    testar('contrastes mantidos avisam, sem dizer que o regional parou', {
+      x <- conf(etapas = bind_rows(eta, tibble(script = '18_contrastes.R', status = 'MANTIDO')))
+      x$aprovado && length(x$avisos) == 1 && grepl('Contrastes', x$avisos) && !grepl('regional e', x$avisos)
     })
     testar('mes ou dado que some bloqueia', !conf(novo = mais_um()[-5, ])$aprovado && !conf(bruto = bru[-5, ])$aprovado)
     testar('revisao grande bloqueia em mes antigo, mas nao no preliminar', {

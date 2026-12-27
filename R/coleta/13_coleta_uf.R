@@ -235,6 +235,30 @@ fonte('ibge', function() {
 })
 
 
+# Denominadores que só a página Contrastes usa. Uma falha aqui não conta como falha da coleta, para não
+# segurar o índice regional: fica o arquivo anterior, e o 18 recusa se ele estiver velho demais.
+if (length(SO_FONTES) == 0 || 'contrastes' %in% SO_FONTES) {
+  message('\n[CONTRASTES]')
+  sem_travar({
+    total_uf <- function(caminho, rotulo) {
+      x <- sidra(caminho)
+      d <- tibble(periodo = as.integer(x$coluna(rotulo)), uf = unname(UF_IBGE[x$dados$D1C]), valor = x$dados$V) |> filter(!is.na(valor))
+      if (nrow(d) == 0 || anyNA(d)) stop('tabela inesperada: ', caminho)
+      d
+    }
+    # Mil pessoas x R$ por mês = mil R$ por mês
+    renda <- inner_join(total_uf('t/7426/n3/all/v/10486/p/all/c11308/49208', '^Ano \\(C'),
+                        total_uf('t/7437/n3/all/v/10750/p/all/c11308/49208', '^Ano \\(C'), by = c('periodo', 'uf'))
+    bind_rows(
+      empregados_carteira       = total_uf('t/4097/n3/all/v/4090/p/all/c11913/31722', '^Trimestre \\(C'),
+      contribuintes_previdencia = total_uf('t/5947/n3/all/v/4090/p/all/c12027/99157', '^Trimestre \\(C'),
+      renda_aposentadoria       = transmute(renda, periodo, uf, valor = valor.x * valor.y),
+      .id = 'serie') |>
+      mesclar_uf('denominadores', novos = _, chave = c('serie', 'periodo', 'uf'))
+  }, 'denominadores do IBGE')
+}
+
+
 # --- MDS: Bolsa Família, Auxílio Brasil, CadÚnico e BPC -----------------------
 
 fonte('mds', function() {

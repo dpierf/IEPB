@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contrastes entre as regiões: Índice de Estresse Populacional Brasileiro</title>
+<meta name="description" content="Cada região econômica diante do Brasil e das demais, no mesmo mês: mapa, sete áreas e os indicadores que explicam a diferença.">
+<script>
+// Antes de desenhar, para a página não piscar na cor errada
+try { const t = localStorage.getItem('iepb-tema'); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
+</script>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <div class="topo"><h1>Índice de Estresse Populacional Brasileiro (IEPB)</h1><button type="button" class="botao tema" id="tema">Modo escuro</button></div>
+  <nav class="menu" aria-label="Páginas"><a href="index.html">Brasil</a><a href="regional.html">Regiões</a><a href="contrastes.html" aria-current="page">Contrastes</a></nav>
+  <div class="manchete">Contrastes</div>
+  <p class="subtitulo">Cada região diante do Brasil e das demais, no mesmo mês</p>
+  <p id="resumo" aria-live="polite"></p>
+  <p class="sec">A página <a href="regional.html">Regiões</a> responde a outra pergunta: se cada uma está pior que o normal dela. Por isso, a ordem lá pode ser bem diferente.</p>
+</header>
+<main>
+  <div class="filtros">
+    <div class="grupo"><label for="mes">Mês</label><button type="button" class="botao passo" id="antes" aria-label="Mês anterior">‹</button><select id="mes" aria-label="Mês"></select><select id="ano" aria-label="Ano"></select><button type="button" class="botao passo" id="depois" aria-label="Mês seguinte">›</button></div>
+    <div class="grupo"><label for="medida">Comparar</label><select id="medida"></select></div>
+  </div>
+
+  <section class="cartao">
+    <h2 id="t1"></h2>
+    <p class="sec" id="sub1"></p>
+    <p class="sec" id="nota" hidden>Mais benefícios contam como mais estresse porque indicam mais famílias que precisam de proteção. Não é uma avaliação dos programas.</p>
+    <div class="dupla">
+      <div><div class="brasil" id="mapa"></div><div class="escala"><i id="barraescala"></i><div><span>−1,2 ou menos</span><span>Brasil</span><span>+1,2 ou mais</span></div></div></div>
+      <div class="lista" id="lista"></div>
+    </div>
+  </section>
+
+  <section class="cartao">
+    <h2>As sete áreas, lado a lado</h2>
+    <p class="sec">Diferença em relação ao Brasil, na mesma escala de cores do mapa. Clique em uma área para vê-la no mapa.</p>
+    <div class="rolagem"><table class="calor" id="calor"></table></div>
+  </section>
+
+  <section class="cartao">
+    <h2 id="t3"></h2>
+    <p class="sec" id="sub3"></p>
+    <div class="duas" id="porque"></div>
+  </section>
+
+  <section class="cartao">
+    <h2>A distância entre as regiões ao longo do tempo</h2>
+    <p class="sec" id="sub4"></p>
+    <div class="regioes" id="leg"></div>
+    <div class="graf" id="g"></div>
+  </section>
+
+  <div class="texto">
+    <h2>Como ler</h2>
+    <ul>
+      <li><strong>Zero é o Brasil.</strong> Acima de zero, a região tem mais estresse que o país; abaixo, menos. Em cada indicador, 1 equivale à diferença típica entre as regiões; o resultado é a média deles.</li>
+      <li><strong>Diferenças pequenas não contam.</strong> O traço preto em cada barra mostra até onde a região iria com outros pesos para as áreas. Se ele cruza o zero, a região está perto do Brasil. Quanto mais dois traços se sobrepõem, menos certa é a ordem entre as regiões.</li>
+      <li>A comparação reflete, em boa parte, desigualdades antigas, e muda devagar. Não é nota de governo nem de gestão.</li>
+      <li><strong>Benefícios sociais:</strong> mais famílias no Bolsa Família ou no BPC contam como mais estresse porque indicam mais gente que precisa de proteção. Não é uma crítica aos programas, que aliviam esse estresse.</li>
+      <li>Os valores são médias de 12 meses, para tirar o efeito da época do ano.</li>
+    </ul>
+    <h2>O que levar em conta</h2>
+    <ul>
+      <li>Entram 30 dos 38 indicadores do IEPB. Ficam fora os que confundem estresse com outra coisa, como acesso a banco ou oferta de leitos.</li>
+      <li>Mortalidade e suicídio chegam com atraso maior. Quando falta o dado do mês, vale o último disponível.</li>
+      <li>Internações dependem também de haver hospital, e os óbitos infantis estão divididos pela população total, não pelos nascimentos.</li>
+      <li>O Distrito Federal informa zero cortes de energia, o que reduz um pouco o valor do Cerrado Central.</li>
+    </ul>
+    <p><a class="botao" href="iepb_contrastes.csv" download>Baixar os contrastes (CSV)</a></p>
+    <p><a href="https://github.com/dpierf/IEPB#contrastes-entre-as-regiões">Metodologia dos contrastes no GitHub</a></p>
+  </div>
+</main>
+<footer class="sec"><p>Pier Francesco De Maria. Edição de <span id="edicao"></span>. Mapa: malha de estados do IBGE. Cesta básica: DIEESE. Demais fontes: BCB, DataSUS, IBGE, INSS, MDS, Ministério do Trabalho, ANEEL e ANP.</p></footer>
+<div class="dica" id="dica" role="status"></div>
+<script src="dados_contrastes.js"></script>
+<script src="mapa_regioes.js"></script>
+<script src="comum.js"></script>
+<script>
+(() => {
+const D = window.IEPB_CONTRASTES, MAPA = window.IEPB_MAPA;
+if (!D || !MAPA) { document.getElementById('resumo').textContent = 'Os dados não carregaram. Recarregue a página.'; return; }
+D.rotuloEstimado = 'dos indicadores com o último valor repetido';
+const estado = { inicio: 0, mes: D.datas.length - 1, medida: 'total', regiao: null };
+const { N, U, $, el, sv, MES, AREAS, num, sinal, mesAno, mostrarDica, esconderDica, linhas } = criarPainel(D, estado);
+const NOMES = D.regioes.map(r => r.nome), UFS = Object.fromEntries(D.regioes.map(r => [r.nome, r.ufs]));
+const MEDIDAS = { total: 'Todas as áreas', ...AREAS }, TRACOS = ['', '', '', '12 4', '12 4', '12 4', '2 4', '2 4', '2 4'];
+const TETO = 1.2, serie = m => m === 'total' ? D.total : D.areas[m];
+const cor = z => `color-mix(in oklab, var(${z > 0 ? '--mais' : '--menos'}) ${(Math.min(1, Math.abs(z) / TETO) * 78).toFixed(1)}%, var(--f3))`;
+const maior = (a, b) => b[1] - a[1], juntar = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1];
+const grupo = (r, i) => D.min[r][i] > 0 ? 0 : D.max[r][i] < 0 ? 2 : 1;
+const GRUPOS = ['Mais estresse que o Brasil', 'Perto do Brasil', 'Menos estresse que o Brasil'];
+const valor = (v, c) => v.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c, useGrouping: 'always' });
+const escolher = r => { estado.regiao = r; esconderDica(); desenhar(); };
+$('edicao').textContent = D.edicao.split('-').reverse().join('/');
+estado.regiao = NOMES.map(r => [r, D.total[r][U]]).sort(maior)[0][0];
+
+/* ---------- Mapa ---------- */
+const [x0, y0, larg, alt] = MAPA.caixa, svg = sv('svg', { viewBox: `${x0} ${y0} ${larg + 22} ${alt}`, role: 'group', 'aria-label': 'Mapa do Brasil com as nove regiões' }), formas = {}, valores = {};
+NOMES.forEach(r => {
+  const p = sv('path', { d: MAPA.regioes[r], class: 'reg', tabindex: 0, role: 'button' });
+  const dica = e => { const b = p.getBoundingClientRect(), z = serie(estado.medida)[r][estado.mes]; mostrarDica(e.clientX ?? b.x + b.width / 2, e.clientY ?? b.y + 20, `${r} (${UFS[r]})`, [[sinal(z), MEDIDAS[estado.medida]]]); };
+  p.addEventListener('pointermove', dica); p.addEventListener('pointerleave', esconderDica); p.addEventListener('blur', esconderDica);
+  p.addEventListener('click', () => escolher(r)); p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); escolher(r); } });
+  formas[r] = p; svg.append(p);
+});
+svg.append(sv('path', { d: MAPA.ufs, class: 'ufs' }));
+const contorno = sv('path', { class: 'contorno' }); svg.append(contorno);
+const ROTULOS = { 'Amazônia': [-58.5, -5.2], 'Cerrado Central': [-52.4, -14.2], 'Nordeste Setentrional': [-43.3, -5.4, 'NE Setentrional'], 'Nordeste Oriental': [-36.1, -7.6, 'NE Oriental'], 'Nordeste Meridional': [-41.7, -12.3, 'NE Meridional'], 'Minas Gerais': [-44.6, -18.4], 'Sudeste Atlântico': [-37.3, -21.6], 'São Paulo': [-49, -21.9], 'Sul': [-52.2, -26.8] };
+NOMES.forEach(r => {
+  const [lon, lat, curto] = ROTULOS[r], x = (lon - MAPA.oeste) * MAPA.px_lon, y = (MAPA.norte - lat) * MAPA.px_lat;
+  const v = sv('text', { x, y }), n = sv('text', { x, y: y + 13, class: 'n' }); n.textContent = curto || r; valores[r] = v; svg.append(v, n);
+});
+$('mapa').append(svg);
+$('barraescala').style.background = `linear-gradient(90deg, ${[-1.2, -.6, -.001, .6, 1.2].map(cor).join(', ')})`;
+
+/* ---------- Desenho ---------- */
+function desenhar() {
+  const i = estado.mes, m = estado.medida, S = serie(m), q = estado.regiao, quando = mesAno(D.datas[i]);
+  const ord = NOMES.map(r => [r, S[r][i]]).sort(maior), geral = NOMES.map(r => [r, D.total[r][i]]).sort(maior);
+  const g = [0, 1, 2].map(k => geral.filter(([r]) => grupo(r, i) === k).map(o => o[0]));
+  $('resumo').textContent = `Em ${quando}, ${g[0].length ? `tinham mais estresse que o Brasil: ${juntar(g[0])}. ` : ''}${g[2].length ? `Tinham menos: ${juntar(g[2].reverse())}. ` : ''}${g[1].length ? `Perto da média do país: ${juntar(g[1])}.` : ''}`;
+  $('t1').textContent = `${MEDIDAS[m]}, ${quando}`;
+  $('sub1').textContent = m === 'total' ? 'Clique em uma região, no mapa ou nas barras, para ver o que explica o resultado. O traço preto mostra a variação com outros pesos.' : 'Clique em uma região, no mapa ou nas barras, para ver o que explica o resultado.';
+  $('nota').hidden = m !== 'beneficios_sociais';
+
+  NOMES.forEach(r => { const z = S[r][i], p = formas[r]; p.style.fill = cor(z); p.setAttribute('aria-label', `${r}: ${sinal(z)}`); p.setAttribute('aria-pressed', r === q); valores[r].textContent = sinal(z); });
+  contorno.setAttribute('d', MAPA.regioes[q]);
+
+  // Mesma escala em todos os meses, para as barras poderem ser comparadas ao trocar a data
+  const todos = NOMES.flatMap(r => m === 'total' ? [...D.min[r], ...D.max[r]] : S[r]), lo = Math.min(...todos), hi = Math.max(...todos), px = v => (v - lo) / (hi - lo) * 100;
+  const barra = ([r, z]) => {
+    const t = el('span', { className: 'trilho' }), f = el('i'); f.style.cssText = `left:${px(Math.min(0, z))}%;width:${Math.abs(px(z) - px(0))}%;background:${cor(z)};border-radius:${z > 0 ? '0 4px 4px 0' : '4px 0 0 4px'}`;
+    const o = el('span', { className: 'zero' }); o.style.left = px(0) + '%'; t.append(f, o);
+    if (m === 'total') { const b = el('i', { className: 'banda' }); b.style.left = px(D.min[r][i]) + '%'; b.style.width = px(D.max[r][i]) - px(D.min[r][i]) + '%'; t.append(b); }
+    const b = el('button', { type: 'button', title: UFS[r] }, r, t, el('b', { textContent: sinal(z) })); b.setAttribute('aria-pressed', r === q); b.addEventListener('click', () => escolher(r)); return b;
+  };
+  $('lista').replaceChildren(...(m === 'total' ? g.flatMap((_, k) => { const l = geral.filter(([r]) => grupo(r, i) === k); return l.length ? [el('h4', { textContent: GRUPOS[k] }), ...l.map(barra)] : []; }) : ord.map(barra)));
+
+  $('calor').replaceChildren(
+    el('thead', {}, el('tr', {}, el('th', {}), ...Object.keys(MEDIDAS).map(a => { const b = el('button', { type: 'button', textContent: a === 'total' ? 'Todas' : MEDIDAS[a] }); b.setAttribute('aria-pressed', a === m); b.addEventListener('click', () => { estado.medida = a; $('medida').value = a; desenhar(); }); return el('th', { scope: 'col' }, b); }))),
+    el('tbody', {}, ...geral.map(([r]) => { const b = el('button', { type: 'button', textContent: r }); b.addEventListener('click', () => escolher(r)); return el('tr', { className: r === q ? 'sel' : '' }, el('th', { scope: 'row' }, b), ...Object.keys(MEDIDAS).map(a => { const z = serie(a)[r][i], c = el('td', { textContent: sinal(z) }); c.style.background = cor(z); if (a === 'total') c.style.fontWeight = 600; return c; })); })));
+
+  // Peso de cada indicador no resultado: peso da área dividido pelos indicadores dela
+  const usados = D.indicadores.filter(k => m === 'total' || k.area === m), n = {}; D.indicadores.forEach(k => { n[k.area] = (n[k.area] || 0) + 1; });
+  const itens = usados.map(k => ({ k, c: D.pesos[k.area] / n[k.area] * k.pol * (k.v[q][i] - k.brasil[i]) / k.dp })).sort((a, b) => b.c - a.c);
+  $('t3').textContent = `O que explica: ${q}`;
+  $('sub3').textContent = `${UFS[q]}. ${m === 'total' ? 'Os indicadores que mais pesam no resultado' : `Os indicadores de ${MEDIDAS[m].toLowerCase()}`}, em ${quando}, com os valores reais.`;
+  const tabela = (titulo, l) => el('div', {}, el('h3', { textContent: titulo }), l.length ? el('table', { className: 'porque' }, el('thead', {}, el('tr', {}, ...['Indicador', 'Região', 'Brasil'].map(t => el('th', { textContent: t })))),
+    el('tbody', {}, ...l.map(({ k }) => el('tr', {}, el('td', {}, k.nome, el('span', { className: 'un', textContent: k.un + (k.ate < D.datas[i] ? ` (dado de ${k.ate.split('-').reverse().join('/')})` : '') })), el('td', { textContent: valor(k.v[q][i], k.casas) }), el('td', { textContent: valor(k.brasil[i], k.casas) }))))) : el('p', { className: 'sec', textContent: 'Nenhum indicador.' }));
+  $('porque').replaceChildren(tabela('O que eleva o estresse', itens.filter(x => x.c > 0).slice(0, 6)), tabela('O que alivia', itens.filter(x => x.c < 0).reverse().slice(0, 6)));
+
+  $('sub4').textContent = `${MEDIDAS[m]}. Zero é o Brasil em cada mês. A linha vertical marca ${quando}.`;
+  const s = NOMES.map((r, k) => ({ nome: r, cor: `var(--c${k + 1})`, traco: TRACOS[k], dados: S[r], forte: r === q, fraca: r !== q })).sort((a, b) => a.forte - b.forte);
+  linhas($('g'), s, { altura: 340, ordenar: true, rotulo: 'Linhas das nove regiões em relação ao Brasil. Use as setas para percorrer os meses.' });
+  const L = $('g').clientWidth, x = 38 + i / (N - 1) * (L - 86); $('g').firstChild.append(sv('line', { x1: x, x2: x, y1: 18, y2: 314, stroke: 'var(--tinta)', 'stroke-width': 1, 'stroke-dasharray': '3 3', 'pointer-events': 'none' }));
+  [...$('leg').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.regiao === q));
+
+  const [a, me] = D.datas[i].split('-'); $('ano').value = a; $('mes').value = me; $('antes').disabled = !i; $('depois').disabled = i === U;
+  [...$('mes').options].forEach(o => { o.disabled = !D.datas.includes(`${a}-${o.value}`); });
+}
+
+/* ---------- Controles ---------- */
+$('mes').append(...MES.map((t, k) => el('option', { value: String(k + 1).padStart(2, '0'), textContent: t })));
+$('ano').append(...[...new Set(D.datas.map(d => d.slice(0, 4)))].reverse().map(a => el('option', { value: a, textContent: a })));
+$('medida').append(...Object.entries(MEDIDAS).map(([v, t]) => el('option', { value: v, textContent: t })));
+// Mês que não existe no ano escolhido: vai para o mais próximo da série
+const irPara = d => { const k = D.datas.indexOf(d); estado.mes = k >= 0 ? k : d < D.datas[0] ? 0 : U; desenhar(); };
+['mes', 'ano'].forEach(id => $(id).addEventListener('change', () => irPara(`${$('ano').value}-${$('mes').value}`)));
+$('antes').addEventListener('click', () => { if (estado.mes) { estado.mes--; desenhar(); } });
+$('depois').addEventListener('click', () => { if (estado.mes < U) { estado.mes++; desenhar(); } });
+$('medida').addEventListener('change', e => { estado.medida = e.target.value; desenhar(); });
+$('leg').append(...NOMES.map((r, k) => { const s = sv('svg', { width: 24, height: 8, 'aria-hidden': 'true' }); s.append(sv('line', { x1: 0, x2: 24, y1: 4, y2: 4, stroke: `var(--c${k + 1})`, 'stroke-width': 3, 'stroke-dasharray': TRACOS[k] || 'none' })); const b = el('button', { type: 'button', title: UFS[r] }, s, r); b.dataset.regiao = r; b.addEventListener('click', () => escolher(r)); return b; }));
+let la = 0; new ResizeObserver(() => { if (innerWidth !== la) { la = innerWidth; desenhar(); } }).observe(document.body);
+desenhar();
+})();
+</script>
+</body>
+</html>

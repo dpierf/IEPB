@@ -115,3 +115,40 @@ select { font: inherit; font-size: 14px; color: var(--tinta); background: var(--
 :root[data-tema="escuro"] { --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b; --c6: #0aac23; --c7: #9887ef; --c8: #eb6263; --c9: #c9a27c; }
 @media (max-width: 900px) { .tres { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .tres { grid-template-columns: 1fr; } }
+
+/* Página Contrastes */
+.dupla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 28px; align-items: center; margin-top: 12px; }
+.brasil svg { display: block; width: 100%; max-width: 500px; margin: 0 auto; }
+.brasil path.reg { stroke: var(--sup); stroke-width: 2; stroke-linejoin: round; cursor: pointer; }
+.brasil path.reg:focus { outline: none; }
+.brasil .contorno { fill: none; stroke: var(--tinta); stroke-width: 2.2; stroke-linejoin: round; pointer-events: none; }
+.brasil .ufs { fill: none; stroke: var(--sup); stroke-width: .7; opacity: .75; pointer-events: none; }
+.brasil text { font: 600 13px system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--tinta); text-anchor: middle; pointer-events: none; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--sup); stroke-width: 3px; stroke-opacity: .55; stroke-linejoin: round; }
+.brasil text.n { font-weight: 400; font-size: 11px; }
+.escala { max-width: 300px; margin: 6px auto 0; font-size: 12px; color: var(--tinta2); }
+.escala i { display: block; height: 10px; border-radius: 3px; }
+.escala div { display: flex; justify-content: space-between; margin-top: 3px; }
+.lista h4 { font-size: 13px; font-weight: 600; color: var(--tinta2); margin: 14px 0 2px; }
+.lista h4:first-child { margin-top: 0; }
+.lista button { font: inherit; font-size: 14px; color: var(--tinta); background: none; border: 1px solid transparent; border-radius: 6px; width: 100%; text-align: left; cursor: pointer; display: grid; grid-template-columns: 154px 1fr 50px; gap: 10px; align-items: center; min-height: 34px; padding: 0 6px; }
+.lista button:hover, .calor tbody tr:hover th { background: var(--lavagem); }
+.lista button[aria-pressed="true"] { border-color: var(--tinta); }
+.lista b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.trilho .banda { height: 2px; top: 8px; background: var(--tinta); }
+.trilho .banda::before, .trilho .banda::after { content: ""; position: absolute; top: -3px; width: 2px; height: 8px; background: var(--tinta); }
+.trilho .banda::before { left: 0; } .trilho .banda::after { right: 0; }
+.passo { font: inherit; min-width: 40px; justify-content: center; color: var(--tinta); cursor: pointer; }
+.passo:disabled { opacity: .35; cursor: default; }
+.calor { border-collapse: separate; border-spacing: 2px; margin-top: 12px; }
+.calor th, .calor td { border: 0; padding: 0; position: static; }
+.calor td { text-align: center; border-radius: 3px; height: 34px; min-width: 74px; }
+.calor thead button { font: inherit; font-size: 13px; color: var(--tinta2); background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; padding: 6px 4px; width: 100%; white-space: normal; line-height: 1.25; }
+.calor thead button[aria-pressed="true"] { color: var(--tinta); font-weight: 600; border-color: var(--tinta); }
+.calor tbody th { text-align: left; }
+.calor tbody button { font: inherit; font-weight: 400; color: var(--tinta); background: none; border: 0; cursor: pointer; padding: 6px 8px 6px 4px; min-height: 34px; white-space: nowrap; }
+.calor tbody tr.sel button { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.porque td, .porque th { white-space: normal; vertical-align: top; }
+.porque .un { display: block; color: var(--tinta2); font-size: 12px; }
+@media (max-width: 860px) { .dupla { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .lista button { grid-template-columns: 128px 1fr 46px; font-size: 13px; gap: 8px; } }
+.subtitulo { font-size: 19px; color: var(--tinta2); margin: -4px 0 14px; }

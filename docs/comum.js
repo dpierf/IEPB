@@ -90,7 +90,7 @@ function linhas(caixa, series, op) {
     guia.setAttribute('x1', x(atual)); guia.setAttribute('x2', x(atual)); guia.setAttribute('visibility', 'visible');
     pontos.forEach((c, k) => { c.setAttribute('cx', x(atual)); c.setAttribute('cy', y(series[k].dados[atual])); });
     const r = s.getBoundingClientRect();
-    const estimado = op.estimado || D.estimado, est = estimado[atual] ? [[num(estimado[atual], 0) + '%', 'dos indicadores estimados']] : [];
+    const estimado = op.estimado || D.estimado, est = estimado[atual] ? [[num(estimado[atual], 0) + '%', D.rotuloEstimado || 'dos indicadores estimados']] : [];
     const vistas = op.ordenar ? [...series].sort((a, b) => b.dados[atual] - a.dados[atual]) : series;
     mostrarDica(px ?? r.left + x(atual), py ?? r.top + 60, mesAno(D.datas[atual]), [...vistas.map(q => [num(q.dados[atual]), q.nome + (q.faixa ? `: ${q.faixa[atual]}` : ''), q.cor]), ...est]);
   };

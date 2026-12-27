@@ -42,6 +42,9 @@ PROCESSAMENTO_REGIONAL <- c(
   '17_painel_regional.R'
 )
 
+# Página Contrastes: usa os resultados do regional e nunca interrompe nem ele nem o nacional
+PROCESSAMENTO_CONTRASTES <- '18_contrastes.R'
+
 
 # --- Utilitários --------------------------------------------------------------
 
@@ -186,7 +189,7 @@ rodar_script <- function(caminho, dir_log, parar_se_falhar = TRUE) {
 }
 
 
-# --- Índice regional ----------------------------------------------------------
+# --- Índice regional e contrastes ---------------------------------------------
 
 # Resultados publicados do índice regional, que voltam ao lugar se algo falhar
 arquivos_regionais <- function() {
@@ -194,18 +197,20 @@ arquivos_regionais <- function() {
     file.path(DIR_PAINEL, c('dados_regional.js', 'iepb_regional.csv')))
 }
 
-# Roda a parte regional inteira ou nenhuma: se uma etapa não terminar OK, as seguintes são puladas
-# e a edição anterior é restaurada. O status 'MANTIDO' avisa sem bloquear a publicação do nacional.
-executar_regional <- function(dir_log, coletar, rodar = rodar_script, arquivos = arquivos_regionais()) {
-  message('\n### FASE 3: ÍNDICE REGIONAL (13-17) ###')
-  reserva <- tempfile('regional_')
+arquivos_contrastes <- function() {
+  c(file.path(DIR_PROCESSADOS, 'contrastes.csv'), file.path(DIR_PAINEL, c('dados_contrastes.js', 'iepb_contrastes.csv')))
+}
+
+# Roda um conjunto de scripts inteiro ou nenhum: se um não terminar OK, os seguintes são pulados
+# e a edição anterior é restaurada. O status 'MANTIDO' avisa sem bloquear a publicação do resto.
+executar_opcional <- function(scripts, dir_log, rodar, arquivos, aviso) {
+  reserva <- tempfile('reserva_')
   dir.create(reserva)
   on.exit(unlink(reserva, recursive = TRUE), add = TRUE)
   havia <- file.exists(arquivos)
   file.copy(arquivos[havia], reserva)
 
-  scripts <- c(if (coletar) file.path(DIR_COLETA, COLETA_REGIONAL), file.path(DIR_PROCESSAMENTO, PROCESSAMENTO_REGIONAL))
-  etapas  <- NULL
+  etapas <- NULL
   for (script in scripts) {
     etapa  <- tryCatch(rodar(script, dir_log, parar_se_falhar = FALSE),
                        error = function(e) data.frame(script = basename(script), status = 'FALHA', minutos = 0))
@@ -214,11 +219,28 @@ executar_regional <- function(dir_log, coletar, rodar = rodar_script, arquivos =
       etapas$status[nrow(etapas)] <- 'MANTIDO'
       unlink(arquivos[!havia])
       file.copy(file.path(reserva, basename(arquivos[havia])), arquivos[havia], overwrite = TRUE)
-      warning('[REGIONAL] ', basename(script), ' nao terminou bem: mantida a edicao regional anterior. O indice nacional nao foi afetado.', call. = FALSE)
+      warning(basename(script), ' nao terminou bem: ', aviso, call. = FALSE)
       break
     }
   }
   etapas
+}
+
+executar_regional <- function(dir_log, coletar, rodar = rodar_script, arquivos = arquivos_regionais()) {
+  message('\n### FASE 3: ÍNDICE REGIONAL (13-17) ###')
+  scripts <- c(if (coletar) file.path(DIR_COLETA, COLETA_REGIONAL), file.path(DIR_PROCESSAMENTO, PROCESSAMENTO_REGIONAL))
+  executar_opcional(scripts, dir_log, rodar, arquivos, 'mantida a edicao regional anterior. O indice nacional nao foi afetado.')
+}
+
+# Só roda sobre um regional novo: se ele foi mantido, os contrastes também ficam como estavam
+executar_contrastes <- function(dir_log, regional, rodar = rodar_script, arquivos = arquivos_contrastes()) {
+  message('\n### FASE 4: CONTRASTES (18) ###')
+  if (any(regional$status != 'OK')) {
+    message('[SKIP] O indice regional nao foi atualizado: contrastes mantidos na edicao anterior')
+    return(NULL)
+  }
+  executar_opcional(file.path(DIR_PROCESSAMENTO, PROCESSAMENTO_CONTRASTES), dir_log, rodar, arquivos,
+                    'mantidos os contrastes da edicao anterior. Os indices nacional e regional nao foram afetados.')
 }
 
 
@@ -293,9 +315,10 @@ executar_pipeline <- function(cfg) {
     etapas <- rbind(etapas, rodar_script(file.path(DIR_PROCESSAMENTO, script), dir_log, parar_se_falhar = TRUE))
   }
 
-  ## --- Fase 3: Índice regional (13-17) — não interrompe o nacional -----------
+  ## --- Fases 3 e 4: regional (13-17) e contrastes (18) — não interrompem o nacional
   if (isTRUE(cfg$rodar_regional)) {
-    etapas <- rbind(etapas, executar_regional(dir_log, coletar = isTRUE(cfg$rodar_coleta)))
+    regional <- executar_regional(dir_log, coletar = isTRUE(cfg$rodar_coleta))
+    etapas   <- rbind(etapas, regional, executar_contrastes(dir_log, regional))
   }
 
   ## --- Encerramento: edição guardada e relatório -----------------------------

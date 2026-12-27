@@ -17,7 +17,7 @@ try { const t = localStorage.getItem('iepb-tema'); if (t) document.documentEleme
     <h1>Índice de Estresse Populacional Brasileiro (IEPB)</h1>
     <button type="button" class="botao tema" id="tema">Modo escuro</button>
   </div>
-  <nav class="menu" aria-label="Páginas"><a href="index.html">Brasil</a><a href="regional.html" aria-current="page">Regiões</a></nav>
+  <nav class="menu" aria-label="Páginas"><a href="index.html">Brasil</a><a href="regional.html" aria-current="page">Regiões</a><a href="contrastes.html">Contrastes</a></nav>
   <div class="manchete" id="manchete"></div>
   <p id="resumo"></p>
   <div class="aviso" id="aviso" hidden></div>
@@ -60,7 +60,7 @@ try { const t = localStorage.getItem('iepb-tema'); if (t) document.documentEleme
   <div class="texto">
     <h2>Como ler</h2>
     <ul>
-      <li><strong>Cada região é comparada com o próprio passado.</strong> Um valor alto quer dizer que ela está acima do seu normal, e não que está pior que as outras.</li>
+      <li><strong>Cada região é comparada com o próprio passado.</strong> Um valor alto quer dizer que ela está acima do seu normal, e não que está pior que as outras. Para comparar as regiões entre si, veja <a href="contrastes.html">Contrastes</a>.</li>
       <li>As regiões não somam o índice nacional, porque cada uma tem a sua régua.</li>
       <li><strong>Histórico</strong> compara com toda a série da região, desde dezembro de 2015. <strong>Janela móvel</strong> compara com os <span class="jan"></span> meses mais recentes.</li>
       <li>Os valores regionais usam a média de três meses, para reduzir o ruído de números pequenos. O índice nacional não usa.</li>

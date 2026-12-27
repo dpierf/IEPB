@@ -1,0 +1,31 @@
+serie,area,sentido,denominador,escala,casas,nome,unidade
+cesta_basica_sm_ratio,custo_vida,1,,100,0,Cesta básica,% do salário mínimo
+proxy_cesta_renda,custo_vida,1,,100,1,Cesta básica diante da renda,% do rendimento médio
+proxy_comprometimento,credito,1,,1,1,Parcelas a vencer,% da renda do trabalho
+proxy_juros_exposicao,credito,1,,1,0,Peso dos juros do rotativo,juro anual x dívida / renda
+concessoes_pessoal_nao_consignado,credito,1,massa,100,0,Crédito pessoal,% da renda mensal do trabalho
+consignado_inss_saldo,credito,1,aposentadoria,100000,0,Consignado de aposentados,% da renda mensal de aposentadorias e pensões
+pnad_taxa_informalidade,trabalho_informalidade,1,,1,1,Informalidade,% dos ocupados
+pnad_massa_rendimento_real,trabalho_informalidade,-1,populacao,1000000,0,Renda do trabalho,R$ por habitante
+caged_demissao_sjc,trabalho_informalidade,1,carteira,0.1,2,Demissões sem justa causa,% dos empregados com carteira
+caged_rotatividade_ratio,trabalho_informalidade,1,,100,1,Desligamentos,por 100 admissões
+inadimplencia_total_pf,inadimplencia,1,,1,1,Inadimplência total,% do crédito livre
+inadimplencia_cheque_especial_pf,inadimplencia,1,,1,1,Inadimplência no cheque especial,% do saldo
+inadimplencia_cartao_rotativo_pf,inadimplencia,1,,1,1,Inadimplência no rotativo do cartão,% do saldo
+inadimplencia_pessoal_nao_consignado_pf,inadimplencia,1,,1,1,Inadimplência no crédito pessoal,% do saldo
+inadimplencia_desconto_cheques_pf,inadimplencia,1,,1,1,Inadimplência no desconto de cheques,% do saldo
+scr_inadimplencia_pf_ratio,inadimplencia,1,,100,1,Inadimplência em toda a carteira,% do saldo
+scr_ativo_problematico_pf_ratio,inadimplencia,1,,100,1,Crédito problemático,% da carteira
+auxilio_doenca_concedidos,beneficios_sociais,1,contribuintes,1,1,Auxílio-doença concedido,por mil contribuintes
+bolsa_familia_familias,beneficios_sociais,1,populacao,1000,0,Famílias no Bolsa Família,por mil habitantes
+bolsa_familia_valor,beneficios_sociais,1,populacao,1,0,Valor do Bolsa Família,R$ por habitante
+bpc_idosos,beneficios_sociais,1,populacao,1000,1,BPC para idosos,por mil habitantes
+bpc_pcd,beneficios_sociais,1,populacao,1000,1,BPC para pessoas com deficiência,por mil habitantes
+cadunico_familias_baixa_renda,beneficios_sociais,1,populacao,1000,0,Baixa renda no CadÚnico,famílias por mil habitantes
+internacoes_causas_evitaveis,saude,1,populacao,100000,0,Internações evitáveis,por 100 mil habitantes
+internacoes_desnutricao,saude,1,populacao,1000000,1,Internações por desnutrição,por milhão de habitantes
+mortalidade_infantil_evitaveis,saude,1,populacao,1000000,1,Mortes evitáveis de bebês,por milhão de habitantes
+obitos_causas_externas,saude,1,populacao,100000,1,Mortes por causas externas,por 100 mil habitantes
+suicidio,saude,1,populacao,1000000,1,Suicídios,por milhão de habitantes
+energia_suspensoes,energia_combustiveis,1,consumidores,1000,1,Cortes de energia,por mil consumidores
+glp_p13_preco_medio,energia_combustiveis,1,,1,0,Botijão de gás,R$

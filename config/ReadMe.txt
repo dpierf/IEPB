@@ -9,6 +9,11 @@ indicadores.csv           Cadastro das séries: área, arquivo, fonte, código n
 areas.csv                 Peso oficial e bloco (P ou R) de cada área. Os pesos precisam somar 1.
 
 regioes.csv               As 27 UFs e as 9 regiões do índice regional. O nome mudado aqui muda na página.
+                          Depois de mudar, rode R/gerar_mapa_regioes.R, que refaz o mapa.
+
+contrastes.csv            Os indicadores usados para comparar as regiões entre si, com o denominador
+                          (vazio = já é taxa), a escala, as casas decimais, o nome e a unidade da página.
+                          sentido: 1 = mais é pior; -1 = mais é melhor.
 
 excecoes_dados.csv        Meses com problema conhecido na fonte. Viram faltantes e são interpolados.
                           Apague a linha quando o dado correto for recuperado.

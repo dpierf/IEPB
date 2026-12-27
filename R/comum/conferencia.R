@@ -36,8 +36,13 @@ conferir_publicacao <- function(final_ant, final_novo, bruto_ant, bruto_novo, et
            ' (ver "Séries em atraso" no relatório)')
   }
 
-  if (any(etapas$status == 'MANTIDO')) {
-    avisar('Índice regional não atualizado: mantida a edição anterior, porque ', etapas$script[etapas$status == 'MANTIDO'][1],
+  mantido <- etapas$script[etapas$status == 'MANTIDO']
+  if (any(grepl('contrastes', mantido))) {
+    avisar('Página Contrastes não atualizada: mantida a edição anterior, porque ', grep('contrastes', mantido, value = TRUE)[1],
+           ' não terminou bem. Os índices nacional e regional não foram afetados')
+  }
+  if (any(!grepl('contrastes', mantido))) {
+    avisar('Índice regional e página Contrastes não atualizados: mantida a edição anterior, porque ', grep('contrastes', mantido, value = TRUE, invert = TRUE)[1],
            ' não terminou bem. O nacional não foi afetado')
   }
 
