@@ -10,7 +10,9 @@ Este README documenta, com o máximo de detalhe possível, os detalhes metodoló
 
 **[dpierf.github.io/IEPB](https://dpierf.github.io/IEPB/)**: situação do último mês, série desde 2013, blocos, áreas e download dos dados.
 
-A página fica em `docs/`. O `12_painel.R` atualiza os dados dela a cada execução, e a publicação acontece quando eles são enviados ao GitHub.
+**[Página das regiões](https://dpierf.github.io/IEPB/regional.html)**: o índice em nove regiões econômicas, desde 12/2015.
+
+A página fica em `docs/`. O `12_painel.R` (Brasil) e o `17_painel_regional.R` (regiões) atualizam os dados a cada execução, e a publicação acontece quando eles são enviados ao GitHub.
 
 ---
 
@@ -222,8 +224,102 @@ Um índice de estresse deveria se mover **contra** a atividade econômica e **ju
 
 ---
 
-## Estrutura de pastas do projeto
+## Índice regional
 
+O IEPB também é calculado para **nove regiões econômicas**, com as mesmas 7 áreas, 38 indicadores (quatro deles substituídos) e os mesmos pesos do nacional. Resultados em **[dpierf.github.io/IEPB/regional.html](https://dpierf.github.io/IEPB/regional.html)**.
+
+Cada região é comparada **com o próprio histórico**. Um valor alto quer dizer "acima do normal desta região", e não "pior que as outras". Por isso, as regiões não somam o índice nacional.
+
+### As regiões
+
+| Região | UFs |
+|---|---|
+| Amazônia | AC, AM, AP, PA, RO, RR |
+| Cerrado Central | DF, GO, MS, MT, TO |
+| Nordeste Setentrional | CE, MA, PI |
+| Nordeste Oriental | AL, PB, PE, RN |
+| Nordeste Meridional | BA, SE |
+| Minas Gerais | MG |
+| Sudeste Atlântico | ES, RJ |
+| São Paulo | SP |
+| Sul | PR, RS, SC |
+
+A divisão é uma adaptação própria, com estados inteiros, e fica em `config/regioes.csv`. Inspira-se nas áreas de influência dos polos econômicos de Lemos et al. (2003) e, quanto ao Tocantins no Centro-Oeste, na regionalização de Santos e Silveira, como apresentada em Silveira (2007). No estudo original, as áreas de influência cortam estados: o Triângulo Mineiro e o Mato Grosso do Sul, por exemplo, ficam com São Paulo.
+
+**Por que regiões, e não estados.** Em estados pequenos, há poucos casos por mês, e o ruído encobre o sinal. Num teste com os dados de saúde, a confiabilidade do score (1 = só sinal, 0 = só ruído de contagem) ia de 0,50 a 0,86 entre as UFs, mês a mês, e só 10 das 27 passavam de 0,7. Nas nove regiões, com a média de 3 meses, a menor é 0,82.
+
+**A divisão faz sentido nos dados?** Descontado o movimento nacional, as demissões de UFs da mesma região andam mais juntas do que em grupos sorteados (correlação média de 0,24 contra 0,06; p = 0,001) e mais do que nas cinco macrorregiões do IBGE (0,17). Há exceções: Rio de Janeiro com Espírito Santo e Bahia com Sergipe não andam juntos no emprego.
+
+### Como cada região é calculada
+
+| Tipo de dado | Regra |
+|---|---|
+| Contagens e valores (internações, óbitos, famílias, demissões) | Soma das UFs |
+| Razões e percentuais (inadimplência, rotatividade, informalidade) | Soma dos numeradores dividida pela soma dos denominadores |
+| Inadimplência de energia | Média das distribuidoras, ponderada pelos consumidores na região e encadeada entre as mesmas empresas |
+| Suspensões de energia | Soma encadeada; a distribuidora que atende duas regiões é repartida pelos consumidores |
+| Cesta, aluguel, alimentos e gás | Média das UFs, ponderada pela população |
+
+Nunca se usa a média simples das taxas das UFs. Depois disso, o método é o do nacional, com três diferenças:
+
+- **Média de 3 meses.** Cada série é a média dos três últimos meses, antes da variação anual e da padronização, para reduzir o ruído. O índice nacional não usa essa média e, por isso, oscila mais.
+- **PNAD trimestral.** Por UF, rendimento e informalidade só existem por trimestre. Cada trimestre vai para o seu mês central, e os meses entre dois trimestres são interpolados. Essas duas séries não passam pela média de 3 meses.
+- **Início em 12/2015.** A taxa de informalidade por UF começa no 4º trimestre de 2015. Antes disso, para os cálculos que olham para trás, ela é aproximada pela parcela de trabalhadores sem carteira, por conta própria e auxiliares familiares, ajustada ao primeiro ano com taxa oficial.
+
+As duas leituras são mantidas: **histórica** (toda a série da região) e **janela móvel** (os mesmos 30 meses do nacional).
+
+### Indicadores trocados
+
+Quatro indicadores nacionais não existem por região. São substituídos, com o mesmo peso:
+
+| Nacional | Regional | Correlação* | Por quê |
+|---|---|---|---|
+| Salário mínimo necessário / nominal | Cesta básica da região / rendimento médio do trabalho na região | 0,95 | O salário necessário só existe para o país. A troca mede o poder de compra de quem vive na região |
+| Comprometimento de renda | Parcelas a vencer em 90 dias (SCR), por mês / massa de rendimento | 0,95 | Quanto da renda já está prometido a dívidas |
+| Juros do cartão rotativo | Juro nacional x saldo do rotativo / massa de rendimento | 0,88 | Não há juro por UF. Varia entre regiões só o peso dessa dívida na renda |
+| Dispersão da cesta entre capitais | **Inflação de alimentos no domicílio em 12 meses (INPC)** | 0,35 | Ver abaixo |
+
+\* Entre o indicador oficial e o substituto calculado para o país inteiro, na leitura histórica.
+
+**A dispersão da cesta foi trocada por outro conceito, de propósito.** Ela mede a diferença de preço entre capitais, o que não existe dentro de uma região que às vezes só tem uma. No nacional, ela acompanha em boa parte o próprio nível da cesta (correlação de 0,78), então copiá-la acrescentaria pouco. A inflação de alimentos completa o que o nível não mostra: a cesta diz se a comida **está cara**; a inflação diz se ela **está encarecendo rápido**.
+
+As demais séries de crédito e inadimplência vêm do SCR, por UF e modalidade, no lugar das séries nacionais do SGS. Duas são aproximações fracas: o consignado de aposentados (0,44 com a série do INSS) e o saldo de crédito pessoal no lugar das concessões (0,55). O auxílio-doença vem dos microdados de benefícios concedidos do INSS, que diferem do boletim nacional em seis meses isolados.
+
+### Validação: o "Brasil espelho"
+
+O script `16_regional_validacao.R` refaz o índice do país com as regras e os substitutos regionais e o compara ao nacional, tratado com a mesma média de 3 meses. Assim se separa o que muda por causa do método do que muda por causa da região.
+
+| | Histórico | Janela móvel |
+|---|---|---|
+| **IEPB** | **0,96** | **0,94** |
+| Saúde, benefícios, inadimplência e trabalho | 1,00 | 0,99 a 1,00 |
+| Energia | 0,96 | 0,90 |
+| Custo de vida | 0,94 | 0,93 |
+| Crédito | 0,91 | 0,87 |
+
+Correlações de 12/2015 a 10/2026. Se a do índice cair abaixo de 0,85, a edição nova não é publicada.
+
+### O regional não trava o nacional
+
+Os scripts 13 a 17 rodam **depois** do índice nacional, quando `rodar_regional: true`. Se uma fonte por UF ou uma etapa falhar, o nacional sai normalmente, e **toda a edição regional anterior é mantida**, com um aviso no relatório e no pull request. Por enquanto, a rotina mensal do GitHub atualiza só o nacional.
+
+### Limitações do índice regional
+
+- **Custo de vida na Amazônia e no Nordeste Setentrional** depende de uma única capital com série longa de cesta básica: Belém e Fortaleza.
+- **Energia no Norte e no Nordeste**: várias distribuidoras deixaram de informar à ANEEL a partir de 07/2018, algumas até 2023. Elas continuaram operando, com o mesmo CNPJ; os meses faltam na própria base. São interpolados, e testes com regiões completas indicam erro médio de 4 a 7 pontos percentuais na inadimplência. A área de energia dessas regiões não deve ser lida isoladamente nesses meses; no índice, o efeito médio é de até 0,08.
+- **Local do registro**: a UF das internações é a do atendimento, e a dos benefícios do INSS, a da agência. Os óbitos são por residência.
+- **Rendimento e informalidade** vêm de amostra e oscilam mais nas regiões menores.
+- **Bolsa Família** quase não diferencia as regiões (correlação de 0,98 com o país), porque cada uma é comparada consigo mesma e as mudanças do programa são nacionais.
+- **Choques locais**: o score de saúde não reagiu às enchentes de 2024 no Rio Grande do Sul nem ao apagão de 2020 no Amapá.
+- Os consumidores de 12 distribuidoras extintas foram estimados em ordem de grandeza (`data/raw/uf_distribuidoras.csv`).
+
+### Fontes e citação
+
+Os totais por UF ficam em `data/raw/uf_*.csv`. A cesta básica é do **DIEESE** (Pesquisa Nacional da Cesta Básica de Alimentos): a série por capital não é redistribuída aqui, e os indicadores derivados dela em `regional_series.csv` devem ser citados com essa fonte.
+
+---
+
+## Estrutura de pastas do projeto
 ```
 IEPB/
 ├── IEPB.Rproj                      # cria a 'âncora' do projeto para RStudio/here/renv
@@ -241,13 +337,14 @@ IEPB/
 │   ├── pipeline.yml                # interface de parametrização do pipeline
 │   ├── indicadores.csv             # cadastro das séries: área, fonte, código, transformação, polaridade, uso na PCA, defasagem normal
 │   ├── areas.csv                   # peso oficial e bloco (P/R) de cada área
+│   ├── regioes.csv                 # as 27 UFs e as 9 regiões do índice regional
 │   ├── beps_catalogo.csv           # links do BEPS (Previdência), atualizado automaticamente
 │   ├── indeferidos_catalogo.csv    # links de benefícios indeferidos (INSS), atualizado automaticamente
 │   ├── pendentes_catalogo.csv      # links de requerimentos pendentes (INSS), atualizado automaticamente
 │   ├── excecoes_dados.csv          # meses com problema na fonte, tratados como faltantes no 08 (série, período, motivo)
 │   └── icsap_cids.csv              # CIDs de causas evitáveis (ICSAP) para 04_saude.R
 ├── data/
-│   ├── raw/                        # versionado: um raw_*.csv por grupo, com os totais mensais das fontes
+│   ├── raw/                        # versionado: raw_*.csv (totais nacionais, um por grupo) e uf_*.csv (totais por UF)
 │   │   └── input/                  # NÃO versionado: cache .rds por script
 │   │       ├── 02_inadimplencia/
 │   │       ├── 03_beneficios/
@@ -255,18 +352,19 @@ IEPB/
 │   │       ├── 05_trabalho/
 │   │       ├── 06_servicos/
 │   │       ├── 07_custos/
-│   │       └── 10_validacao/       # última coleta dos comparadores (ICC e IBC-Br)
+│   │       ├── 10_validacao/       # última coleta dos comparadores (ICC e IBC-Br)
+│   │       └── 13_uf/              # cesta básica por capital (DIEESE)
 │   ├── edicoes/                    # versionado: uma cópia do iepb_final.csv a cada edição diferente da anterior
-│   └── processed/                  # versionado: CSVs finais (iepb_final.csv, etc.) para análise de resultados
+│   └── processed/                  # versionado: CSVs finais (iepb_final.csv; regional_*.csv para as regiões)
 ├── R/
 │   ├── rodar_pipeline.R            # único arquivo que precisa ser aberto para execução do pipeline
 │   ├── atualizar_catalogos.R       # atualiza só os links do BEPS e do INSS
 │   ├── orquestrador/
 │   │   └── 00_orquestrador.R       # toda a lógica interna do pipeline
-│   ├── comum/                      # funções compartilhadas: comum.R, catalogos.R, relatorio.R, conferencia.R
-│   ├── coleta/                     # scripts 01-07: coleta de dados, preparação de arquivos CSVs brutos
-│   └── processamento/              # scripts 08-12: tratamento de dados, normalização, testagem, visualização e painel
-├── docs/                           # painel de resultados: index.html + dados.js e iepb_final.csv, gerados pelo 12
+│   ├── comum/                      # funções compartilhadas: comum.R, regional.R, catalogos.R, relatorio.R, conferencia.R
+│   ├── coleta/                     # scripts 01-07 (nacional) e 13 (por UF): coleta e preparação dos CSVs brutos
+│   └── processamento/              # scripts 08-12 (nacional) e 14-17 (regional): tratamento, índice, validação e painel
+├── docs/                           # painel: index.html e regional.html, com estilo.css e comum.js; dados gerados pelo 12 e pelo 17
 ├── output/
 │   └── figuras/                    # NÃO versionado: PNGs recriados a cada execução
 ├── tests/
@@ -282,7 +380,7 @@ Diferente dos outros 6 scripts de coleta, `01_credito.R` não tem `DIR_CACHE`. O
 
 ---
 
-## O pipeline: scripts 01 a 12
+## O pipeline: scripts 01 a 17
 
 ### Fase 1 - coleta (01-07): cada um busca e grava um CSV bruto em `data/raw/`
 
@@ -313,6 +411,16 @@ e terminam com `merge_e_gravar(dados_novos, ARQUIVO_SAIDA)` e `encerrar_coleta(A
 | `10_validacao.R` | Busca ICC/IBC-Br (BCB), calcula correlações e CCF, grava `iepb_validacao_mensal.csv` |
 | `11_visualizacao.R` | Lê os CSVs de `09`/`10`, gera as figuras de análise do indicador em `output/figuras/` |
 | `12_painel.R` | Gera `docs/dados.js` e a cópia do CSV lidos pelo painel; a página em si não muda |
+
+### Fase 3 - índice regional (13-17): opcional, depois do nacional, sem interrompê-lo
+
+| Script | Função |
+|---|---|
+| `13_coleta_uf.R` | Atualiza `data/raw/uf_*.csv`. Saúde, energia e salário mínimo saem dos caches do 04, 06 e 07; SCR, CAGED, INSS, MDS, IBGE, ANP e DIEESE são consultados por UF, área ou capital |
+| `14_regional_agregacao.R` | Junta as UFs nas 9 regiões e no Brasil espelho, com os substitutos, e grava `regional_series.csv` |
+| `15_regional_indice.R` | Calcula índice, P, R, faixas e áreas nas duas leituras: `regional_iepb.csv` e `regional_areas.csv` |
+| `16_regional_validacao.R` | Compara o Brasil espelho com o nacional e grava `regional_validacao.csv`; falha se os dois se afastarem |
+| `17_painel_regional.R` | Gera `docs/dados_regional.js` e `docs/iepb_regional.csv` |
 
 ### O orquestrador - por que existe?
 
@@ -363,6 +471,10 @@ Os endereços desses arquivos variam muito, então o pipeline não tenta adivinh
 ```yaml
 default:
   rodar_coleta: true
+
+  # Calcular tambem o indice das 9 regioes (scripts 13 a 17)? Se algo falhar nele, o indice nacional
+  # sai normalmente e a edicao regional anterior e mantida
+  rodar_regional: false
 
   # Quantos meses fechados reler a cada execucao, para captar revisoes das fontes?
   # Os dados mais antigos ficam como estao. ~ = nao usar janela (so na primeira execucao)
@@ -546,6 +658,7 @@ As versões do LLM da Anthropic foram utilizadas conforme descrito a seguir:
   - Reorganização em funções comuns, cadastro de indicadores e testes automáticos;
   - Automação dos catálogos de links e do relatório de execução;
   - Medição de alternativas metodológicas, com decisão do autor;
+  - Índice regional (27/12/2026): testes, códigos e página, com regiões, trocas de indicadores e forma de publicação decididas pelo autor;
   - Revisão deste ReadMe.
 
 O desenho de todos os códigos passou por etapas sequenciais de construção entre o autor e a GenAI. As versões desenvolvidas até 14/07/2026 passaram por testagem e validação crítica do autor, a nível de linha. Na revisão de 22/12/2026, o autor definiu as escolhas metodológicas e acompanhou os resultados; os códigos foram verificados por testes automáticos e pela comparação com os dados originais. Cada questão e crítica levou ao desenvolvimento das estratégias de construção do indicador final, bem como suas análises e interpretações visuais.
@@ -607,6 +720,7 @@ A lista abaixo contempla referências sugeridas para aprofundar os diversos tema
 - KAZTMAN, R.; FILGUEIRA, C. Marco conceptual sobre activos, vulnerabilidad y estructura de oportunidades. In: KAZTMAN, R. (coord.). Activos y estructura de oportunidades: estudios sobre las raíces de la vulnerabilidad social en Uruguay. Montevideo: CEPAL/PNUD, 1999. Disponível em: https://repositorio.cepal.org/server/api/core/bitstreams/7cb04f5a-220f-40de-89ee-114ccb1d4195/content
 - KŐSZEGI, B.; RABIN, M. A model of reference-dependent preferences. The Quarterly Journal of Economics, v. 121, n. 4, p. 1133-1165, nov. 2006. DOI: https://doi.org/10.1093/qje/121.4.1133
 - LAGI, M.; BERTRAND, K. Z.; BAR-YAM, Y. The food crises and political instability in North Africa and the Middle East. arXiv:1108.2455, 2011. DOI: https://doi.org/10.48550/arXiv.1108.2455
+- LEMOS, M. B.; DINIZ, C. C.; GUERRA, L. P.; MORO, S. A nova configuração regional brasileira e sua geografia econômica. Estudos Econômicos, v. 33, n. 4, p. 665-700, 2003. DOI: https://doi.org/10.1590/S0101-41612003000400003
 - LUSARDI, A.; TUFANO, P.; SCHNEIDER, D. Financially fragile households: evidence and implications. Brookings Papers on Economic Activity, p. 83-134, 2011. Disponível em: https://www.nber.org/system/files/working_papers/w17072/w17072.pdf
 - LUSTIG, N. Economic shocks, inequality and poverty: the need for safety nets. Washington, D.C.: Inter-American Development Bank, 1998. DOI: https://dx.doi.org/10.18235/0006886
 - MCKEE, T. B.; DOESKEN, N. J.; KLEIST, J. The relationship of drought frequency and duration to time scales. In: CONFERENCE ON APPLIED CLIMATOLOGY, 8., 1993, Anaheim. Proceedings (...). Boston: American Meteorological Society, 1993. p. 179-184. Disponível em: https://www.droughtmanagement.info/literature/AMS_Relationship_Drought_Frequency_Duration_Time_Scales_1993.pdf
@@ -617,5 +731,6 @@ A lista abaixo contempla referências sugeridas para aprofundar os diversos tema
 - ROWNTREE, B. S. Poverty: a study of town life. London: Macmillan, 1901.
 - RUHM, C. J. Are recessions good for your health? The Quarterly Journal of Economics, v. 115, n. 2, p. 617-650, 2000. DOI: https://doi.org/10.1162/003355300554872
 - SALTELLI, A. Composite indicators between analysis and advocacy. Social Indicators Research, v. 81, n. 1, p. 65-77, 2007. DOI: https://doi.org/10.1007/s11205-006-0024-9
+- SILVEIRA, M. L. Diferencias regionales en el territorio brasileño: perspectiva diacrónica y sincrónica. Scripta Nova, v. XI, n. 244, 2007. Disponível em: https://www.ub.edu/geocrit/sn/sn-244.htm
 - SOARES, F. V.; RIBAS, R. P.; OSÓRIO, R. G. Evaluating the impact of Brazil's Bolsa Família: cash transfer programs in comparative perspective. Latin American Research Review, v. 45, n. 2, p. 173-190, 2010. Disponível em: https://www.jstor.org/stable/27919200
 - ULYSSEA, G. Firms, informality, and development: theory and evidence from Brazil. American Economic Review, v. 108, n. 8, p. 2015-2047, 2018. DOI: https://doi.org/10.1257/aer.20141745

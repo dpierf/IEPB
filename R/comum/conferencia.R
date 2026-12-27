@@ -36,6 +36,11 @@ conferir_publicacao <- function(final_ant, final_novo, bruto_ant, bruto_novo, et
            ' (ver "Séries em atraso" no relatório)')
   }
 
+  if (any(etapas$status == 'MANTIDO')) {
+    avisar('Índice regional não atualizado: mantida a edição anterior, porque ', etapas$script[etapas$status == 'MANTIDO'][1],
+           ' não terminou bem. O nacional não foi afetado')
+  }
+
   # Nada do que já existia pode sumir
   sumidos <- setdiff(as.character(final_ant$data), as.character(final_novo$data))
   if (length(sumidos) > 0) bloquear('Meses que sumiram do índice: ', paste(sumidos, collapse = ', '))

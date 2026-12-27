@@ -12,6 +12,7 @@ cfg <- config::get(file = here('config', 'pipeline.yml'))
 
 # A rotina mensal do GitHub sempre coleta, seja qual for o valor no YAML
 if (Sys.getenv('IEPB_RODAR_COLETA') == 'sim') cfg$rodar_coleta <- TRUE
+if (Sys.getenv('IEPB_RODAR_REGIONAL') == 'sim') cfg$rodar_regional <- TRUE
 
 # Isolando funções/constantes do orquestrador num ambiente próprio
 if ('orquestrador_iepb' %in% search()) {

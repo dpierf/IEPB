@@ -23,6 +23,7 @@ DIR_EDICOES       <- here('data', 'edicoes')
 DIR_LOGS          <- here('logs')
 DIR_CACHE_RAIZ    <- here('data', 'raw', 'input')
 DIR_CONFIG        <- here('config')
+DIR_PAINEL        <- here('docs')
 
 ETAPAS_COLETA <- c(
   '01_credito.R', '02_inadimplencia.R', '03_beneficios.R',
@@ -32,6 +33,13 @@ ETAPAS_COLETA <- c(
 ETAPAS_PROCESSAMENTO <- c(
   '08_normalizacao.R', '09_indicador.R', '10_validacao.R', '11_visualizacao.R',
   '12_painel.R'
+)
+
+# Índice das 9 regiões: roda depois do nacional e nunca o interrompe
+COLETA_REGIONAL        <- '13_coleta_uf.R'
+PROCESSAMENTO_REGIONAL <- c(
+  '14_regional_agregacao.R', '15_regional_indice.R', '16_regional_validacao.R',
+  '17_painel_regional.R'
 )
 
 
@@ -178,6 +186,42 @@ rodar_script <- function(caminho, dir_log, parar_se_falhar = TRUE) {
 }
 
 
+# --- Índice regional ----------------------------------------------------------
+
+# Resultados publicados do índice regional, que voltam ao lugar se algo falhar
+arquivos_regionais <- function() {
+  c(file.path(DIR_PROCESSADOS, c('regional_series.csv', 'regional_iepb.csv', 'regional_areas.csv', 'regional_validacao.csv')),
+    file.path(DIR_PAINEL, c('dados_regional.js', 'iepb_regional.csv')))
+}
+
+# Roda a parte regional inteira ou nenhuma: se uma etapa não terminar OK, as seguintes são puladas
+# e a edição anterior é restaurada. O status 'MANTIDO' avisa sem bloquear a publicação do nacional.
+executar_regional <- function(dir_log, coletar, rodar = rodar_script, arquivos = arquivos_regionais()) {
+  message('\n### FASE 3: ÍNDICE REGIONAL (13-17) ###')
+  reserva <- tempfile('regional_')
+  dir.create(reserva)
+  on.exit(unlink(reserva, recursive = TRUE), add = TRUE)
+  havia <- file.exists(arquivos)
+  file.copy(arquivos[havia], reserva)
+
+  scripts <- c(if (coletar) file.path(DIR_COLETA, COLETA_REGIONAL), file.path(DIR_PROCESSAMENTO, PROCESSAMENTO_REGIONAL))
+  etapas  <- NULL
+  for (script in scripts) {
+    etapa  <- tryCatch(rodar(script, dir_log, parar_se_falhar = FALSE),
+                       error = function(e) data.frame(script = basename(script), status = 'FALHA', minutos = 0))
+    etapas <- rbind(etapas, etapa)
+    if (etapa$status != 'OK') {
+      etapas$status[nrow(etapas)] <- 'MANTIDO'
+      unlink(arquivos[!havia])
+      file.copy(file.path(reserva, basename(arquivos[havia])), arquivos[havia], overwrite = TRUE)
+      warning('[REGIONAL] ', basename(script), ' nao terminou bem: mantida a edicao regional anterior. O indice nacional nao foi afetado.', call. = FALSE)
+      break
+    }
+  }
+  etapas
+}
+
+
 # --- Função principal ---------------------------------------------------------
 
 executar_pipeline <- function(cfg) {
@@ -247,6 +291,11 @@ executar_pipeline <- function(cfg) {
 
   for (script in ETAPAS_PROCESSAMENTO) {
     etapas <- rbind(etapas, rodar_script(file.path(DIR_PROCESSAMENTO, script), dir_log, parar_se_falhar = TRUE))
+  }
+
+  ## --- Fase 3: Índice regional (13-17) — não interrompe o nacional -----------
+  if (isTRUE(cfg$rodar_regional)) {
+    etapas <- rbind(etapas, executar_regional(dir_log, coletar = isTRUE(cfg$rodar_coleta)))
   }
 
   ## --- Encerramento: edição guardada e relatório -----------------------------

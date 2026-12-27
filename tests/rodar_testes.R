@@ -215,6 +215,65 @@ local({
                      c('Muito baixo', 'Baixo', 'Normal', 'Normal', 'Elevado', 'Crítico', NA)))
 
 
+    cat('\nIndice regional\n')
+    source(here('R', 'comum', 'regional.R'), encoding = 'UTF-8', local = TRUE)
+    reg <- carregar_regioes()
+    testar('as 27 UFs estao em 9 regioes, sem repetir',
+           nrow(reg) == 27 && n_distinct(reg$regiao) == 9 && setequal(unidades_regionais(reg)[[ESPELHO]], reg$uf))
+    testar('UF repetida interrompe', {
+      f <- file.path(pasta, 'reg.csv'); write_csv(mutate(reg, uf = replace(uf, 1, uf[2])), f)
+      da_erro(carregar_regioes(f), '27 UFs')
+    })
+    testar('substitutos apontam para indicadores do cadastro',
+           all(SUBSTITUTOS %in% ind$serie[ind$usar_pca == 'sim']) && !any(names(SUBSTITUTOS) %in% ind$serie))
+    testar('trimestre vai para o mes central e e interpolado', {
+      x <- mensalizar(tibble(data = mes_central(c(202501L, 202502L, 202503L)), valor = c(10, 13, NA)))
+      identical(x$data, meses('2025-02-01', 4)) && max(abs(x$valor - 10:13)) < 0.1   # os meses nao tem o mesmo tamanho
+    })
+    painel_e <- tidyr::expand_grid(cnpj = c('a', 'b', 'c'), data = meses('2014-01-01', 48)) |>
+      mutate(consumidores = c(a = 100, b = 100, c = 10)[cnpj],
+             valor = 20 + as.integer(format(data, '%Y')) - 2014 + ifelse(cnpj == 'b', 10, 0))
+    testar('energia regional: media ponderada, e quem some por um ano nao vira queda', {
+      x <- encadear_regiao(filter(painel_e, !(cnpj == 'b' & format(data, '%Y') == '2015')), 'media')
+      nrow(x) == 48 && max(abs(x$valor - rep((100 * 20 + 100 * 30 + 10 * 20) / 210 + 0:3, each = 12))) < 1e-9
+    })
+    testar('energia regional: mes sem metade dos consumidores fica sem dado, e a serie retoma depois', {
+      x <- encadear_regiao(filter(painel_e, !(cnpj != 'c' & format(data, '%Y') == '2015')), 'media')
+      nrow(x) == 36 && !any(format(x$data, '%Y') == '2015')
+    })
+    testar('z movel compara com a janela e exige tres meses', {
+      z <- zscore_movel(c(1, 2, 3, 100), 3)
+      all(is.na(z[1:2])) && abs(z[3] - 1) < 1e-9 && abs(z[4] - 65 / sd(c(2, 3, 100))) < 1e-9
+    })
+    testar('ultimo mes regional respeita a cobertura', {
+      x <- tibble(unidade = ESPELHO, serie = rep(letters[1:4], c(12, 12, 12, 10)),
+                  data = c(rep(meses('2026-01-01', 12), 3), meses('2026-01-01', 10)), valor = 1)
+      ultimo_mes_regional(x, 0.7) == as.Date('2026-12-01') && ultimo_mes_regional(x, 0.8) == as.Date('2026-10-01')
+    })
+    local({
+      arqs <- file.path(pasta, 'pub', c('regional_iepb.csv', 'dados_regional.js'))
+      dir.create(dirname(arqs[1]))
+      falso <- function(falha = '') function(script, ...) {
+        n <- basename(script)
+        if (n == PROCESSAMENTO_REGIONAL[2]) writeLines('novo', arqs[1])
+        if (n == PROCESSAMENTO_REGIONAL[4]) writeLines('novo', arqs[2])
+        data.frame(script = n, status = if (n == falha) 'FALHA' else 'OK', minutos = 0)
+      }
+      for (a in arqs) writeLines('antigo', a)
+      x <- quieto(executar_regional(pasta, TRUE, falso(PROCESSAMENTO_REGIONAL[3]), arqs))
+      testar('falha no regional restaura a edicao anterior e nao segue adiante',
+             readLines(arqs[1]) == 'antigo' && readLines(arqs[2]) == 'antigo' && nrow(x) == 4 && tail(x$status, 1) == 'MANTIDO' && !any(x$status == 'FALHA'))
+      x <- quieto(executar_regional(pasta, FALSE, falso(), arqs))
+      testar('regional sem falha publica a edicao nova', readLines(arqs[1]) == 'novo' && readLines(arqs[2]) == 'novo' && all(x$status == 'OK') && nrow(x) == 4)
+    })
+    f <- here('data', 'processed', 'regional_iepb.csv')
+    if (file.exists(f)) testar('indice regional gravado: P e R recompoem o total, sem mes faltando', {
+      x <- read_csv(f, show_col_types = FALSE); w <- tapply(ar$peso, ar$bloco, sum)
+      max(abs(w[['P']] * x$iepb_p + w[['R']] * x$iepb_r - x$iepb), abs(w[['P']] * x$iepb_p_zm + w[['R']] * x$iepb_r_zm - x$iepb_zm)) < 1e-5 &&
+        n_distinct(count(x, unidade)$n) == 1 && !anyNA(x)
+    })
+
+
     cat('\nConferencia antes de publicar\n')
     source(here('R', 'comum', 'conferencia.R'), encoding = 'UTF-8', local = TRUE)
     fz <- function(z) as.character(classificar_faixa(z))
@@ -228,6 +287,10 @@ local({
     testar('script com falha bloqueia; parcial so avisa', {
       !conf(etapas = mutate(eta, status = c('FALHA', 'OK')))$aprovado &&
         { x <- conf(etapas = mutate(eta, status = c('PARCIAL', 'OK'))); x$aprovado && length(x$avisos) == 1 }
+    })
+    testar('regional mantido na edicao anterior avisa, mas nao bloqueia o nacional', {
+      x <- conf(etapas = bind_rows(eta, tibble(script = '16_regional_validacao.R', status = 'MANTIDO')))
+      x$aprovado && any(grepl('regional', x$avisos))
     })
     testar('mes ou dado que some bloqueia', !conf(novo = mais_um()[-5, ])$aprovado && !conf(bruto = bru[-5, ])$aprovado)
     testar('revisao grande bloqueia em mes antigo, mas nao no preliminar', {
