@@ -8,12 +8,15 @@ indicadores.csv           Cadastro das séries: área, arquivo, fonte, código n
 
 areas.csv                 Peso oficial e bloco (P ou R) de cada área. Os pesos precisam somar 1.
 
+regioes.csv               As 27 UFs e as 9 regiões do índice regional. O nome mudado aqui muda na página.
+
 excecoes_dados.csv        Meses com problema conhecido na fonte. Viram faltantes e são interpolados.
                           Apague a linha quando o dado correto for recuperado.
 
 beps_catalogo.csv         Links dos arquivos do BEPS e do INSS. São atualizados sozinhos no início
 indeferidos_catalogo.csv  de cada coleta. Para corrigir um link à mão, edite a linha e ponha
 pendentes_catalogo.csv    origem = manual: ela não será sobrescrita.
+concedidos_catalogo.csv   (O último só serve ao índice regional.)
                           Páginas de origem, se precisar conferir:
                           - BEPS: https://www.gov.br/previdencia/pt-br/assuntos/previdencia-social/Dados-estatisticos-previdencia-social-e-inss/boletins-da-previdencia-social
                           - INSS: https://dadosabertos.inss.gov.br

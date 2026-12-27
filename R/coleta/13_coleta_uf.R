@@ -8,7 +8,8 @@
 
 # Atualiza data/raw/uf_*.csv. Cada fonte é independente: se uma falha, o CSV dela fica como
 # estava e o script termina como PARCIAL. Aí o orquestrador mantém a edição regional anterior.
-# Saúde, energia e salário mínimo saem dos caches que os scripts 04, 06 e 07 acabaram de gravar.
+# Saúde, energia, salário mínimo, SCR e CAGED saem dos caches que os scripts 02, 04, 05, 06 e 07
+# acabaram de gravar: os arquivos grandes são baixados uma vez só.
 
 # --- Pacotes e Configuração ---------------------------------------------------
 
@@ -301,8 +302,6 @@ fonte('glp', function() {
 
 # --- INSS: benefícios indeferidos e auxílio-doença, por UF da agência ---------
 
-MESES_NOME <- c(janeiro = 1, fevereiro = 2, marco = 3, abril = 4, maio = 5, junho = 6, julho = 7, agosto = 8,
-                setembro = 9, outubro = 10, novembro = 11, dezembro = 12)
 UF_NOME <- c(acre = 'AC', alagoas = 'AL', amapa = 'AP', amazonas = 'AM', bahia = 'BA', ceara = 'CE', 'distrito federal' = 'DF',
              'espirito santo' = 'ES', goias = 'GO', maranhao = 'MA', 'mato grosso' = 'MT', 'mato grosso do sul' = 'MS',
              'minas gerais' = 'MG', para = 'PA', paraiba = 'PB', parana = 'PR', pernambuco = 'PE', piaui = 'PI',
@@ -366,25 +365,18 @@ fonte('inss', function() {
 
   pendentes <- faltam('auxilio_doenca_concedidos')
   if (length(pendentes) == 0) return(invisible())
-  id    <- 'beneficios-concedidos-plano-de-dados-abertos-jun-2023-a-dez-2027'
-  lista <- tryCatch(jsonlite::fromJSON(baixar_http(paste0('https://dadosabertos.inss.gov.br/api/3/action/package_show?id=', id)))$result$resources,
-                    error = function(e) NULL)
-  if (is.null(lista)) {   # o portal recusa acessos do GitHub: o mês fica para a próxima vez, sem travar o índice
-    message('  Concedidos: portal do INSS indisponivel; faltam ', paste(format(pendentes, '%m/%Y'), collapse = ', '))
-    return(invisible())
-  }
-  nome <- sem_acento(lista$name)
+  concedidos <- read_delim(here('config', 'concedidos_catalogo.csv'), delim = ';', show_col_types = FALSE) |>
+    filter(!is.na(link)) |> mutate(data = primeiro_dia(ano, mes))
   for (d in as.list(pendentes)) {
-    mes <- names(MESES_NOME)[as.integer(format(d, '%m'))]
-    url <- lista$url[grepl(mes, nome, fixed = TRUE) & grepl(format(d, '%Y'), nome, fixed = TRUE)]
-    if (length(url) == 0) next
+    url <- concedidos$link[concedidos$data == d]
+    if (length(url) == 0) { message('  Concedidos: sem link para ', d); next }
     x <- ler_inss(url[1])
     mesclar_uf('inss', contar_inss(x[eh_auxilio_doenca(x$especie), ], d, 'auxilio_doenca_concedidos'), c('serie', 'data', 'uf'))
   }
 })
 
 
-# --- CAGED: só os meses que faltam --------------------------------------------
+# --- CAGED: totais por UF guardados pelo 05 -----------------------------------
 
 ler_caged <- function(url, colunas, codificacao) {
   f <- tempfile(fileext = '.7z')
@@ -393,73 +385,49 @@ ler_caged <- function(url, colunas, codificacao) {
   on.exit(unlink(c(f, dirname(txt[1])), recursive = TRUE))
   read_delim(txt[1], delim = ';', locale = locale(encoding = codificacao, decimal_mark = ','), lazy = FALSE,
              col_select = all_of(colunas), col_types = cols(.default = 'c')) |>
-    setNames(c('uf', 'saldo', 'tipo'))
+    setNames(c('local', 'saldo', 'tipo'))
+}
+
+# Só para um mês que o nacional já tem, mas cujo total por UF se perdeu (execução interrompida, por exemplo)
+baixar_caged <- function(d) {
+  base <- 'ftp://ftp.mtps.gov.br/pdet/microdados/'
+  ano  <- format(d, '%Y'); mes <- format(d, '%m')
+  if (d < as.Date('2020-01-01')) {
+    x <- ler_caged(paste0(base, 'CAGED/', ano, '/CAGEDEST_', mes, ano, '.7z'), c('Município', 'Saldo Mov', 'Tipo Mov Desagregado'), 'latin1')
+    return(contar_caged_uf(x$local, x$saldo, x$tipo, 4L, d))
+  }
+  partes <- c('CAGEDMOV', if (d > as.Date('2020-01-01')) 'CAGEDFOR')   # MOV: no prazo; FOR: declarações atrasadas
+  x <- bind_rows(lapply(partes, function(p)
+    ler_caged(paste0(base, 'NOVO%20CAGED/', ano, '/', ano, mes, '/', p, ano, mes, '.7z'), c('uf', 'saldomovimentação', 'tipomovimentação'), 'UTF-8')))
+  contar_caged_uf(x$local, x$saldo, x$tipo, 31L, d)
 }
 
 fonte('caged', function() {
-  base <- 'ftp://ftp.mtps.gov.br/pdet/microdados/'
-  for (d in as.list(meses_que_faltam(ler_uf('caged')$data, '2013-01-01', 70))) {
-    ano <- format(d, '%Y'); mes <- format(d, '%m'); antigo <- d < as.Date('2020-01-01')
-    x <- if (antigo) {
-      ler_caged(paste0(base, 'CAGED/', ano, '/CAGEDEST_', mes, ano, '.7z'), c('Município', 'Saldo Mov', 'Tipo Mov Desagregado'), 'latin1')
-    } else {   # MOV: no prazo; FOR: declarações atrasadas, desde 02/2020
-      bind_rows(lapply(c('CAGEDMOV', if (d > as.Date('2020-01-01')) 'CAGEDFOR'), function(p)
-        ler_caged(paste0(base, 'NOVO%20CAGED/', ano, '/', ano, mes, '/', p, ano, mes, '.7z'), c('uf', 'saldomovimentação', 'tipomovimentação'), 'UTF-8')))
-    }
-    x |> mutate(uf = coalesce(unname(UF_IBGE[substr(trimws(uf), 1, 2)]), 'ignorada'), saldo = as.integer(saldo), tipo = as.integer(tipo)) |>
-      group_by(uf) |>
-      summarise(admissoes = sum(saldo == 1L, na.rm = TRUE), desligamentos = sum(saldo == -1L, na.rm = TRUE),
-                sjc = sum(tipo == (if (antigo) 4L else 31L), na.rm = TRUE)) |>
-      mutate(data = d) |>
-      mesclar_uf('caged', novos = _, chave = c('data', 'uf'))
+  nacional <- read_csv(here('data', 'raw', 'raw_grupo5_trabalho.csv'), show_col_types = FALSE) |>
+    filter(serie == 'caged_demissao_sjc', data >= as.Date('2013-01-01'), !is.na(valor))
+  faltam <- nacional$data[!nacional$data %in% ler_uf('caged')$data]
+  if (length(faltam) == 0) message('[OK] Nenhum mes novo')
+  for (d in as.list(faltam)) {
+    cache <- file.path(DIR_INPUT, '05_trabalho', paste0('caged_uf_', format(d, '%Y%m'), '.rds'))
+    x     <- if (file.exists(cache)) readRDS(cache) else baixar_caged(d)
+    if (sum(x$sjc) != nacional$valor[nacional$data == d]) stop('a soma das UFs difere do nacional em ', format(d, '%m/%Y'))
+    mesclar_uf('caged', x, c('data', 'uf'))
   }
 })
 
 
-# --- SCR: carteiras de pessoa física por UF e tipo de crédito -----------------
-
-resumir_scr <- function(csv) {
-  medidas <- c(ativa = 'carteira_ativa', inadimplente = 'carteira_inadimplencia', problematica = 'ativo_problematico', vence_90d = 'a_vencer_ate_90_dias')
-  x <- data.table::fread(csv, sep = ';', encoding = 'UTF-8', colClasses = 'character', data.table = FALSE, showProgress = FALSE,
-                         select = c('uf', 'cliente', 'cnae_ocupacao', 'modalidade', 'submodalidade', 'origem', unname(medidas)))
-  if (!setequal(unique(x$uf), UFS)) stop('UFs incompletas em ', basename(csv))
-  aaaamm <- sub('.*(\\d{6})\\.csv$', '\\1', csv)
-  x |> filter(cliente == 'PF') |>
-    mutate(
-      across(all_of(unname(medidas)), ~ as.numeric(gsub(',', '.', .x, fixed = TRUE))),
-      tipo = case_when(
-        grepl('^Cheque especial', submodalidade) ~ 'cheque',   # em 2012, junto com a conta garantida
-        # Desde 2017, o rotativo em atraso fica em "não migrado"; os dois juntos reproduzem a série do Bacen
-        grepl('^Crédito rotativo vinculado a cart|^Cartão de crédito - não migrado', submodalidade) ~ 'rotativo',
-        grepl('sem consigna', submodalidade) ~ 'pessoal',
-        grepl('com consigna', submodalidade) ~ 'consignado',
-        grepl('^Desconto de cheques', submodalidade) ~ 'desconto',
-        TRUE ~ 'outros'),
-      livre      = as.integer(grepl('^Sem', origem)),   # recursos livres, e não direcionados
-      divida     = as.integer(!grepl('imobili|rurais', modalidade) & !grepl('compra à vista', submodalidade)),
-      aposentado = as.integer(grepl('posentad', cnae_ocupacao))) |>
-    group_by(uf, tipo, livre, divida, aposentado) |>
-    summarise(across(all_of(unname(medidas)), ~ round(sum(.x, na.rm = TRUE))), .groups = 'drop') |>
-    rename(all_of(medidas)) |>
-    mutate(data = primeiro_dia(substr(aaaamm, 1, 4), substr(aaaamm, 5, 6)))
-}
+# --- SCR: totais por UF guardados pelo 02 -------------------------------------
 
 fonte('scr', function() {
-  for (ano in max(2012L, as.integer(format(DATA_INICIO, '%Y'))):as.integer(format(HOJE, '%Y'))) {
-    zip <- tryCatch(baixar_http(paste0('https://www.bcb.gov.br/pda/desig/scrdata_', ano, '.zip'), '.zip'), error = function(e) {
-      if (ano == as.integer(format(HOJE, '%Y')) && as.integer(format(HOJE, '%m')) <= 3) NULL else stop(e)   # o ano novo demora a aparecer
-    })
-    if (is.null(zip)) next
-    dir <- tempfile('scr_'); dir.create(dir)
-    for (n in grep('scrdata_\\d{6}\\.csv$', unzip(zip, list = TRUE)$Name, value = TRUE)) {   # um mês por vez, para poupar disco
-      csv <- unzip(zip, files = n, exdir = dir)
-      mesclar_uf('scr', resumir_scr(csv), c('data', 'uf', 'tipo', 'livre', 'divida', 'aposentado'))
-      unlink(csv)
-    }
-    unlink(c(zip, dir), recursive = TRUE)
-  }
+  hoje <- as.integer(format(HOJE, '%Y'))
+  anos <- max(2012L, as.integer(format(DATA_INICIO, '%Y'))):hoje
+  arqs <- file.path(DIR_INPUT, '02_inadimplencia', paste0('scr_uf_', anos, '.rds'))
+  tem  <- file.exists(arqs)
+  # Nos primeiros meses do ano, o arquivo do ano novo ainda não existe na fonte
+  opcional <- anos == hoje & as.integer(format(HOJE, '%m')) <= 3
+  if (any(!tem & !opcional)) stop('sem totais por UF de ', paste(anos[!tem & !opcional], collapse = ', '), '; rode o 02 antes')
+  for (f in arqs[tem]) mesclar_uf('scr', readRDS(f), c('data', 'uf', 'tipo', 'livre', 'divida', 'aposentado'))
 })
-
 
 # --- Encerramento -------------------------------------------------------------
 

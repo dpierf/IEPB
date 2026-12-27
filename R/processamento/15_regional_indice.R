@@ -24,6 +24,13 @@ series <- read_csv(here('data', 'processed', 'regional_series.csv'), show_col_ty
 fim    <- ultimo_mes_regional(series, COBERTURA)
 message('[PERIODO] ', INICIO_REGIONAL, ' a ', fim)
 
+# Uma fonte que perdeu dados faria a série terminar antes do que já foi publicado
+arquivo <- here('data', 'processed', 'regional_iepb.csv')
+if (file.exists(arquivo)) {
+  publicado <- max(read_csv(arquivo, show_col_types = FALSE)$data)
+  if (fim < publicado) stop('[ERRO] O indice regional terminaria em ', fim, ', antes do ja publicado (', publicado, ')')
+}
+
 future::plan(future::multisession, workers = 4)
 resultado <- calcular_regional(series, fim, JANELA)
 future::plan(future::sequential)

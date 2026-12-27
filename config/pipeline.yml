@@ -3,7 +3,7 @@ default:
 
   # Calcular tambem o indice das 9 regioes (scripts 13 a 17)? Se algo falhar nele, o indice nacional
   # sai normalmente e a edicao regional anterior e mantida
-  rodar_regional: false
+  rodar_regional: true
 
   # Quantos meses fechados reler a cada execucao, para captar revisoes das fontes?
   # Os dados mais antigos ficam como estao. ~ = nao usar janela (so na primeira execucao)

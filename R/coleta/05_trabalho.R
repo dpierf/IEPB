@@ -20,7 +20,8 @@ library(archive)
 library(sidrar)
 library(here)
 
-source(here('R', 'comum', 'comum.R'), encoding = 'UTF-8')
+source(here('R', 'comum', 'comum.R'),    encoding = 'UTF-8')
+source(here('R', 'comum', 'regional.R'), encoding = 'UTF-8')   # totais por UF, para o índice regional
 
 DATA_INICIO   <- Sys.getenv('IEPB_DATA_INICIO', unset = '2007-01-01')
 DATA_FIM      <- as.Date(format(Sys.Date(), '%Y-%m-%d'))
@@ -185,6 +186,12 @@ extrair_7z_com_fallback <- function(arq_7z, dir_temp_base, preferir_7za = FALSE)
   NULL
 }
 
+# Totais por UF do mesmo arquivo, para o índice regional (13_coleta_uf.R). Se falhar, só avisa
+guardar_caged_uf <- function(local, saldo, tipo, codigo_sjc, data, anomes) {
+  sem_travar(saveRDS(contar_caged_uf(local, saldo, tipo, codigo_sjc, data), file.path(DIR_CACHE, paste0('caged_uf_', anomes, '.rds'))),
+             paste('CAGED', anomes))
+}
+
 processar_caged_antigo_mes <- function(ano, mes, refazer = FALSE) {
   anomes_inv <- paste0(sprintf('%02d', mes), ano)
   anomes     <- paste0(ano, sprintf('%02d', mes))
@@ -213,7 +220,7 @@ processar_caged_antigo_mes <- function(ano, mes, refazer = FALSE) {
         txts[1],
         delim          = ';',
         locale         = readr::locale(encoding = 'latin1', decimal_mark = ','),
-        col_select     = c('Saldo Mov', 'Tipo Mov Desagregado'),  # as unicas usadas
+        col_select     = c('Saldo Mov', 'Tipo Mov Desagregado', any_of('Município')),  # as unicas usadas
         col_types      = readr::cols(.default = 'c')
       )
       
@@ -231,6 +238,7 @@ processar_caged_antigo_mes <- function(ano, mes, refazer = FALSE) {
         )
       
       if (!refazer) saveRDS(resultado, cache_path)  # ao refazer, quem chama decide se troca
+      guardar_caged_uf(raw[['Município']], raw[['Saldo Mov']], raw[['Tipo Mov Desagregado']], SJC_ANT, resultado$data, anomes)
       resultado
     },
     error = function(e) {
@@ -264,7 +272,7 @@ processar_caged_novo_mes <- function(ano, mes) {
       txts[1],
       delim          = ';',
       locale         = readr::locale(encoding = 'UTF-8', decimal_mark = ','),
-      col_select     = c('saldomovimentação', 'tipomovimentação'),  # as unicas usadas
+      col_select     = c('saldomovimentação', 'tipomovimentação', any_of('uf')),  # as unicas usadas
       col_types      = readr::cols(.default = 'c')
     )
   }
@@ -293,6 +301,7 @@ processar_caged_novo_mes <- function(ano, mes) {
         )
       
       saveRDS(resultado, cache_path)
+      guardar_caged_uf(raw[['uf']], raw[['saldomovimentação']], raw[['tipomovimentação']], SJC_NOVO, resultado$data, anomes)
       resultado
     },
     error = function(e) {

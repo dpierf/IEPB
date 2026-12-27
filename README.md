@@ -299,9 +299,13 @@ O script `16_regional_validacao.R` refaz o índice do país com as regras e os s
 
 Correlações de 12/2015 a 10/2026. Se a do índice cair abaixo de 0,85, a edição nova não é publicada.
 
+### Um download só para os dois índices
+
+Os arquivos grandes do SCR (cerca de 150 a 180 MB por ano) e do CAGED (cerca de 50 MB por mês) são baixados uma única vez. O `02` e o `05` fazem a conta nacional como sempre e, com o mesmo arquivo aberto, guardam em cache os totais por UF, que o `13` aproveita. Se essa parte extra falhar, a coleta nacional continua. No CAGED, o `13` confere se a soma das UFs é igual ao total nacional.
+
 ### O regional não trava o nacional
 
-Os scripts 13 a 17 rodam **depois** do índice nacional, quando `rodar_regional: true`. Se uma fonte por UF ou uma etapa falhar, o nacional sai normalmente, e **toda a edição regional anterior é mantida**, com um aviso no relatório e no pull request. Por enquanto, a rotina mensal do GitHub atualiza só o nacional.
+Os scripts 13 a 17 rodam **depois** do índice nacional, quando `rodar_regional: true`. Se uma fonte por UF ou uma etapa falhar, o nacional sai normalmente, e **toda a edição regional anterior é mantida**, com um aviso no relatório e no pull request. O mesmo vale se o índice regional terminasse antes do último mês já publicado. A rotina mensal do GitHub atualiza os dois.
 
 ### Limitações do índice regional
 
@@ -341,6 +345,7 @@ IEPB/
 │   ├── beps_catalogo.csv           # links do BEPS (Previdência), atualizado automaticamente
 │   ├── indeferidos_catalogo.csv    # links de benefícios indeferidos (INSS), atualizado automaticamente
 │   ├── pendentes_catalogo.csv      # links de requerimentos pendentes (INSS), atualizado automaticamente
+│   ├── concedidos_catalogo.csv     # links de benefícios concedidos (INSS), só para o índice regional, atualizado automaticamente
 │   ├── excecoes_dados.csv          # meses com problema na fonte, tratados como faltantes no 08 (série, período, motivo)
 │   └── icsap_cids.csv              # CIDs de causas evitáveis (ICSAP) para 04_saude.R
 ├── data/
@@ -416,7 +421,7 @@ e terminam com `merge_e_gravar(dados_novos, ARQUIVO_SAIDA)` e `encerrar_coleta(A
 
 | Script | Função |
 |---|---|
-| `13_coleta_uf.R` | Atualiza `data/raw/uf_*.csv`. Saúde, energia e salário mínimo saem dos caches do 04, 06 e 07; SCR, CAGED, INSS, MDS, IBGE, ANP e DIEESE são consultados por UF, área ou capital |
+| `13_coleta_uf.R` | Atualiza `data/raw/uf_*.csv`. SCR, CAGED, saúde, energia e salário mínimo saem dos caches do 02, 05, 04, 06 e 07, sem baixar de novo; INSS, MDS, IBGE, ANP e DIEESE são consultados por UF, área ou capital |
 | `14_regional_agregacao.R` | Junta as UFs nas 9 regiões e no Brasil espelho, com os substitutos, e grava `regional_series.csv` |
 | `15_regional_indice.R` | Calcula índice, P, R, faixas e áreas nas duas leituras: `regional_iepb.csv` e `regional_areas.csv` |
 | `16_regional_validacao.R` | Compara o Brasil espelho com o nacional e grava `regional_validacao.csv`; falha se os dois se afastarem |
@@ -474,7 +479,7 @@ default:
 
   # Calcular tambem o indice das 9 regioes (scripts 13 a 17)? Se algo falhar nele, o indice nacional
   # sai normalmente e a edicao regional anterior e mantida
-  rodar_regional: false
+  rodar_regional: true
 
   # Quantos meses fechados reler a cada execucao, para captar revisoes das fontes?
   # Os dados mais antigos ficam como estao. ~ = nao usar janela (so na primeira execucao)
@@ -538,7 +543,7 @@ O SIH (internações) sai entre 2 e 3 meses depois; SINASC e SIM (nascimentos e 
 
 Todo dia 23, por volta das 8h, o GitHub Actions executa `.github/workflows/atualizacao-mensal.yml`:
 
-1. Roda os testes, a coleta e o cálculo, a partir dos dados já versionados.
+1. Roda os testes, a coleta e o cálculo, a partir dos dados já versionados: primeiro o índice nacional, depois o regional.
 2. Compara o resultado com o publicado (`R/comum/conferencia.R`).
 3. Se não houver bloqueio, abre um **pull request** com a conferência e o relatório da execução.
    O dia 23 foi escolhido pelas datas das fontes: um mês fica razoavelmente completo cerca de dois meses depois, quando já saíram as internações (DataSUS) e o SCR (Banco Central).
@@ -547,11 +552,11 @@ Todo dia 23, por volta das 8h, o GitHub Actions executa `.github/workflows/atual
 | Situação | O que acontece |
 |---|---|
 | Script com falha, mês ou dado que sumiu, revisão acima de 0,5 em mês consolidado, mais de 10% dos meses mudando de faixa, índice acima de 5 em módulo | **Bloqueio**: não abre o pull request, e o GitHub avisa por e-mail |
-| Coleta parcial, valor muito fora do comum, dado antigo que mudou mais de 5%, nenhum mês novo | **Aviso** no pull request, para quem for aprovar |
+| Índice regional mantido na edição anterior, coleta parcial, valor muito fora do comum, dado antigo que mudou mais de 5%, nenhum mês novo | **Aviso** no pull request, para quem for aprovar |
 
 Para rodar fora da data: aba *Actions → Atualização mensal → Run workflow*. Os limites estão em `LIMITES`, em `R/comum/conferencia.R`.
 
-**Links do INSS**: o portal do INSS recusa acessos vindos do GitHub. Antes do dia 23, rode `R/atualizar_catalogos.R` no computador e envie as mudanças em `config/`. Sem isso, a série de benefícios indeferidos fica projetada no mês novo, e o relatório avisa.
+**Links do INSS**: o portal do INSS recusa acessos vindos do GitHub. Antes do dia 23, rode `R/atualizar_catalogos.R` no computador e envie as mudanças em `config/`. Sem isso, a série de benefícios indeferidos fica projetada no mês novo (no índice regional, também a de auxílio-doença), e o relatório avisa.
 
 **Antes de trabalhar no computador**, faça *Pull origin*, para receber o que a rotina publicou.
 

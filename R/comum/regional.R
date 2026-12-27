@@ -6,7 +6,7 @@
 #                                                                              #
 # ============================================================================ #
 
-# Usadas pelos scripts 13 a 17. Dependem de R/comum/comum.R.
+# Usadas pelos scripts 13 a 17 e, na coleta por UF, pelo 02 e pelo 05. Dependem de R/comum/comum.R.
 
 INICIO_REGIONAL <- as.Date('2015-12-01')  # primeiro mês publicado (a informalidade por UF começa no 4T/2015)
 JANELA_MEDIA    <- 3L                     # meses da média móvel aplicada antes da padronização
@@ -47,6 +47,58 @@ unidades_regionais <- function(regioes = carregar_regioes()) {
 # Aplica a mesma conta a cada região e ao espelho
 por_unidade <- function(unidades, conta) {
   bind_rows(lapply(names(unidades), function(u) mutate(conta(unidades[[u]]), unidade = u)))
+}
+
+
+# --- Leituras compartilhadas com a coleta nacional ----------------------------
+
+# O 02 e o 05 baixam os arquivos grandes do SCR e do CAGED para o índice nacional. No mesmo arquivo
+# já aberto, guardam em cache os totais por UF, que o 13 aproveita sem baixar de novo.
+
+# Roda a parte por UF sem nunca interromper a coleta nacional
+sem_travar <- function(expr, etapa) {
+  tryCatch(expr, error = function(e) {
+    message('[POR UF] ', etapa, ' nao guardado: ', conditionMessage(e))
+    invisible(NULL)
+  })
+}
+
+# Um mês do SCR.data: carteiras de pessoa física por UF e tipo de crédito
+resumir_scr <- function(dados, data, ufs = carregar_regioes()$uf) {
+  medidas <- c(ativa = 'carteira_ativa', inadimplente = 'carteira_inadimplencia', problematica = 'ativo_problematico', vence_90d = 'a_vencer_ate_90_dias')
+  faltam  <- setdiff(c('uf', 'cliente', 'cnae_ocupacao', 'modalidade', 'submodalidade', 'origem', medidas), names(dados))
+  if (length(faltam) > 0) stop('colunas ausentes no SCR: ', paste(faltam, collapse = ', '))
+  if (!setequal(unique(dados$uf), ufs)) stop('UFs incompletas no SCR de ', data)
+  dados |>
+    filter(cliente == 'PF') |>
+    mutate(
+      tipo = case_when(
+        grepl('^Cheque especial', submodalidade) ~ 'cheque',   # em 2012, junto com a conta garantida
+        # Desde 2017, o rotativo em atraso fica em "não migrado"; os dois juntos reproduzem a série do Bacen
+        grepl('^Crédito rotativo vinculado a cart|^Cartão de crédito - não migrado', submodalidade) ~ 'rotativo',
+        grepl('sem consigna', submodalidade) ~ 'pessoal',
+        grepl('com consigna', submodalidade) ~ 'consignado',
+        grepl('^Desconto de cheques', submodalidade) ~ 'desconto',
+        TRUE ~ 'outros'),
+      livre      = as.integer(grepl('^Sem', origem)),   # recursos livres, e não direcionados
+      divida     = as.integer(!grepl('imobili|rurais', modalidade) & !grepl('compra à vista', submodalidade)),
+      aposentado = as.integer(grepl('posentad', cnae_ocupacao))) |>
+    group_by(uf, tipo, livre, divida, aposentado) |>
+    summarise(across(all_of(unname(medidas)), ~ round(sum(.x, na.rm = TRUE))), .groups = 'drop') |>
+    rename(all_of(medidas)) |>
+    mutate(data = as.Date(data))
+}
+
+# Um mês do CAGED por UF. local: código da UF (novo) ou do município (antigo)
+contar_caged_uf <- function(local, saldo, tipo, codigo_sjc, data, regioes = carregar_regioes()) {
+  if (is.null(local)) stop('coluna de UF ou municipio ausente')
+  uf <- setNames(regioes$uf, regioes$codigo_ibge)[substr(trimws(local), 1, 2)]
+  r  <- tibble(uf = coalesce(unname(uf), 'ignorada'), saldo = as.integer(saldo), tipo = as.integer(tipo)) |>
+    group_by(uf) |>
+    summarise(admissoes = sum(saldo == 1L, na.rm = TRUE), desligamentos = sum(saldo == -1L, na.rm = TRUE), sjc = sum(tipo == codigo_sjc, na.rm = TRUE)) |>
+    mutate(data = as.Date(data))
+  if (length(setdiff(regioes$uf, r$uf)) > 0) stop('UFs ausentes no CAGED de ', data)
+  r
 }
 
 

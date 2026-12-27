@@ -230,6 +230,22 @@ local({
       x <- mensalizar(tibble(data = mes_central(c(202501L, 202502L, 202503L)), valor = c(10, 13, NA)))
       identical(x$data, meses('2025-02-01', 4)) && max(abs(x$valor - 10:13)) < 0.1   # os meses nao tem o mesmo tamanho
     })
+    scr <- tibble(uf = c(reg$uf, 'SP', 'SP'), cliente = c(rep('PF', 27), 'PF', 'PJ'), cnae_ocupacao = 'PF - Aposentado/pensionista', modalidade = 'Empréstimos',
+                  submodalidade = c(rep('Cheque especial', 27), 'Cartão de crédito - não migrado', 'Cheque especial'), origem = 'Sem destinação específica',
+                  carteira_ativa = 100, carteira_inadimplencia = 10, ativo_problematico = 20, a_vencer_ate_90_dias = 30)
+    testar('SCR por UF: soma as pessoas fisicas, e o cartao nao migrado conta como rotativo', {
+      x <- resumir_scr(scr, as.Date('2026-01-01'))
+      sum(x$ativa) == 2800 && x$ativa[x$uf == 'SP' & x$tipo == 'rotativo'] == 100 && all(x$aposentado == 1, x$livre == 1, x$divida == 1)
+    })
+    testar('SCR ou CAGED sem alguma UF, ou sem a coluna, e recusado, mas nao trava o nacional', {
+      da_erro(resumir_scr(scr[-1, ], as.Date('2026-01-01')), 'UFs incompletas') && da_erro(resumir_scr(select(scr, -origem), as.Date('2026-01-01')), 'colunas ausentes') &&
+        da_erro(contar_caged_uf(NULL, '1', '31', 31L, '2026-01-01'), 'ausente') && is.null(quieto(sem_travar(stop('x'), 't')))
+    })
+    testar('CAGED por UF: conta pelo codigo da UF ou do municipio', {
+      cod <- c(paste0(reg$codigo_ibge, '0001'), '350001', '999999')
+      x <- contar_caged_uf(cod, rep(c('-1', '1'), length.out = 29), rep('4', 29), 4L, '2019-01-01')
+      nrow(x) == 28 && sum(x$sjc) == 29 && x$sjc[x$uf == 'SP'] == 2 && sum(x$admissoes) + sum(x$desligamentos) == 29 && 'ignorada' %in% x$uf
+    })
     painel_e <- tidyr::expand_grid(cnpj = c('a', 'b', 'c'), data = meses('2014-01-01', 48)) |>
       mutate(consumidores = c(a = 100, b = 100, c = 10)[cnpj],
              valor = 20 + as.integer(format(data, '%Y')) - 2014 + ifelse(cnpj == 'b', 10, 0))

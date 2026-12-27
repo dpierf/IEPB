@@ -183,6 +183,11 @@ CATALOGOS <- list(
     prefixo = 'indeferidos_',
     buscar  = function() buscar_links_inss('indeferidos', '^(inss-)?beneficios-indeferidos(-plano.*)?$')
   ),
+  concedidos = list(   # só para o índice regional: auxílio-doença por UF
+    arquivo = 'concedidos_catalogo.csv',
+    prefixo = 'concedidos_',
+    buscar  = function() buscar_links_inss('concedidos', '^(inss-)?beneficios-concedidos(-plano.*)?$')
+  ),
   pendentes = list(
     arquivo = 'pendentes_catalogo.csv',
     prefixo = 'pendentes_',
@@ -190,7 +195,7 @@ CATALOGOS <- list(
   )
 )
 
-# Atualiza os três catálogos e devolve um resumo por catálogo (usado no relatório).
+# Atualiza os quatro catálogos e devolve um resumo por catálogo (usado no relatório).
 # 'separar_cache' recebe os prefixos de cache dos meses cujo arquivo mudou na fonte.
 atualizar_catalogos <- function(dir_config, catalogos = CATALOGOS, separar_cache = function(prefixos) NULL,
                                 hoje = Sys.Date()) {

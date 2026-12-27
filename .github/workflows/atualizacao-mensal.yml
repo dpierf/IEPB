@@ -17,10 +17,11 @@ concurrency:
 jobs:
   atualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 240
     env:
       TZ: America/Sao_Paulo
       IEPB_RODAR_COLETA: sim
+      IEPB_RODAR_REGIONAL: sim   # se falhar, o nacional sai mesmo assim
       GITHUB_PAT: ${{ github.token }}
     steps:
       - uses: actions/checkout@v5
@@ -76,7 +77,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -C "$ramo"
-          git add data/raw/raw_*.csv data/processed data/edicoes docs config/*_catalogo.csv
+          git add data/raw/raw_*.csv data/raw/uf_*.csv data/processed data/edicoes docs config/*_catalogo.csv
           if git diff --cached --quiet; then echo "Nada mudou neste mês." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
           git commit -m "$titulo"
           git push --force origin "$ramo"

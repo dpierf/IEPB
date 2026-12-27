@@ -17,7 +17,8 @@ library(purrr)
 library(here)
 library(data.table)
 
-source(here('R', 'comum', 'comum.R'), encoding = 'UTF-8')
+source(here('R', 'comum', 'comum.R'),    encoding = 'UTF-8')
+source(here('R', 'comum', 'regional.R'), encoding = 'UTF-8')   # totais por UF, para o índice regional
 
 DATA_INICIO   <- Sys.getenv('IEPB_DATA_INICIO', unset = '2003-01-01')
 DATA_FIM      <- format(Sys.Date(), '%Y-%m-%d')
@@ -116,16 +117,20 @@ processar_scr_ano <- function(ano) {
       
       message('[SCR] ', ano, ' — ', length(csvs), ' meses encontrados')
       
+      por_uf    <- list()
       resultado <- map(csvs, function(csv) {
         anomes   <- regmatches(csv, regexpr('\\d{6}', csv)) # extrai YYYYMM do nome do arquivo
         data_ref <- as.Date(paste0(anomes, '01'), format = '%Y%m%d')
         
-        readr::read_delim(
+        bruto <- readr::read_delim(
           csv,
           delim          = ';',
           locale         = readr::locale(encoding = 'UTF-8', decimal_mark = ','),
           show_col_types = FALSE
-        ) |>
+        )
+        por_uf[[anomes]] <<- sem_travar(resumir_scr(bruto, data_ref), paste('SCR', anomes))
+        
+        bruto |>
           filter(
             cliente == 'PF'
           ) |>
@@ -144,6 +149,10 @@ processar_scr_ano <- function(ano) {
         bind_rows()
       
       saveRDS(resultado, cache_path)
+      # Só guarda o ano por UF se todos os meses deram certo
+      if (length(compact(por_uf)) == length(csvs)) {
+        sem_travar(saveRDS(bind_rows(por_uf), file.path(DIR_CACHE, paste0('scr_uf_', ano, '.rds'))), paste('SCR', ano))
+      }
       resultado
     },
     error = function(e) {
