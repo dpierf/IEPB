@@ -1,10 +1,10 @@
 nivel,nome,cor_historico,cor_movel
-indice,IEPB,0.961216,0.943712
+indice,IEPB,0.961211,0.943708
 area,beneficios_sociais,0.999594,0.999552
 area,credito,0.911936,0.870718
 area,custo_vida,0.936853,0.933309
 area,energia_combustiveis,0.956625,0.902828
-area,inadimplencia,0.996856,0.994616
+area,inadimplencia,0.996846,0.994613
 area,saude,0.999942,0.999632
 area,trabalho_informalidade,0.997699,0.991421
 indicador,aluguel_residencial_var,0.994815,0.995905
@@ -41,7 +41,7 @@ indicador,obitos_causas_externas,1,1
 indicador,pnad_massa_rendimento_real,0.996077,0.988193
 indicador,pnad_taxa_informalidade,0.996128,0.992787
 indicador,rotativo_cartao_saldo,0.983087,0.926368
-indicador,scr_ativo_problematico_pf_ratio,0.999952,0.999889
+indicador,scr_ativo_problematico_pf_ratio,0.999971,0.999926
 indicador,scr_inadimplencia_pf_ratio,1,1
 indicador,sm_necessario_ratio,0.950148,0.9381
 indicador,suicidio,1,1

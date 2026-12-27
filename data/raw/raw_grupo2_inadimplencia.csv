@@ -1096,7 +1096,7 @@ data,area,fonte,serie,codigo_serie,valor
 2025-05-01,inadimplencia,BCB/SCR,scr_ativo_problematico_pf_ratio,NA,0.0781125429695
 2025-06-01,inadimplencia,BCB/SCR,scr_ativo_problematico_pf_ratio,NA,0.0831071800236
 2025-07-01,inadimplencia,BCB/SCR,scr_ativo_problematico_pf_ratio,NA,0.0833371170445
-2025-08-01,inadimplencia,BCB/SCR,scr_ativo_problematico_pf_ratio,NA,0.0843824042399
+2025-08-01,inadimplencia,BCB/SCR,scr_ativo_problematico_pf_ratio,NA,0.0853014039088
 2025-09-01,inadimplencia,BCB/SCR,scr_ativo_problematico_pf_ratio,NA,0.083956534168
 2025-10-01,inadimplencia,BCB/SCR,scr_ativo_problematico_pf_ratio,NA,0.0847763465121
 2025-11-01,inadimplencia,BCB/SCR,scr_ativo_problematico_pf_ratio,NA,0.0855984556307
@@ -1109,7 +1109,7 @@ data,area,fonte,serie,codigo_serie,valor
 2026-06-01,inadimplencia,BCB/SCR,scr_ativo_problematico_pf_ratio,NA,0.0919991669702
 2026-07-01,inadimplencia,BCB/SCR,scr_ativo_problematico_pf_ratio,NA,0.0949487215998
 2026-08-01,inadimplencia,BCB/SCR,scr_ativo_problematico_pf_ratio,NA,0.0961976605112
-2026-09-01,inadimplencia,BCB/SCR,scr_ativo_problematico_pf_ratio,NA,0.0952925445954
+2026-09-01,inadimplencia,BCB/SCR,scr_ativo_problematico_pf_ratio,NA,0.0951753895335
 2026-10-01,inadimplencia,BCB/SCR,scr_ativo_problematico_pf_ratio,NA,0.0971524522532
 2012-07-01,inadimplencia,BCB/SCR,scr_inadimplencia_pf_ratio,NA,0.0551945824943
 2012-08-01,inadimplencia,BCB/SCR,scr_inadimplencia_pf_ratio,NA,0.0543611423688
@@ -1268,7 +1268,7 @@ data,area,fonte,serie,codigo_serie,valor
 2025-05-01,inadimplencia,BCB/SCR,scr_inadimplencia_pf_ratio,NA,0.0443901434743
 2025-06-01,inadimplencia,BCB/SCR,scr_inadimplencia_pf_ratio,NA,0.044799232022300003
 2025-07-01,inadimplencia,BCB/SCR,scr_inadimplencia_pf_ratio,NA,0.0470728173922
-2025-08-01,inadimplencia,BCB/SCR,scr_inadimplencia_pf_ratio,NA,0.0494911403985
+2025-08-01,inadimplencia,BCB/SCR,scr_inadimplencia_pf_ratio,NA,0.0494906460161
 2025-09-01,inadimplencia,BCB/SCR,scr_inadimplencia_pf_ratio,NA,0.0491783253266
 2025-10-01,inadimplencia,BCB/SCR,scr_inadimplencia_pf_ratio,NA,0.0511277249468
 2025-11-01,inadimplencia,BCB/SCR,scr_inadimplencia_pf_ratio,NA,0.0519804171187
@@ -1281,5 +1281,5 @@ data,area,fonte,serie,codigo_serie,valor
 2026-06-01,inadimplencia,BCB/SCR,scr_inadimplencia_pf_ratio,NA,0.0568401446707
 2026-07-01,inadimplencia,BCB/SCR,scr_inadimplencia_pf_ratio,NA,0.0594534016009
 2026-08-01,inadimplencia,BCB/SCR,scr_inadimplencia_pf_ratio,NA,0.0618112376936
-2026-09-01,inadimplencia,BCB/SCR,scr_inadimplencia_pf_ratio,NA,0.0617235509138
+2026-09-01,inadimplencia,BCB/SCR,scr_inadimplencia_pf_ratio,NA,0.0617357800726
 2026-10-01,inadimplencia,BCB/SCR,scr_inadimplencia_pf_ratio,NA,0.0634171992949
