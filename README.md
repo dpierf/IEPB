@@ -119,6 +119,7 @@ Regra geral aplicada: séries cuja **variação** carrega sinal cíclico relevan
 |---|---|---|
 | `bolsa_familia_valor` | 2020-04 a 2020-12 e 2021-04 a 2021-10 | O Auxílio Emergencial substituiu o benefício para a maioria das famílias, e só o resíduo aparece (de R$ 2,5 bi para R$ 0,1 bi). A interpolação estima quanto teria sido o Bolsa Família |
 | `energia_suspensoes` | 2020-04 a 2021-09 | Cortes proibidos ou restritos na pandemia. A queda foi real, mas zeraria a base de comparação, e a volta ao normal pareceria uma explosão |
+| `caged_demissao_sjc` e `caged_rotatividade_ratio` | 2011-03 | O arquivo do mês está corrompido no site do Ministério do Trabalho, e só parte dele pode ser lida. Anterior ao índice publicado; afeta só a janela móvel |
 | `mei_variacao_mensal` | 4 meses | Cancelamento em massa de CNPJs (série fora do índice) |
 
 A coluna `pct_estimado` do arquivo final informa, em cada mês, quanto do índice é interpolado ou projetado.
@@ -212,8 +213,8 @@ Um índice de estresse deveria se mover **contra** a atividade econômica e **ju
 | Comparador | Esperado | Histórico | Janela móvel |
 |---|---|---|---|
 | **IBC-Br**, nível (BCB, série 24363) | negativo | 0,32 | -0,17 |
-| **IBC-Br**, variação em 12 meses | negativo | 0,29 | -0,09 |
-| **ICC invertido** (Fecomercio-SP, BCB série 4393) | positivo | -0,13 | **0,34** |
+| **IBC-Br**, variação em 12 meses | negativo | 0,29 | -0,08 |
+| **ICC invertido** (Fecomercio-SP, BCB série 4393) | positivo | -0,14 | **0,33** |
 
 - **Janela móvel**: tem os sinais esperados, embora as correlações sejam fracas a moderadas. É a versão mais indicada para leituras de conjuntura.
 - **Índice histórico**: os sinais são contrários ao esperado. Ele não deve ser apresentado como validado por esses comparadores; seu uso é comparar a magnitude do estresse entre períodos.
@@ -570,6 +571,9 @@ O autor mantém responsabilidade integral pela exatidão, integridade e original
 | `03` | Links trocados no catálogo do BEPS em 2007-12, 2012-07 e 2013-07 | Links corrigidos; repetição passa a gerar aviso |
 | `06` | Entrada de distribuidoras parecia aumento de cortes e queda da inadimplência; meses finais incompletos pareciam queda; uma taxa de 991% passava sem filtro | Séries encadeadas; meses incompletos e taxas acima de 100% descartados |
 | `05` | Mês do CAGED podia ser gravado só com o arquivo complementar | Exige os dois arquivos |
+| `05` | Dez meses do CAGED ainda vinham de arquivos cortados (08/2008, 06 e 08/2009, 05, 06 e 12/2010, 05 e 08/2012, 03 e 09/2014), com 17% a 42% de demissões a menos: a verificação só acusava quedas acima de 40% nos dois totais e não olhava os meses já gravados | Baixados de novo e recontados em 27/12/2026. No índice histórico, a maior revisão foi em 08/2013 (de -0,44 para -0,95). A série inteira passa a ser conferida, com aviso no log e no pull request |
+
+O arquivo de 03/2011 está corrompido no próprio site do Ministério do Trabalho. O mês foi incluído em `config/excecoes_dados.csv` e é interpolado; a verificação não repete avisos sobre meses listados ali.
 
 **Mudanças de método, por decisão do autor**: média simples no lugar da PCA por área; P e R com os pesos oficiais; interpolação dos cortes de energia na pandemia e do valor do Bolsa Família durante o Auxílio Emergencial; suspensões e inadimplência de energia comparadas entre as mesmas distribuidoras.
 

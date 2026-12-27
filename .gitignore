@@ -16,6 +16,10 @@ output/figuras/
 # --- Logs de execução ---------------------------------------------------------
 logs/
   
+# --- Notas de trabalho ---------------------------------------------------------
+# Roteiros e ideias em andamento; ficam só no computador.
+notas/
+
 # --- renv: biblioteca local, não o manifesto ----------------------------------
 # renv.lock, .Rprofile, renv/activate.R e renv/settings.json SAO versionados
 # (ficam fora deste bloco); só a biblioteca instalada localmente é ignorada.

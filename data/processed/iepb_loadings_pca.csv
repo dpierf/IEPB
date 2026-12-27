@@ -33,7 +33,7 @@ saude,internacoes_desnutricao,0.500859
 saude,mortalidade_infantil_evitaveis,0.410179
 saude,obitos_causas_externas,0.073255
 saude,suicidio,0.215525
-trabalho_informalidade,caged_demissao_sjc,0.168596
-trabalho_informalidade,caged_rotatividade_ratio,0.754646
-trabalho_informalidade,pnad_massa_rendimento_real,0.266084
-trabalho_informalidade,pnad_taxa_informalidade,-0.575573
+trabalho_informalidade,caged_demissao_sjc,0.098541
+trabalho_informalidade,caged_rotatividade_ratio,0.760438
+trabalho_informalidade,pnad_massa_rendimento_real,0.3172
+trabalho_informalidade,pnad_taxa_informalidade,-0.558039

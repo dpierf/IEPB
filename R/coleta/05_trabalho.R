@@ -506,4 +506,14 @@ dados_grupo05 <- bind_rows(
 
 dir.create(here('data', 'raw'), showWarnings = FALSE, recursive = TRUE)
 merge_e_gravar(dados_grupo05, ARQUIVO_SAIDA)
+
+# Confere a série inteira, inclusive meses gravados em execuções anteriores
+suspeitos <- read_csv(ARQUIVO_SAIDA, show_col_types = FALSE) |>
+  filter(serie == 'caged_demissao_sjc') |>
+  meses_caged_suspeitos(excecoes = read_csv(here('config', 'excecoes_dados.csv'), show_col_types = FALSE))
+if (length(suspeitos) > 0) {
+  warning('[AVISO] CAGED: mes(es) com demissoes baixas demais, talvez de arquivo cortado: ',
+          paste(format(suspeitos, '%m/%Y'), collapse = ', '))
+}
+
 encerrar_coleta(ARQUIVO_SAIDA)

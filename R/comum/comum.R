@@ -336,6 +336,26 @@ meses_truncados <- function(dados) {
   dados$data[rel(dados$admissoes_total) < 0.6 & rel(dados$desligamentos_total) < 0.6]
 }
 
+# Cortes menores, como os de 03/2014 e 09/2014 (-18%), escapam da regra acima. Aqui, as demissões
+# sem justa causa de cada mês são comparadas à mediana dos 13 meses em volta, descontado o que é
+# típico daquele mês do ano. Recebe a série inteira do CSV, e não só o que foi baixado agora.
+# limite: em 12/2026, com 2013-2026 recontados, os 11 meses cortados ficavam em até 0,853, e o
+# menor mês completo, pandemia inclusive, em 0,866. Um corte de 18% é apontado em cerca de 8 de 10 casos.
+# excecoes: conteúdo de config/excecoes_dados.csv; os meses já listados ali não são apontados de novo.
+meses_caged_suspeitos <- function(dados, limite = 0.86, excecoes = NULL) {
+  dados <- dados |> filter(!is.na(valor), valor > 0) |> arrange(data)
+  if (nrow(dados) < 36) return(as.Date(character(0)))
+  desvio <- log(dados$valor / zoo::rollapply(dados$valor, 13, median, partial = TRUE))
+  tipico <- ave(desvio, format(dados$data, '%m'), FUN = median)
+  suspeitos <- dados$data[exp(desvio - tipico) < limite]
+
+  ja_tratados <- if (is.null(excecoes)) NULL else filter(excecoes, serie == 'caged_demissao_sjc')
+  for (k in seq_len(NROW(ja_tratados))) {
+    suspeitos <- suspeitos[suspeitos < ja_tratados$data_inicio[k] | suspeitos > ja_tratados$data_fim[k]]
+  }
+  suspeitos
+}
+
 # Fontes que recebem dados de vários informantes publicam os meses finais ainda parciais.
 # Devolve esses meses: os últimos com menos de 80% da mediana de informantes dos 12 anteriores.
 meses_finais_incompletos <- function(datas, informantes, minimo = 0.8) {

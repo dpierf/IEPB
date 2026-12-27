@@ -27,7 +27,8 @@ resultado <- conferir_publicacao(
   final_novo = final,
   bruto_ant  = ler_brutos(file.path(anterior, 'raw')),
   bruto_novo = ler_brutos(here('data', 'raw')),
-  etapas     = read_csv(file.path(pasta_log, 'etapas.csv'), show_col_types = FALSE)
+  etapas     = read_csv(file.path(pasta_log, 'etapas.csv'), show_col_types = FALSE),
+  excecoes   = read_csv(here('config', 'excecoes_dados.csv'), show_col_types = FALSE)
 )
 
 texto <- c(conferencia_md(resultado), readLines(file.path(pasta_log, 'relatorio.md'), encoding = 'UTF-8'))

@@ -174,6 +174,17 @@ local({
     caged <- tibble(data = meses('2018-01-01', 24), admissoes_total = 1e6, desligamentos_total = 1e6)
     caged$admissoes_total[c(8, 15)] <- 4e5; caged$desligamentos_total[8] <- 4e5
     testar('CAGED: aponta arquivo truncado, mas nao choque real', identical(meses_truncados(caged), caged$data[8]))
+    sjc <- tibble(data = meses('2014-01-01', 72), valor = 9e5 * rep(c(1, 1, 1.05, 1, 1.02, 1, 1, 0.98, 0.97, 1, 0.95, 0.8), 6))
+    testar('CAGED: aponta corte de 18%, mas nao a queda tipica de dezembro', {
+      cortado <- sjc; cortado$valor[27] <- cortado$valor[27] * 0.82
+      identical(meses_caged_suspeitos(cortado), sjc$data[27]) && length(meses_caged_suspeitos(sjc)) == 0
+    })
+    testar('CAGED: mes ja listado nas excecoes nao gera aviso de novo', {
+      cortado <- sjc; cortado$valor[c(27, 40)] <- cortado$valor[c(27, 40)] * 0.7
+      x <- tibble(serie = c('caged_demissao_sjc', 'suicidio'), data_inicio = sjc$data[c(27, 40)], data_fim = data_inicio)
+      identical(meses_caged_suspeitos(cortado, excecoes = x), sjc$data[40])
+    })
+    testar('CAGED: serie curta demais nao e avaliada', length(meses_caged_suspeitos(sjc[1:20, ])) == 0)
     testar('so os meses finais com poucos informantes sao descartados', {
       d <- meses('2024-01-01', 24); n <- rep(95, 24); n[c(5, 23, 24)] <- c(40, 57, 14)
       identical(meses_finais_incompletos(d, n), d[23:24]) && length(meses_finais_incompletos(d[1:22], n[1:22])) == 0
@@ -227,6 +238,11 @@ local({
     testar('dado antigo que muda muito gera aviso', {
       x <- conf(bruto = mutate(bru, valor = if_else(row_number() <= 3, valor * 1.2, valor)))
       x$aprovado && any(grepl('suicidio \\(3 meses\\)', x$avisos))
+    })
+    testar('mes cortado do CAGED gera aviso, mas nao bloqueia', {
+      cortado <- sjc |> mutate(serie = 'caged_demissao_sjc'); cortado$valor[27] <- cortado$valor[27] * 0.82
+      x <- conf(bruto = bind_rows(bru, cortado))
+      x$aprovado && any(grepl('CAGED.*03/2016', x$avisos))
     })
     testar('salto em dado bruto gera aviso', {
       x <- conf(bruto = bind_rows(bru, tibble(data = as.Date('2023-05-01'), serie = 'suicidio', valor = 991)))

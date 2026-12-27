@@ -20,7 +20,8 @@ LIMITES <- list(
 )
 
 # final_*: iepb_final.csv publicado e novo | bruto_*: séries (data, serie, valor) | etapas: script, status
-conferir_publicacao <- function(final_ant, final_novo, bruto_ant, bruto_novo, etapas, limites = LIMITES) {
+# excecoes: config/excecoes_dados.csv, para não repetir avisos sobre meses já tratados
+conferir_publicacao <- function(final_ant, final_novo, bruto_ant, bruto_novo, etapas, limites = LIMITES, excecoes = NULL) {
   bloqueios <- character()
   avisos    <- character()
   bloquear  <- function(...) bloqueios <<- c(bloqueios, paste0(...))
@@ -82,6 +83,12 @@ conferir_publicacao <- function(final_ant, final_novo, bruto_ant, bruto_novo, et
     if (any(estranho, na.rm = TRUE)) {
       avisar('Valor incomum em ', s, ': ', paste(format(novos$data[novos$serie == s][which(estranho)], '%m/%Y'), collapse = ', '))
     }
+  }
+
+  # Meses do CAGED que parecem vir de arquivo cortado, novos ou antigos
+  suspeitos <- meses_caged_suspeitos(filter(bruto_novo, serie == 'caged_demissao_sjc'), excecoes = excecoes)
+  if (length(suspeitos) > 0) {
+    avisar('CAGED com demissões baixas demais, talvez de arquivo cortado: ', paste(format(suspeitos, '%m/%Y'), collapse = ', '))
   }
 
   if (nrow(anti_join(final_novo, final_ant, by = 'data')) == 0) avisar('Nenhum mês novo no índice nesta execução')
