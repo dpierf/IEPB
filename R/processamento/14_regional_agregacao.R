@@ -74,7 +74,10 @@ beneficios <- ler_uf('beneficios') |>
 for (s in unique(beneficios$serie)) guardar(s, soma_por_uf(filter(beneficios, serie == s), 'valor'))
 
 inss <- ler_uf('inss')
-for (s in unique(inss$serie)) guardar(s, soma_por_uf(filter(inss, serie == s), 'valor'))
+for (s in unique(inss$serie)) {
+  soma <- soma_por_uf(filter(inss, serie == s), 'valor')
+  guardar(s, if (s == 'beneficios_indeferidos_contagem') function(ufs) soma(ufs_indeferidos(ufs)) else soma)
+}
 
 
 # --- Trabalho: CAGED e PNAD ---------------------------------------------------

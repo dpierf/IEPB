@@ -224,6 +224,10 @@ local({
       f <- file.path(pasta, 'reg.csv'); write_csv(mutate(reg, uf = replace(uf, 1, uf[2])), f)
       da_erro(carregar_regioes(f), '27 UFs')
     })
+    testar('indeferidos: o DF sai do Cerrado, mas conta no espelho; as outras regioes nao mudam', {
+      u <- unidades_regionais(reg); x <- lapply(u, ufs_indeferidos)
+      setequal(x[['Cerrado Central']], c('GO', 'MS', 'MT', 'TO')) && 'DF' %in% x[[ESPELHO]] && identical(x[names(x) != 'Cerrado Central'], u[names(u) != 'Cerrado Central'])
+    })
     testar('substitutos apontam para indicadores do cadastro',
            all(SUBSTITUTOS %in% ind$serie[ind$usar_pca == 'sim']) && !any(names(SUBSTITUTOS) %in% ind$serie))
     testar('trimestre vai para o mes central e e interpolado', {

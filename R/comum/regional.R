@@ -44,6 +44,13 @@ unidades_regionais <- function(regioes = carregar_regioes()) {
   c(lista, setNames(list(regioes$uf), ESPELHO))
 }
 
+# Desde 2018, o DF registra indeferidos do INSS em volume muito acima da sua população (1,5% do país em
+# 2016-17, até 16% depois). Fica fora da soma do Cerrado Central, em toda a série, mas conta no espelho,
+# porque o total do país não depende de onde o pedido foi registrado (ver README)
+ufs_indeferidos <- function(ufs, todas = carregar_regioes()$uf) {
+  if (setequal(ufs, todas)) ufs else setdiff(ufs, 'DF')
+}
+
 # Aplica a mesma conta a cada região e ao espelho
 por_unidade <- function(unidades, conta) {
   bind_rows(lapply(names(unidades), function(u) mutate(conta(unidades[[u]]), unidade = u)))
