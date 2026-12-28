@@ -1,12 +1,14 @@
 # IEPB: Índice de Estresse Populacional Brasileiro
 
-Índice composto, com periodicidade mensal, que mede o estresse econômico-social da população brasileira a partir de registros administrativos de alta frequência. Não é um índice de pobreza estrutural (como o MPI-LA), mas um termômetro de **estresse conjuntural**: o quanto os mecanismos de proteção e absorção de choques (crédito, emprego formal, benefícios sociais, saúde) estão sendo acionados ou esgotados em relação ao histórico observado.
+Índice composto, com periodicidade mensal, que mede o estresse econômico-social da população brasileira a partir de registros administrativos e pesquisas mensais ou trimestrais. Não é um índice de pobreza estrutural (como o MPI-LA), mas um termômetro de **estresse conjuntural**: o quanto os mecanismos de proteção e absorção de choques (crédito, emprego formal, benefícios sociais, saúde) estão sendo acionados ou esgotados em relação ao histórico observado.
 
 Este README documenta, com o máximo de detalhe possível, os detalhes metodológicos, a estrutura de resultados, e a arquitetura de pipeline construída até o momento, servindo tanto como manual de uso quanto como registro do processo de construção.
 
+<br>
+
 ---
 
-## Painel de resultados
+## 1. Painel de resultados
 
 **[Brasil](https://dpierf.github.io/IEPB/)**: situação do último mês, série desde 2013, blocos, áreas e download dos dados.
 
@@ -16,21 +18,25 @@ Este README documenta, com o máximo de detalhe possível, os detalhes metodoló
 
 As páginas ficam em `docs/`. O `12_painel.R` (Brasil), o `17_painel_regional.R` e o `19_contribuicao.R` (regiões) e o `18_contrastes.R` (contrastes) atualizam os dados a cada execução, e a publicação acontece quando eles são enviados ao GitHub.
 
-**Pode usar?** Sim, com citação: código em GPL 3.0, dados em ODbL 1.0, textos e gráficos em CC BY-SA 4.0. Ver [Licenças, fontes e citação](#licenças-fontes-e-citação).
+**Pode usar?** Sim, com citação: código em GPL 3.0, dados em ODbL 1.0, textos e gráficos em CC BY-SA 4.0. Ver [Licenças, fontes e citação](#16-licenças-fontes-e-citação).
+
+<br>
 
 ---
 
-## Autoria
+## 2. Autoria
 
 **Pier Francesco De Maria**  
 
 [![Lattes](https://img.shields.io/badge/Lattes-CNPq-blue)](http://lattes.cnpq.br/8532403786219091)   [![ORCID](https://img.shields.io/badge/ORCID-0000--0003--1389--3082-green)](https://orcid.org/0000-0003-1389-3082)   [![Email](https://img.shields.io/badge/Email-dpierf%40gmail.com-red)](mailto:dpierf@gmail.com)   [![LinkedIn](https://img.shields.io/badge/LinkedIn-Pier%20F.%20De%20Maria-blue?logo=linkedin)](https://www.linkedin.com/in/dpierf)
 
+<br>
+
 ---
 
-## Visão conceitual do índice
+## 3. Visão conceitual do índice
 
-### Elementos gerais 
+### 3.1. Elementos gerais
 
 O IEPB não mede o estoque de privação de uma população em um dado momento (o que a literatura de pobreza e vulnerabilidade social chama de vulnerabilidade **estrutural**, que é o terreno de indicadores sociais como o MPI-LA, que mede educação, saneamento, trabalho como *status*, etc.). Em vez disso, mede vulnerabilidade **conjuntural**: a intensidade com que os mecanismos de proteção contra choques econômicos estão sendo esgotados *agora* em relação ao normal histórico.
 
@@ -43,9 +49,11 @@ Cada uma das 7 áreas do índice é, na prática, um sinal de erosão de algum t
 6. **Energia**: dificuldade de manter serviços básicos, medida por inadimplência e cortes de energia e pelo preço do gás de cozinha
 7. **Custo de Vida**: erosão do poder de compra medida pelo custo de aluguel e cesta-básica
 
-Essa distinção tem uma implicação metodológica importante, documentada como limitação: como o IEPB é construído inteiramente de proxies administrativas, ele capta estresse **na medida em que essa população interage com sistemas formais** (SCR, CAGED, CadÚnico, SUS, INSS). A vulnerabilidade mais extrema (da população totalmente fora desses sistemas) pode gerar *menos* sinal administrativo, pois essas pessoas podem não aparecer em algumas ou em todas as 7 áreas acima. O IEPB é um termômetro de estresse conjuntural para quem tem algum grau de inserção formal, não um substituto para medidas de privação direta (uni e multidimensional) na margem mais excluída.
+Essa distinção tem uma implicação metodológica importante, documentada como limitação: como o IEPB é construído em grande parte de proxies administrativas, ele capta estresse **na medida em que essa população interage com sistemas formais** (SCR, CAGED, CadÚnico, SUS, INSS). A vulnerabilidade mais extrema (da população totalmente fora desses sistemas) pode gerar *menos* sinal administrativo, pois essas pessoas podem não aparecer em algumas ou em todas as 7 áreas acima. O IEPB é um termômetro de estresse conjuntural para quem tem algum grau de inserção formal, não um substituto para medidas de privação direta (uni e multidimensional) na margem mais excluída.
 
-### As 7 áreas e seus indicadores
+<br>
+
+### 3.2. As 7 áreas e seus indicadores
 
 O cadastro completo das séries (fonte, código, transformação, polaridade e descrição) está em `config/indicadores.csv`. A variância explicada é a do primeiro componente de uma PCA por área, usada só como diagnóstico.
 
@@ -61,7 +69,9 @@ O cadastro completo das séries (fonte, código, transformação, polaridade e d
 
 **Importante**: nem todos os indicadores de cada área estão disponíveis desde o início da cobertura temporal (por exemplo, o SCR contém dados públicos a partir de 2012-07). Para outras áreas, optou-se por iniciar a coleta de dados entre 2003 e 2008 (por exemplo, dados do DataSUS). Todos os indicadores existem a partir de 2012-08; como parte deles entra em variação anual, a série histórica do IEPB começa 12 meses depois, em **2013-08**.
 
-#### Internações por Covid-19
+<br>
+
+#### 3.2.1. Internações por Covid-19
 
 Durante a emergência sanitária, as internações evitáveis caíram, e o índice lia isso como **alívio**. A Covid-19 ocupava os leitos e afastava as pessoas dos hospitais. Por isso, as internações por Covid-19 no SUS são **somadas às evitáveis**, no mesmo indicador (`internacoes_causas_evitaveis`):
 
@@ -78,11 +88,15 @@ Durante a emergência sanitária, as internações evitáveis caíram, e o índi
 - **A Covid-19 não é uma causa evitável** na lista oficial (ICSAP). A soma existe para medir a pressão sobre os hospitais.
 - **E a rede privada?** O índice só usa internações do SUS. Para saber se isso distorce a Covid-19, a série foi comparada com o [SIVEP-Gripe](https://dadosabertos.saude.gov.br/dataset/srag-2019-a-2026), que reúne hospitais públicos e privados. De 04/2020 a 04/2022, por mês de internação, a correlação é de 0,99 no país e de 0,93 a 1,00 nas nove regiões.
 
-#### Subutilização, e não desemprego
+<br>
+
+#### 3.2.2. Subutilização, e não desemprego
 
 A taxa de desemprego só conta quem procurou trabalho. A **subutilização** inclui também quem trabalha menos horas do que gostaria e quem gostaria de trabalhar, mas não procurou (inclusive por ter desistido) ou não estava disponível. O conceito e o cálculo estão na [Nota Técnica 02/2016 do IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv101820.pdf); aqui se usa a "taxa composta", a mais ampla. Na pandemia, muita gente deixou de procurar, e a diferença entre as duas cresceu: ela chegou a 30,7% em meados de 2020, a maior da série, e estava em 12,7% em 09/2026. As duas andam quase juntas (correlação de 0,97) e, nos testes, davam resultados muito parecidos no índice; por isso, só uma entra.
 
-#### Informalidade até 10/2015: ajuste da PME para a PNAD Contínua
+<br>
+
+#### 3.2.3. Informalidade até 10/2015: ajuste da PME para a PNAD Contínua
 
 **A série de informalidade junta duas pesquisas, com um fator de ajuste.** A taxa oficial, da PNAD Contínua, começa em 11/2015. Antes disso, só há a antiga Pesquisa Mensal de Emprego (PME), **multiplicada por 1,148** para chegar ao mesmo nível.
 
@@ -99,10 +113,12 @@ As duas pesquisas coexistiram de 2012 a 2015, e o fator sai desse período:
 - **Margem**: nos 15 trimestres, o fator foi de 1,121 a 1,173. Com qualquer valor dessa margem, no lugar de 1,148, o índice histórico muda no máximo 0,05 e o de janela móvel, 0,14.
 - **O que não dá para conferir**: antes de 2012, supõe-se que a relação entre as duas pesquisas era a mesma.
 - **Onde aparece**: em `raw_grupo5_trabalho.csv`, os meses ajustados têm `PME` na coluna `fonte`. Para ter o valor original, divida por 1,148. O fator é `FATOR_PME_PNAD`, no `05_trabalho.R`.
-- **Só no índice nacional**: o regional não usa a PME (ver [Como cada região é calculada](#como-cada-região-é-calculada)).
+- **Só no índice nacional**: o regional não usa a PME (ver [Como cada região é calculada](#62-como-cada-região-é-calculada)).
 - **Tabelas do IBGE**: 2056 (PME), 4097 (ocupações) e 8529 (taxa oficial trimestral).
 
-#### Cesta básica: 17 capitais fixas
+<br>
+
+#### 3.2.4. Cesta básica: 17 capitais fixas
 
 Os dois indicadores da cesta (preço médio e dispersão entre capitais) usam **sempre as mesmas 17 capitais**, nos índices nacional e regional: Aracaju, Belém, Belo Horizonte, Brasília, Campo Grande, Curitiba, Florianópolis, Fortaleza, Goiânia, João Pessoa, Natal, Porto Alegre, Recife, Rio de Janeiro, Salvador, São Paulo e Vitória.
 
@@ -122,11 +138,15 @@ Os dois indicadores da cesta (preço médio e dispersão entre capitais) usam **
 - **Exceções**: Campo Grande só tem dado desde 10/2012; antes, são 16 capitais. Belo Horizonte e Brasília têm um mês isolado sem dado cada, preenchido por interpolação.
 - **Se uma das 17 parar**, a série também para e a rotina avisa, em vez de seguir com uma lista diferente. A lista é `CAPITAIS_CESTA`, em `R/comum/comum.R`.
 
-#### Por que 2020 aparece baixo
+<br>
+
+#### 3.2.5. Por que 2020 aparece baixo
 
 Mesmo com essas duas séries, a leitura histórica tem o seu **mínimo em 08/2020** (-1,69). De maio a dezembro de 2020, o que mais puxa para baixo é o **crédito**, com a queda no uso do cheque especial e do rotativo do cartão, seguido da **saúde**, porque as internações por álcool e desnutrição também caíram. O trabalho puxa para cima. O índice mede o que chega aos registros: medo, luto e isolamento não aparecem, e parte da queda reflete menos acesso aos serviços, e não menos estresse.
 
-#### Séries coletadas, mas fora do índice
+<br>
+
+#### 3.2.6. Séries coletadas, mas fora do índice
 
 | Série | Motivo |
 |---|---|
@@ -135,7 +155,22 @@ Mesmo com essas duas séries, a leitura histórica tem o seu **mínimo em 08/202
 | `cadunico_familias_pobreza_pbf` | Redundante com outro indicador da área, `bolsa_familia_familias`: as duas contam quase as mesmas famílias, porque a pobreza no cadastro segue a linha do programa. A correlação é de 0,84 no nível e 0,75 na variação em 12 meses. Com `cadunico_familias_baixa_renda`, é de 0,53 e 0,30 |
 | `mei_variacao_mensal` | A Receita cancela CNPJs em massa (ex.: -1,27 milhão em 2018-02), o que derruba a série sem relação com a economia; além disso, o sentido é ambíguo, pois mais MEI pode ser perda de emprego ou formalização |
 
-### Decomposição IEPB-P / IEPB-R
+<br>
+
+#### 3.2.7. Por que não usar as notificações obrigatórias
+
+Autolesão e violência doméstica, registradas no Sinan, têm relação forte com estresse. Ficaram fora desta versão porque uma notificação mede duas coisas ao mesmo tempo: o que aconteceu e o quanto o serviço de saúde registrou.
+
+- **Mais registro não é, necessariamente, mais violência.** Pode ser melhora da vigilância.
+- **Na pandemia, o registro caiu.** As notificações de autolesão recuaram 38,8% entre o 1º e o 2º trimestre de 2020 ([Ministério da Saúde](https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/boletins/epidemiologicos/edicoes/2024/boletim-epidemiologico-volume-55-no-04.pdf)), o que o índice leria como alívio.
+- **O preenchimento é irregular.** Em São Paulo, 49% dos registros de autolesão de 2020 tinham o tipo de violência preenchido corretamente ([BEPA](https://periodicos.saude.sp.gov.br/BEPA182/article/download/40945/38729/51984)).
+- **Parte do fenômeno já entra** por uma medida mais estável: os óbitos por suicídio.
+
+As duas são candidatas para a versão 2, primeiro como comparação externa.
+
+<br>
+
+### 3.3. Decomposição IEPB-P / IEPB-R
 
 É possível decompor o resultado do IEPB em dois blocos relevantes de análise: Pressão de Custos (IEPB-P) e Risco Social (IEPB-R). No primeiro, constam os indicadores relacionados mais diretamente à pressão econômica: concessão de crédito, pressão de preços e custo de serviços (i.e. energia), infraestrutura (i.e. aluguel) e cesta-básica. No segundo, por sua vez, estão os indicadores relativos a questões sociais: acesso a mercado de trabalho, nível de informalidade, inadimplência, concessão de benefícios e indicadores de saúde.
 
@@ -150,11 +185,29 @@ Cada bloco é a média das suas áreas com os pesos oficiais. **IEPB-P** e **IEP
 
 **Importante**: essa divisão P/R deve ser tratada como uma *decomposição conceitual com validade de face*, não como um achado estatisticamente provado. O meta-PCA, que deveria servir de embasamento para este split, mostrou-se instável durante a construção do índice. Portanto, esta divisão não tem evidência estatística formal, mas sim base econômica-social para demostrar a decomposição de pressões por grupos explicativos teoricamente relevantes.
 
+<br>
+
+### 3.4. O que o IEPB acrescenta
+
+Até onde foi possível identificar, não há outro índice brasileiro mensal que reúna, em recorte nacional e regional, custo de vida, crédito, inadimplência, trabalho, benefícios sociais, saúde e energia. A contribuição não está em uma técnica nova, mas na integração de fontes públicas dispersas em um sistema aberto, reprodutível e com sensibilidade documentada.
+
+| Índice | O que já faz | Diferença para o IEPB |
+|---|---|---|
+| [IDC](https://eaesp.fgv.br/producao-intelectual/indice-desconforto-credito-idc), FGVcemif | Desconforto das famílias brasileiras com crédito | Só crédito, sem regiões |
+| [IVF](https://blogdoibre.fgv.br/posts/vulnerabilidade-financeira-das-familias-ivf-piora-em-22-dos-27-estados-brasileiros-no-2o-tri), FGV IBRE | Vulnerabilidade financeira nas 27 UFs | Trimestral; sem preços, saúde, benefícios e energia |
+| [American](https://americandefault.org/methodology/adi/) e [State Distress Index](https://americandefault.org/methodology/sdi/), EUA | Comparam com o próprio passado e entre estados, com dados abertos | Trimestrais e centrados em finanças e trabalho |
+| [Census Well-Being Index](https://www2.census.gov/library/working-papers/2026/demo/sehsd-wp2026-11.pdf), EUA | Mensal, em cinco domínios | Sem regiões; usa também percepção |
+| [HOSI](https://github.com/bcorfman/hosi-dashboard), EUA | Mensal, aberto e automático | Sem regiões, benefícios e energia |
+
+O levantamento foi feito em 28/12/2026, com apoio de IA, em português, inglês e espanhol. Não é uma revisão sistemática: não ter encontrado não prova que não exista.
+
+<br>
+
 ---
 
-## Construção estatística
+## 4. Construção estatística
 
-### Processo básico
+### 4.1. Processo básico
 
 1. **Score por área**: média simples dos indicadores padronizados da área, já transformados (nível ou variação anual) e com a polaridade ajustada para que mais seja sempre mais estresse. É a mesma regra no índice histórico e na janela móvel.
 2. **Padronização**: dois esquemas paralelos: z-score **histórico** (toda a série) e z-score em **janela móvel de 30 meses** (a qual parte da premissa da existência de um "normal recente", o qual muda após 24-36 meses).
@@ -166,7 +219,9 @@ Cada bloco é a média das suas áreas com os pesos oficiais. **IEPB-P** e **IEP
    Os pesos oficiais estão em `config/areas.csv`.
 4. **Robustez**: `cor(peso_igual, peso_arb)` é de 0,99 no índice histórico e 0,96 na janela móvel. Ou seja, o resultado depende pouco da escolha dos pesos.
 
-### Por que a janela móvel é padronizada duas vezes
+<br>
+
+### 4.2. Por que a janela móvel é padronizada duas vezes
 
 Na janela móvel, cada **indicador** é comparado com os seus 30 meses mais recentes, e as notas viram a média de cada área e, depois, o índice. No fim, o **índice** é padronizado outra vez, sobre toda a sua série. É intencional:
 
@@ -177,7 +232,9 @@ Na janela móvel, cada **indicador** é comparado com os seus 30 meses mais rece
 
 As notas das áreas não passam por esse segundo passo. O índice regional segue a mesma regra, com a série de cada região desde 12/2015.
 
-### Por que média simples, e não PCA, em cada área
+<br>
+
+### 4.3. Por que média simples, e não PCA, em cada área
 
 Até 12/2026, o score histórico de cada área era o primeiro componente de uma PCA. O método foi trocado porque a PCA escolhia, em algumas áreas, um sentido contrário ao teórico:
 
@@ -188,11 +245,15 @@ Até 12/2026, o score histórico de cada área era o primeiro componente de uma 
 
 A média simples respeita o sinal definido para cada indicador e iguala o método do índice histórico ao da janela móvel, que já a usava. A PCA continua sendo calculada como diagnóstico (`iepb_diagnostico_pca.csv` e `iepb_loadings_pca.csv`). Para voltar ao método anterior, use `metodo_area: pca` em `config/pipeline.yml`.
 
-### Transformações (nível vs. variação anual)
+<br>
+
+### 4.4. Transformações (nível vs. variação anual)
 
 Regra geral aplicada: séries cuja **variação** carrega sinal cíclico relevante (ex.: `suicidio`, cujos picos de aceleração variam de fato ao longo do tempo) usam variação anual (YoY). Séries cuja variação é praticamente constante e não-informativa (ex.: `nascimentos_maes_adolescentes`, queda secular de taxa quase fixa) foram excluídas do índice por esse motivo. Séries que já são razão/percentual (ex.: `pnad_taxa_informalidade`) usam **nível direto**, não YoY — aplicar variação percentual sobre uma razão já normalizada tem sensibilidade não-linear ao nível de base, o que foi investigado e evitado.
 
-### Meses sem dado e meses com problema na fonte
+<br>
+
+### 4.5. Meses sem dado e meses com problema na fonte
 
 - **Lacunas no meio da série** são interpoladas com sazonalidade (`forecast::na.interp`). Hoje são duas entre os indicadores do índice, ambas sem dado na própria fonte: CadÚnico em 2025-04 e gás de cozinha em 2020-09.
 - **Meses finais ainda não publicados** são projetados por SARIMA. O último mês do índice é o mais recente em que ao menos 70% das séries têm dado observado (`cobertura_minima`).
@@ -207,7 +268,9 @@ Regra geral aplicada: séries cuja **variação** carrega sinal cíclico relevan
 
 A coluna `pct_estimado` do arquivo final informa, em cada mês, quanto do índice é interpolado ou projetado.
 
-### Fontes com número variável de informantes
+<br>
+
+### 4.6. Fontes com número variável de informantes
 
 As **suspensões** e a **inadimplência de energia** vêm de distribuidoras que entram e saem da base: 12 informavam no fim de 2013, 95 no início de 2014. Agregar todas faria a entrada de empresas parecer uma mudança real: os cortes subiriam cerca de 500%, e a inadimplência cairia de 26% para 21%, quando entre as mesmas empresas ela subiu. Por isso as duas séries são **encadeadas**: cada mês é comparado ao mesmo mês do ano anterior só entre as distribuidoras presentes nos dois. O nível de 2014 é o observado, e os demais anos são calculados a partir dele.
 
@@ -217,7 +280,9 @@ Taxas de inadimplência acima de 100% são descartadas como erro da fonte (há u
 
 Os meses finais em que menos de 80% das distribuidoras já informaram ficam de fora até completar.
 
-### Percentil empírico e faixas de score
+<br>
+
+### 4.7. Percentil empírico e faixas de score
 
 O z-score final (tanto o global quanto o de janela móvel) varia, na grande maioria dos meses, entre -2 e +2, o que tem baixo poder de comunicação para público amplo, se comparado a escalas como Gini (0 a ~1) ou MPI-LA (0 a 1). Para tal, foram adotadas duas estratégias de comunicação para ampliar a compreensão dos resultados obtidos.
 - Construção de **percentil empírico** (`ecdf()`, sem suposição de forma) em vez da CDF normal (`Φ(z)`), que assumiria unimodalidade
@@ -231,7 +296,9 @@ O z-score final (tanto o global quanto o de janela móvel) varia, na grande maio
 | de 0,5 a menos de 1,5 | Elevado |
 | 1,5 ou mais | Crítico |
 
-### Produto final
+<br>
+
+### 4.8. Produto final
 
 O output, para além dos gráficos, é um CSV chamado `iepb_final.csv`, que contém as seguintes colunas:
 
@@ -281,13 +348,17 @@ Sugere-se a utilização conjunta dos indicadores de janela completa e de janela
 
 **Importante:** Por *default*, a janela móvel tem tamanho de 30 meses. Este valor pode ser alterado no campo `janela_movel_meses` do arquivo `config/pipeline.yml`, para refletir a análise de janela desejada; recomenda-se utilizar janelas de no mínimo 24 e no máximo 36 meses, para capturar efeitos conjunturais se propagando e dissipando no médio-prazo. Valores muito baixos deixam a janela mais cega se ocorrerem eventos de maior duração, enquanto valores muito altos deixam a janela mais próxima do indicador global.
 
-### Revisão de meses já publicados
+<br>
+
+### 4.9. Revisão de meses já publicados
 
 O índice histórico é padronizado sobre toda a série, então **cada mês novo altera um pouco os anteriores**. Por isso cada edição diferente é guardada em `data/edicoes/`, e o relatório de cada execução mostra o tamanho da revisão. Ao citar um valor, informe a data da edição. A janela móvel é bem menos sujeita a isso.
 
+<br>
+
 ---
 
-## Validação externa
+## 5. Validação externa
 
 Feita em `10_validacao.R`, separado de `11_visualizacao.R`.
 
@@ -303,15 +374,19 @@ Um índice de estresse deveria se mover **contra** a atividade econômica e **ju
 - **Índice histórico**: os sinais são contrários ao esperado. Ele não deve ser apresentado como validado por esses comparadores; seu uso é comparar a magnitude do estresse entre períodos.
 - **Antecipação**: a correlação cruzada com o IBC-Br não tem pico definido entre -12 e +12 meses, então não há evidência de que o IEPB antecipe a atividade econômica.
 
+<br>
+
 ---
 
-## Índice regional
+## 6. Índice regional
 
 O IEPB também é calculado para **nove regiões econômicas**, com as mesmas 7 áreas, 39 indicadores (quatro deles substituídos) e os mesmos pesos do nacional. Resultados na página **[Regiões](https://dpierf.github.io/IEPB/regional.html)**.
 
-Cada região é comparada **com o próprio histórico**. Um valor alto quer dizer "acima do normal desta região", e não "pior que as outras". Por isso, as regiões não somam o índice nacional. Para compará-las entre si, ver [Contrastes entre as regiões](#contrastes-entre-as-regiões).
+Cada região é comparada **com o próprio histórico**. Um valor alto quer dizer "acima do normal desta região", e não "pior que as outras". Por isso, as regiões não somam o índice nacional. Para compará-las entre si, ver [Contrastes entre as regiões](#8-contrastes-entre-as-regiões).
 
-### As regiões
+<br>
+
+### 6.1. As regiões
 
 | Região | UFs |
 |---|---|
@@ -331,7 +406,9 @@ A divisão é uma adaptação própria, com estados inteiros, e fica em `config/
 
 **A divisão faz sentido nos dados?** Descontado o movimento nacional, as demissões de UFs da mesma região andam mais juntas do que em grupos sorteados (correlação média de 0,24 contra 0,06; p = 0,001) e mais do que nas cinco macrorregiões do IBGE (0,17). Há exceções: Rio de Janeiro com Espírito Santo e Bahia com Sergipe não andam juntos no emprego.
 
-### Como cada região é calculada
+<br>
+
+### 6.2. Como cada região é calculada
 
 | Tipo de dado | Regra |
 |---|---|
@@ -349,7 +426,9 @@ Nunca se usa a média simples das taxas das UFs. Depois disso, o método é o do
 
 As duas leituras são mantidas: **histórica** (toda a série da região) e **janela móvel** (os mesmos 30 meses do nacional).
 
-### Indicadores trocados
+<br>
+
+### 6.3. Indicadores trocados
 
 Quatro indicadores nacionais não existem por região. São substituídos, com o mesmo peso:
 
@@ -366,13 +445,17 @@ Quatro indicadores nacionais não existem por região. São substituídos, com o
 
 As demais séries de crédito e inadimplência vêm do SCR, por UF e modalidade, no lugar das séries nacionais do SGS. Duas são aproximações fracas: o consignado de aposentados (0,44 com a série do INSS) e o saldo de crédito pessoal no lugar das concessões (0,55). O auxílio-doença vem dos microdados de benefícios concedidos do INSS, que diferem do boletim nacional em seis meses isolados.
 
-### Difusão: o estresse está espalhado ou concentrado?
+<br>
+
+### 6.4. Difusão: o estresse está espalhado ou concentrado?
 
 A página [Regiões](https://dpierf.github.io/IEPB/regional.html) mostra, mês a mês, **quantas das nove regiões estão em cada faixa**, de muito baixo a crítico. A linha por cima é o Brasil espelho, com eixo próprio, fixo de -3 a 3. As faixas são as da própria região: a coluna diz quantas estão acima ou abaixo do normal **delas**.
 
 Na leitura histórica, o estresse alto é quase sempre de poucas regiões ou de todas. Em 131 meses (12/2015 a 10/2026), 0 ou 1 região estava em elevado ou crítico em 91; de 2 a 7, em 13; e 8 ou 9, em 27. As grandes ondas são nacionais, e os meses intermediários mostram um estresse que ainda não se espalhou ou que está recuando. A difusão acompanha o índice, mas não o antecipa.
 
-### Validação: o "Brasil espelho"
+<br>
+
+### 6.5. Validação: o "Brasil espelho"
 
 O script `16_regional_validacao.R` refaz o índice do país com as regras e os substitutos regionais e o compara ao nacional, tratado com a mesma média de 3 meses. Assim se separa o que muda por causa do método do que muda por causa da região.
 
@@ -386,17 +469,23 @@ O script `16_regional_validacao.R` refaz o índice do país com as regras e os s
 
 Correlações de 12/2015 a 10/2026. Se a do índice cair abaixo de 0,85, a edição nova não é publicada.
 
-### Um download só para os dois índices
+<br>
+
+### 6.6. Um download só para os dois índices
 
 Os arquivos grandes do SCR (cerca de 150 a 180 MB por ano) e do CAGED (cerca de 50 MB por mês) são baixados uma única vez. O `02` e o `05` fazem a conta nacional como sempre e, com o mesmo arquivo aberto, guardam em cache os totais por UF, que o `13` aproveita. Se essa parte extra falhar, a coleta nacional continua. No CAGED, o `13` confere se a soma das UFs é igual ao total nacional.
 
-### O regional não trava o nacional
+<br>
+
+### 6.7. O regional não trava o nacional
 
 Os scripts 13 a 17 rodam **depois** do índice nacional, quando `rodar_regional: true`. Se uma fonte por UF ou uma etapa falhar, o nacional sai normalmente, e **toda a edição regional anterior é mantida**, com um aviso no relatório e no pull request. O mesmo vale se o índice regional terminasse antes do último mês já publicado. A rotina mensal do GitHub atualiza os dois.
 
-### Limitações do índice regional
+<br>
 
-- **Custo de vida na Amazônia e no Nordeste Setentrional** depende de uma única capital com série contínua de cesta básica: Belém e Fortaleza. Manaus, por exemplo, ficou sem pesquisa de 09/2018 a 03/2025 ([detalhes](#cesta-básica-17-capitais-fixas)).
+### 6.8. Limitações do índice regional
+
+- **Custo de vida na Amazônia e no Nordeste Setentrional** depende de uma única capital com série contínua de cesta básica: Belém e Fortaleza. Manaus, por exemplo, ficou sem pesquisa de 09/2018 a 03/2025 ([detalhes](#324-cesta-básica-17-capitais-fixas)).
 - **Energia no Norte e no Nordeste**: várias distribuidoras deixaram de informar à ANEEL a partir de 07/2018, algumas até 2023. Elas continuaram operando, com o mesmo CNPJ; os meses faltam na própria base. São interpolados, e testes com regiões completas indicam erro médio de 4 a 7 pontos percentuais na inadimplência. A área de energia dessas regiões não deve ser lida isoladamente nesses meses; no índice, o efeito médio é de até 0,08.
 - **Local do registro**: a UF das internações é a do atendimento, e a dos benefícios do INSS, a da agência. Os óbitos são por residência.
 - **Benefícios indeferidos no Distrito Federal**: o DF tinha 1,5% dos indeferidos do país em 2016-2017 e passou a ter de 8% a 16% por ano desde 2019, muito acima do que a população explicaria. A causa provável é o registro centralizado: nos arquivos recentes, há no DF unidades como a "APS de Automatização de Processos". O INSS não informa o estado de origem desses pedidos.
@@ -408,23 +497,31 @@ Os scripts 13 a 17 rodam **depois** do índice nacional, quando `rodar_regional:
 - **Choques locais**: o score de saúde não reagiu às enchentes de 2024 no Rio Grande do Sul nem ao apagão de 2020 no Amapá.
 - Os consumidores de 12 distribuidoras extintas foram estimados em ordem de grandeza (`data/raw/uf_distribuidoras.csv`).
 
-### Fontes e citação
+<br>
 
-Os totais por UF ficam em `data/raw/uf_*.csv`. A cesta básica por capital é do **DIEESE** e fica só no cache local; aqui são publicadas as razões calculadas com ela. As condições de cada fonte estão em [Licenças, fontes e citação](#licenças-fontes-e-citação).
+### 6.9. Fontes e citação
+
+Os totais por UF ficam em `data/raw/uf_*.csv`. A cesta básica por capital é do **DIEESE** e fica só no cache local; aqui são publicadas as razões calculadas com ela. As condições de cada fonte estão em [Licenças, fontes e citação](#16-licenças-fontes-e-citação).
+
+<br>
 
 ---
 
-## Contribuição de cada região
+## 7. Contribuição de cada região
 
 A seção "Quem puxou a mudança?", na página [Regiões](https://dpierf.github.io/IEPB/regional.html), divide a **variação do índice do país em 12 meses** entre as nove regiões. A soma das partes é exatamente a variação do total.
 
-### Por que não basta somar os índices regionais
+<br>
+
+### 7.1. Por que não basta somar os índices regionais
 
 Cada índice regional tem a sua própria régua: compara a região com o passado dela. Somados, eles não formam o índice do país. O que se pode dividir é **cada indicador**, antes de virar nota, porque o valor do país é a soma dos valores das regiões, cada uma com o seu peso.
 
 O país aqui é o **Brasil espelho**, calculado com as regras e os substitutos regionais. Ele acompanha o índice oficial, mas não é igual. Na variação em 12 meses, a correlação entre os dois é de 0,95 (o oficial com a mesma média de 3 meses); a diferença pode ser relevante em alguns meses. A maior é a de 09/2017 (-2,04 no espelho e -1,08 no oficial).
 
-### O cálculo, passo a passo
+<br>
+
+### 7.2. O cálculo, passo a passo
 
 **1. Peso da região em cada indicador.** É a parte dela no que está por trás do número do país:
 
@@ -447,15 +544,21 @@ $$C_{r,t} = \sum_{a} \frac{P_a}{n_a\, s_a\, S} \sum_{i \in a} w_{r,i,t}\,\frac{x
 
 **Exemplo.** Se uma região tem 25% dos ocupados do país e a informalidade dela sobe 2 pontos, a do país sobe 0,5 ponto por causa dela.
 
-### O ajuste
+<br>
+
+### 7.3. O ajuste
 
 Nem todo indicador fecha com exatidão. Os de energia são encadeados, os meses finais são estimados em separado para cada região e para o país, e os indeferidos do DF contam no país, mas em nenhuma região. A sobra é repartida entre as regiões com os mesmos pesos. Ela equivale a 6% do tamanho médio das contribuições (edição de 28/12/2026). Se passar de 10%, ou se a soma não fechar com o índice, a edição nova não é publicada.
 
-### O traço: o esperado pelo tamanho
+<br>
+
+### 7.4. O traço: o esperado pelo tamanho
 
 Regiões maiores pesam mais. A população explica cerca de 85% das diferenças entre as contribuições. O traço em cada barra mostra quanto caberia à região se a variação do país fosse repartida só pela população: o que interessa é **passar do traço ou ficar aquém**.
 
-### O que levar em conta
+<br>
+
+### 7.5. O que levar em conta
 
 - A contribuição diz **onde a mudança apareceu**, e não o que a causou.
 - Valores de até **0,02** são do tamanho do ajuste e não sustentam conclusão. Em meses de variação pequena, como 10/2026 (+0,04 no total), isso vale para boa parte das regiões.
@@ -464,9 +567,11 @@ Regiões maiores pesam mais. A população explica cerca de 85% das diferenças 
 
 O `19_contribuicao.R` grava `regional_contribuicao.csv`, com a contribuição e a variação em 12 meses por região e área.
 
+<br>
+
 ---
 
-## Contrastes entre as regiões
+## 8. Contrastes entre as regiões
 
 A página **[Contrastes](https://dpierf.github.io/IEPB/contrastes.html)** mostra **cada região diante do Brasil e das demais, no mesmo mês**. É uma leitura à parte, porque o índice regional não serve para ordenar regiões:
 
@@ -477,7 +582,9 @@ A página **[Contrastes](https://dpierf.github.io/IEPB/contrastes.html)** mostra
 
 As respostas podem ser opostas. Em 10/2026, o Sul tinha o maior índice regional na leitura histórica e o menor contraste: estava acima da sua própria média, mas ainda em situação melhor que as outras.
 
-### Como é calculado
+<br>
+
+### 8.1. Como é calculado
 
 1. **Taxas.** O que é contagem ou valor vira taxa, com um denominador que faça sentido (tabela abaixo), e cada série é a média de 12 meses, que tira o efeito da época do ano.
 2. **Nota.** É a diferença entre a região e o Brasil, dividida pelo desvio típico entre as regiões. Esse desvio é a média de todos os meses desde 12/2015, então a régua não muda com o tempo. Zero é o Brasil.
@@ -493,7 +600,9 @@ As respostas podem ser opostas. Em 10/2026, o Sul tinha o maior índice regional
 | Consignado de aposentados | Renda de aposentadorias e pensões | PNAD Contínua anual, tabelas 7426 e 7437 |
 | Cortes de energia | Consumidores | `uf_distribuidoras.csv` |
 
-### Os oito indicadores que ficam fora
+<br>
+
+### 8.2. Os oito indicadores que ficam fora
 
 Entram 31 dos 39 indicadores, listados em `config/contrastes.csv`. Comparada consigo mesma, uma região quase não sofre com diferenças permanentes, como ter mais bancos ou mais hospitais. Comparada com outra, sofre, e em alguns indicadores "mais" não quer dizer "pior":
 
@@ -512,7 +621,9 @@ O peso de quem sai se divide entre os que ficam na mesma área.
 
 **Dois casos no limite.** O crédito pessoal e o consignado de aposentados continuam, divididos pela renda, mas também podem refletir acesso a banco. Sem os dois, em 10/2026, a ordem das nove regiões seria a mesma, e só o Cerrado Central mudaria de grupo (de 0,16 para 0,09, "perto do Brasil"). Foram mantidos porque, sem eles, a área de crédito ficaria com dois indicadores.
 
-### O traço: até onde os pesos mudam o resultado
+<br>
+
+### 8.3. O traço: até onde os pesos mudam o resultado
 
 Os pesos das áreas são uma escolha. Para medir o quanto ela importa, o peso de cada área é sorteado entre a metade e o dobro do oficial, 10 mil vezes. O traço em cada barra cobre os 90% centrais dos resultados e define os três grupos:
 
@@ -522,7 +633,9 @@ Os pesos das áreas são uma escolha. Para medir o quanto ela importa, o peso de
 
 O traço só trata dos pesos. Ele não inclui o erro das pesquisas por amostra nem a escolha dos indicadores. Em 10/2026, a ordem quase não mudou com o peso do custo de vida entre 0% e 40%: as três primeiras e Minas Gerais (6º) ficaram onde estavam, Cerrado Central e Nordeste Oriental trocaram entre si, e São Paulo, Sudeste Atlântico e Sul também.
 
-### O que levar em conta
+<br>
+
+### 8.4. O que levar em conta
 
 - A comparação reflete, em boa parte, **desigualdades antigas**, e muda devagar.
 - **Benefícios sociais**: mais famílias atendidas contam como mais estresse, como no índice nacional, porque indicam mais gente que precisa de proteção. Não é uma avaliação dos programas.
@@ -533,9 +646,11 @@ O traço só trata dos pesos. Ele não inclui o erro das pesquisas por amostra n
 
 O `18_contrastes.R` roda depois do regional. Se falhar, os índices nacional e regional saem normalmente, e a página fica na edição anterior. O mapa (`docs/mapa_regioes.js`) vem da malha de estados do IBGE e só precisa ser refeito, com `R/gerar_mapa_regioes.R`, se `config/regioes.csv` mudar.
 
+<br>
+
 ---
 
-## Estrutura de pastas do projeto
+## 9. Estrutura de pastas do projeto
 ```
 IEPB/
 ├── IEPB.Rproj                      # cria a 'âncora' do projeto para RStudio/here/renv
@@ -599,15 +714,19 @@ IEPB/
     └── 7za.exe                     # NÃO versionado: dependência externa documentada abaixo
 ```
 
-### Nota sobre `01_credito.R`: sem pasta de cache
+<br>
+
+### 9.1. Nota sobre `01_credito.R`: sem pasta de cache
 
 Diferente dos outros 6 scripts de coleta, `01_credito.R` não tem `DIR_CACHE`. O código faz busca direto da API do BCB (`rbcb`) toda vez, sem persistir nada localmente. Isso é intencional (a API é rápida e barata) e relevante para o mecanismo `anos_revisar` (ver seção do orquestrador): não há nada para esse script limpar.
 
+<br>
+
 ---
 
-## O pipeline: scripts 01 a 20
+## 10. O pipeline: scripts 01 a 20
 
-### Fase 1 - coleta (01-07): cada um busca e grava um CSV bruto em `data/raw/`
+### 10.1. Fase 1 - coleta (01-07): cada um busca e grava um CSV bruto em `data/raw/`
 
 | Script | Área(s) | Fontes principais |
 |---|---|---|
@@ -615,9 +734,9 @@ Diferente dos outros 6 scripts de coleta, `01_credito.R` não tem `DIR_CACHE`. O
 | `02_inadimplencia.R` | inadimplencia | BCB + SCR.data (dados-base desde 2012-06) |
 | `03_beneficios.R` | beneficios_sociais | BEPS (Boletim Estatístico da Previdência Social), Bolsa Família/Auxílio Brasil e CadÚnico (SAGI/MDS), BPC (scraping HTML), Requerimentos Pendentes e Benefícios Indeferidos (INSS) |
 | `04_saude.R` | saude | SIH (internações, DataSUS, por UF/mês), SINASC (nascimentos) e SIM (óbitos), bases nacionais por ano. A Covid-19 vem de um arquivo fixo (`uf_covid.csv`), somado no `08` e no `14` |
-| `05_trabalho.R` | trabalho_informalidade | CAGED (antigo e novo layout), MEI (scraping), PNAD Contínua (SIDRA, com expansão histórica via PME 2003-2015, [ajustada por um fator de 1,148](#informalidade-até-102015-ajuste-da-pme-para-a-pnad-contínua)) |
+| `05_trabalho.R` | trabalho_informalidade | CAGED (antigo e novo layout), MEI (scraping), PNAD Contínua (SIDRA, com expansão histórica via PME 2003-2015, [ajustada por um fator de 1,148](#323-informalidade-até-102015-ajuste-da-pme-para-a-pnad-contínua)) |
 | `06_servicos.R` | energia_combustiveis | ANEEL (inadimplência e suspensões de energia), ANP (preço de GLP-13) |
-| `07_precos.R` | custo_vida | DIEESE (cesta básica de [17 capitais fixas](#cesta-básica-17-capitais-fixas), salário mínimo), IBGE/SIDRA (INPC-aluguel) |
+| `07_precos.R` | custo_vida | DIEESE (cesta básica de [17 capitais fixas](#324-cesta-básica-17-capitais-fixas), salário mínimo), IBGE/SIDRA (INPC-aluguel) |
 
 Todos os 7 scripts compartilham o mesmo padrão inicial
 
@@ -627,7 +746,9 @@ DATA_INICIO <- Sys.getenv('IEPB_DATA_INICIO', unset = '<data padrão de cada scr
 
 e terminam com `merge_e_gravar(dados_novos, ARQUIVO_SAIDA)` e `encerrar_coleta(ARQUIVO_SAIDA)` em vez de `write_csv()` direto. `merge_e_gravar` funde por chave (`data`, `area`, `serie`) com o CSV existente, preserva o histórico fora do período reprocessado e recusa séries fora do cadastro ou meses repetidos. `encerrar_coleta` confere se alguma série ficou mais atrasada do que o normal da fonte; se ficou, o script termina como **PARCIAL**, em vez de OK.
 
-### Fase 2 - processamento (08-12): sempre roda, estritamente sequencial e bloqueante
+<br>
+
+### 10.2. Fase 2 - processamento (08-12): sempre roda, estritamente sequencial e bloqueante
 
 | Script | Função |
 |---|---|
@@ -637,7 +758,9 @@ e terminam com `merge_e_gravar(dados_novos, ARQUIVO_SAIDA)` e `encerrar_coleta(A
 | `11_visualizacao.R` | Lê os CSVs de `09`/`10`, gera as figuras de análise do indicador em `output/figuras/` |
 | `12_painel.R` | Gera `docs/dados.js` e a cópia do CSV lidos pelo painel; a página em si não muda |
 
-### Fase 3 - índice regional (13-17): opcional, depois do nacional, sem interrompê-lo
+<br>
+
+### 10.3. Fase 3 - índice regional (13-17): opcional, depois do nacional, sem interrompê-lo
 
 | Script | Função |
 |---|---|
@@ -647,7 +770,9 @@ e terminam com `merge_e_gravar(dados_novos, ARQUIVO_SAIDA)` e `encerrar_coleta(A
 | `16_regional_validacao.R` | Compara o Brasil espelho com o nacional e grava `regional_validacao.csv`; falha se os dois se afastarem |
 | `17_painel_regional.R` | Gera `docs/dados_regional.js` e `docs/iepb_regional.csv` |
 
-### Fase 4 - complementos (18-20): no fim, cada um por conta própria, sem interromper os índices
+<br>
+
+### 10.4. Fase 4 - complementos (18-20): no fim, cada um por conta própria, sem interromper os índices
 
 | Script | Função |
 |---|---|
@@ -657,11 +782,15 @@ e terminam com `merge_e_gravar(dados_novos, ARQUIVO_SAIDA)` e `encerrar_coleta(A
 
 O `18` e o `19` só rodam sobre uma edição nova do regional. Se um deles falhar, fica a edição anterior dele, com aviso, e os demais seguem.
 
-### O orquestrador - por que existe?
+<br>
+
+### 10.5. O orquestrador - por que existe?
 
 Automatiza um conjunto de regras que, sem ele, dependeriam inteiramente da memória de quem opera o pipeline. Por exemplo, na virada do ano os últimos meses do ano anterior ainda estão sendo publicados e precisam continuar sendo buscados; um cache só pode ser descartado depois que o novo chegou; rodar os 12 scripts na mesma sessão R quebraria por colisão de nomes de variável.
 
-#### Decisões de arquitetura
+<br>
+
+#### 10.5.1. Decisões de arquitetura
 
 - **Cada script roda como subprocesso `Rscript` isolado** (`system2()`), não via `source()` na mesma sessão, pois, praticamente, todo script reutiliza os mesmos nomes de variável (`DIR_CACHE`, `ARQUIVO_SAIDA`, `dados_raw`, etc.) que colidiriam se compartilhassem ambiente.
 - **Fase 1 (coleta) é não-bloqueante entre scripts**: uma falha em `04` não impede que `01-03, 05-07` continuem, porque são independentes entre si.
@@ -671,7 +800,9 @@ Automatiza um conjunto de regras que, sem ele, dependeriam inteiramente da memó
 - **Edições guardadas**: como o índice histórico é repadronizado a cada mês, valores passados mudam. Cada edição diferente fica em `data/edicoes/`.
 - **Separação YAML (configuração) / lógica (código)**: o usuário comum só edita `config/pipeline.yml`; a lógica interna vive em `R/orquestrador/00_orquestrador.R`, carregada num **ambiente oculto** (via `new.env()` + `source(..., local = ...)` + `attach()`) para não poluir visualmente o Global Environment do RStudio.
 
-#### Funções principais de `00_orquestrador.R`
+<br>
+
+#### 10.5.2. Funções principais de `00_orquestrador.R`
 
 - `filtrar_anos_validos(anos)`: descarta anos no futuro de qualquer lista de anos recebida (o mesmo resultado alimenta a separação do cache e a data de busca).
 - `atualizar_catalogos(dir_config)` (em `R/comum/catalogos.R`): procura links novos do BEPS e do INSS e atualiza os catálogos.
@@ -684,7 +815,9 @@ Automatiza um conjunto de regras que, sem ele, dependeriam inteiramente da memó
 - `mostrar_configuracao(cfg)`: imprime a configuração ativa no console antes de rodar, para conferência sem precisar abrir o YAML.
 - `executar_pipeline(cfg)`: orquestra as duas fases, na ordem correta.
 
-### Catálogos de links (BEPS e INSS)
+<br>
+
+### 10.6. Catálogos de links (BEPS e INSS)
 
 Os endereços desses arquivos variam muito, então o pipeline não tenta adivinhá-los: lê a lista publicada pela própria fonte (a API do portal de dados abertos do INSS e as páginas do BEPS) no início de cada coleta.
 
@@ -693,13 +826,17 @@ Os endereços desses arquivos variam muito, então o pipeline não tenta adivinh
 - Nenhuma linha é apagada. Se a fonte estiver fora do ar, vale o catálogo salvo.
 - O log e o relatório avisam sobre meses sem link, links repetidos e itens do INSS cujo título não bate com o arquivo.
 
-### Testes
+<br>
 
-`source("tests/rodar_testes.R")`. Rode depois de qualquer mudança no código ou em `config/`. O que eles conferem está em [Testes e verificações](#testes-e-verificações).
+### 10.7. Testes
+
+`source("tests/rodar_testes.R")`. Rode depois de qualquer mudança no código ou em `config/`. O que eles conferem está em [Testes e verificações](#13-testes-e-verificações).
+
+<br>
 
 ---
 
-## Configuração via `pipeline.yml`
+## 11. Configuração via `pipeline.yml`
 
 Único arquivo que um usuário comum precisa editar.
 
@@ -745,7 +882,9 @@ default:
   cobertura_minima: 0.7
 ```
 
-### O que é relido a cada execução
+<br>
+
+### 11.1. O que é relido a cada execução
 
 As fontes revisam dados já publicados, então cada execução relê os **últimos 12 meses** (`meses_revisar`), em qualquer época do ano. Nas internações do DataSUS, as revisões observadas quase desaparecem depois de 6 meses.
 
@@ -763,13 +902,17 @@ Para casos especiais:
 - **`anos_revisar`** (ex.: `[2019, 2020]`) refaz anos inteiros, mesmo com cache. Serve quando **não se confia** no que está guardado. Se a nova busca falhar, o cache anterior volta ao lugar.
 - **`~`** e **`[]`** significam "nenhum". Com os três desligados, é buscado o histórico completo de cada fonte.
 
-### Defasagem dos dados de saúde
+<br>
+
+### 11.2. Defasagem dos dados de saúde
 
 O SIH (internações) sai entre 2 e 3 meses depois; SINASC e SIM (nascimentos e óbitos), com um ano ou mais. Não é preciso ajustar o `pipeline.yml` para isso: o `04_saude.R` sempre busca os anos que ainda faltam e, quando o cache tem mais de 90 dias, baixa de novo os dois mais recentes, porque o DataSUS publica primeiro uma versão preliminar. Numa máquina sem cache, como a do GitHub, essa revisão é trimestral.
 
+<br>
+
 ---
 
-## Atualização mensal no GitHub
+## 12. Atualização mensal no GitHub
 
 Todo dia 23, por volta das 8h, o GitHub Actions executa `.github/workflows/atualizacao-mensal.yml`:
 
@@ -790,9 +933,11 @@ Para rodar fora da data: aba *Actions → Atualização mensal → Run workflow*
 
 **Antes de trabalhar no computador**, faça *Pull origin*, para receber o que a rotina publicou.
 
+<br>
+
 ---
 
-## Testes e verificações
+## 13. Testes e verificações
 
 São três tipos de checagem, que respondem a perguntas diferentes:
 
@@ -804,7 +949,9 @@ São três tipos de checagem, que respondem a perguntas diferentes:
 
 Passar nos testes automáticos prova que a conta sai como foi programada, e não que ela é uma boa medida. Isso cabe às verificações do método.
 
-### Testes automáticos
+<br>
+
+### 13.1. Testes automáticos
 
 `source("tests/rodar_testes.R")` roda 105 testes (28/12/2026), sem acessar a internet nem alterar os dados. Cada um tem um nome que diz o que confere, no próprio arquivo e na tela. Se algum falhar, a rotina mensal para antes da coleta.
 
@@ -824,11 +971,15 @@ Passar nos testes automáticos prova que a conta sai como foi programada, e não
 
 **O que eles não cobrem.** Como não acessam as fontes, não percebem se uma delas mudar de formato. Isso aparece durante a coleta, como falha ou série em atraso.
 
-### Conferência da edição
+<br>
 
-Os próprios scripts param se algo não fechar: meses faltando, P e R que não recompõem o índice, soma das regiões diferente do país. Depois, a edição nova é comparada com a publicada. O que bloqueia a publicação e o que só gera aviso está em [Atualização mensal no GitHub](#atualização-mensal-no-github). Se o problema for só no regional ou num complemento, fica a edição anterior dele, e o resto segue.
+### 13.2. Conferência da edição
 
-### Verificações do método
+Os próprios scripts param se algo não fechar: meses faltando, P e R que não recompõem o índice, soma das regiões diferente do país. Depois, a edição nova é comparada com a publicada. O que bloqueia a publicação e o que só gera aviso está em [Atualização mensal no GitHub](#12-atualização-mensal-no-github). Se o problema for só no regional ou num complemento, fica a edição anterior dele, e o resto segue.
+
+<br>
+
+### 13.3. Verificações do método
 
 Resultados da edição de 28/12/2026, com dados até 10/2026. Os desfavoráveis também estão aqui.
 
@@ -847,15 +998,17 @@ Resultados da edição de 28/12/2026, com dados até 10/2026. Os desfavoráveis 
 | **Contrastes: sem uma área por vez** | Nenhuma região troca de grupo | ✅ Nenhuma área sozinha decide o resultado |
 | **Contribuição: soma das regiões** | Fecha com o índice do país. O ajuste equivale a 6% do tamanho médio das contribuições | ✅ Mas valores de até 0,02 não sustentam conclusão |
 
-Os detalhes estão em [Validação externa](#validação-externa), [Brasil espelho](#validação-o-brasil-espelho), [Contrastes](#o-traço-até-onde-os-pesos-mudam-o-resultado) e [Contribuição](#o-ajuste).
+Os detalhes estão em [Validação externa](#5-validação-externa), [Brasil espelho](#65-validação-o-brasil-espelho), [Contrastes](#83-o-traço-até-onde-os-pesos-mudam-o-resultado) e [Contribuição](#73-o-ajuste).
 
 **Em resumo:** o resultado resiste à escolha dos pesos e às regras regionais, mas a **confirmação externa é fraca**. Só a janela móvel anda junto com o pessimismo do consumidor, e de forma moderada; o índice histórico não foi confirmado. Nenhuma das duas leituras serve para prever a atividade econômica.
 
+<br>
+
 ---
 
-## Executando o pipeline
+## 14. Executando o pipeline
 
-### Uso mensal (manutenção: CSVs já existem em `data/raw/`)
+### 14.1. Uso mensal (manutenção: CSVs já existem em `data/raw/`)
 
 Configure apenas os parâmetros abaixo do arquivo `config/pipeline.yml` para os valores indicados:
 
@@ -868,7 +1021,9 @@ anos_revisar: []
 
 Abra `R/rodar_pipeline.R` e execute. A configuração ativa é impressa no console antes de qualquer coisa rodar, para conferência.
 
-### Primeira execução (bootstrap: sem CSVs prévios)
+<br>
+
+### 14.2. Primeira execução (bootstrap: sem CSVs prévios)
 
 Altere apenas os parâmetros abaixo do arquivo `config/pipeline.yml` para os valores indicados:
 
@@ -885,7 +1040,9 @@ Alguns boletins antigos do BEPS têm nomes sem data, que não podem ser descober
 
 **Após o bootstrap, volte para a configuração de manutenção/uso mensal acima.** Deixar `meses_revisar: ~` permanentemente faz toda execução futura reprocessar décadas de histórico desnecessariamente — inofensivo para fontes com cache, mas desperdício real de rede para as que não têm (ex.: `01_credito.R`).
 
-### O que o console mostra, em ordem
+<br>
+
+### 14.3. O que o console mostra, em ordem
 
 1. Configuração ativa (via `mostrar_configuracao()`)
 2. `[CATALOGOS]`: links novos, alterados e meses sem link
@@ -894,24 +1051,30 @@ Alguns boletins antigos do BEPS têm nomes sem data, que não podem ser descober
 5. Um bloco por script (01 a 12), com horário de início e duração (em min.)
 6. `[PIPELINE COMPLETO]`: duração total e pasta do relatório e dos logs
 
+<br>
+
 ---
 
-## Reprodutibilidade: renv e dependências
+## 15. Reprodutibilidade: renv e dependências
 
-### Pacotes do CRAN
+### 15.1. Pacotes do CRAN
 
 ```
 archive, base64enc, config, data.table, dplyr, forecast, furrr, future, ggplot2, here, httr2, lubridate,
 patchwork, pdftools, purrr, rbcb, readr, readxl, rvest, scales, sidrar, tidyr, zoo
 ```
 
-### Pacotes do GitHub
+<br>
+
+### 15.2. Pacotes do GitHub
 
 - `read.dbc` (`danicat/read.dbc`): leitura dos arquivos `.dbc` do DataSUS em `04_saude.R`
 
 Isso exige um `GITHUB_PAT` válido no ambiente para instalar/atualizar. Se aparecer erro `HTTP 401 Bad credentials`, o token expirou ou foi revogado. Neste caso, é preciso gerar um novo em GitHub → Settings → Developer settings → Personal access tokens, e preferencialmente configurá-lo via `gitcreds::gitcreds_set()` em vez de deixá-lo solto em `GITHUB_PAT` no `.Renviron`.
 
-### Acesso por FTP
+<br>
+
+### 15.3. Acesso por FTP
 
 O CAGED só é distribuído por FTP (`ftp.mtps.gov.br`, porta 21), e algumas redes bloqueiam essa porta. Se o `05_trabalho.R` terminar como PARCIAL com "arquivo principal (CAGEDMOV) nao baixado", teste no PowerShell:
 
@@ -921,18 +1084,22 @@ Test-NetConnection ftp.mtps.gov.br -Port 21
 
 Se `TcpTestSucceeded` for `False`, tente outra rede. O DataSUS também usa FTP, mas apenas como reserva de um espelho por HTTPS.
 
-### Dependência externa de software
+<br>
+
+### 15.4. Dependência externa de software
 
 `05_trabalho.R` usa `archive::archive_extract()` como método primário para extrair `.7z` do CAGED, mas alguns meses falham nesse método por incompatibilidade pontual de compressão. Para estes casos, há um *fallback* para o binário externo `7za.exe`:
 
 - **Windows**: baixar `7za.exe` ([7-Zip Extra](https://www.7-zip.org/download.html)) e colocar em `tools/7za.exe`.
 - **Linux/Mac**: instalar via gerenciador de pacotes (`apt install p7zip-full` / `brew install p7zip`) e ajustar `CAMINHO_7ZA` em `05_trabalho.R` para o caminho do binário `7z` — o `.exe` do Windows não é portável para outros sistemas.
 
+<br>
+
 ---
 
-## Licenças, fontes e citação
+## 16. Licenças, fontes e citação
 
-### O que você pode fazer
+### 16.1. O que você pode fazer
 
 Copyright (C) 2026 Pier Francesco De Maria.
 
@@ -944,7 +1111,9 @@ Copyright (C) 2026 Pier Francesco De Maria.
 
 O resumo não substitui o texto das licenças. Elas cobrem o que foi produzido neste projeto; **os dados originais seguem os termos de cada fonte**.
 
-### De onde vêm os dados
+<br>
+
+### 16.2. De onde vêm os dados
 
 | Fonte | O que é usado | Condição de uso |
 |---|---|---|
@@ -967,7 +1136,7 @@ O resumo não substitui o texto das licenças. Elas cobrem o que foi produzido n
 | Assunto | Tabelas |
 |---|---|
 | INPC: aluguel e alimentos no domicílio | 653, 1100, 2951 e 7063 |
-| Informalidade | 2056 (PME, [com ajuste](#informalidade-até-102015-ajuste-da-pme-para-a-pnad-contínua)), 8513 e 8529 |
+| Informalidade | 2056 (PME, [com ajuste](#323-informalidade-até-102015-ajuste-da-pme-para-a-pnad-contínua)), 8513 e 8529 |
 | Subutilização | 6441 (país) e 4099 (por UF) |
 | Massa de rendimento | 5606, 6392 e 6474 |
 | Ocupados, por posição na ocupação | 4097 |
@@ -977,29 +1146,39 @@ O resumo não substitui o texto das licenças. Elas cobrem o que foi produzido n
 
 **DIEESE.** São usados o custo **total** da cesta, da [consulta pública](https://www.dieese.org.br/cesta/), e o [salário mínimo necessário](https://www.dieese.org.br/analisecestabasica/salarioMinimo.html). O repositório publica razões calculadas com eles, e não as séries originais, mas os valores podem ser recalculados a partir das razões e do salário mínimo: a média nacional, o salário necessário e, nas regiões com uma só capital na série (Belém, Fortaleza, Belo Horizonte e São Paulo), o custo da cesta nessas capitais. O site permite reproduzir seus textos com citação da fonte, mas não trata expressamente dos dados. **Eles não são licenciados por este projeto**: ao usá-los, cite o DIEESE e consulte os termos dele.
 
-### Catálogo das séries
+<br>
+
+### 16.3. Catálogo das séries
 
 [`data/catalogo.csv`](data/catalogo.csv) traz **uma linha por série de entrada**: arquivo, nome, descrição, área, abrangência, frequência, unidade, fonte, código ou tabela, primeiro e último período, licença, onde é usada e link. São 87 séries, em 22 arquivos.
 
 O período é preenchido pelos próprios dados a cada execução. O resto vem de `config/catalogo_series.csv`, mantido à mão. Se aparecer uma série sem cadastro, o `20_catalogo.R` para e avisa. Os resultados do índice não entram no catálogo: as colunas deles estão descritas neste README.
 
-### Como citar
+<br>
+
+### 16.4. Como citar
 
 > MARIA, Pier Francesco De. **IEPB**: Índice de Estresse Populacional Brasileiro. 2026. Disponível em: https://github.com/dpierf/IEPB. Acesso em: *dia mês ano*.
 
 No texto: (Maria, 2026). Os valores mudam um pouco a cada edição: **ao citar um número, informe a data dela**, que está no rodapé das páginas. O arquivo `CITATION.cff` traz os mesmos dados para programas de referência.
 
-### Sem garantia
+<br>
+
+### 16.5. Sem garantia
 
 Projeto independente, sem vínculo com as fontes citadas nem aval delas. Código e dados são oferecidos como estão, sem garantia de exatidão ou de atualização.
 
+<br>
+
 ---
 
-## Uso de Inteligência Artificial Generativa (GenAI)
+## 17. Uso de Inteligência Artificial Generativa (GenAI)
 
 Este projeto foi desenvolvido em colaboração extensiva com grandes modelos de linguagem (LLMs) da Anthropic. Esta seção declara quais foram usados, em que fases e para quê, e o que coube ao autor.
 
-### Normas seguidas
+<br>
+
+### 17.1. Normas seguidas
 
 | Norma | O que pede |
 |---|---|
@@ -1010,7 +1189,9 @@ Este projeto foi desenvolvido em colaboração extensiva com grandes modelos de 
 
 O autor é usuário da Plataforma Lattes e, por isso, está entre os agentes a que se aplica a Política de Integridade do CNPq (Portaria nº 2.664, art. 4º, II). O projeto é independente, sem financiamento de agência nem vínculo com programa de pós-graduação; as demais normas são adotadas como referência.
 
-### Declaração de uso
+<br>
+
+### 17.2. Declaração de uso
 
 **Claude Sonnet 4.6** (17/05/2026 a 30/06/2026)
 
@@ -1032,37 +1213,43 @@ O autor é usuário da Plataforma Lattes e, por isso, está entre os agentes a q
 
 | Fase | Finalidade |
 |---|---|
-| Revisão | Auditoria dos códigos, dados e resultados; correção dos erros listados no [histórico](#histórico-de-correções-e-melhorias); revisão de todas as referências bibliográficas |
+| Revisão | Auditoria dos códigos, dados e resultados; correção dos erros listados no [histórico](#18-histórico-de-correções-e-melhorias); revisão de todas as referências bibliográficas |
 | Concepção | Medição de alternativas metodológicas, com decisão do autor |
 | Coleta | Automação dos catálogos de links; inclusão das internações por Covid-19 e da subutilização; cálculo do ajuste da informalidade (PME) e regra das capitais fixas da cesta; catálogo das séries |
 | Análise | Funções comuns, cadastro de indicadores, testes automáticos e relatório de execução; índice regional, contrastes, difusão e contribuição das regiões |
 | Divulgação | Páginas de resultados e rotina mensal de atualização; levantamento dos termos de uso das fontes e comparação das licenças |
 | Redação | Revisão e ampliação deste ReadMe, com a seção de testes e verificações |
 
-### Participação e responsabilidade do autor
+<br>
+
+### 17.3. Participação e responsabilidade do autor
 
 - **Escolhas metodológicas.** As decisões foram do autor: áreas, indicadores, pesos, transformações, tratamento da pandemia, recortes regionais, trocas de indicadores, conteúdo e nome das páginas, licenças e forma de publicação. Parte das alternativas metodológicas foi proposta e medida pelos modelos de linguagem, e só foi implementada após avaliação, escrutínio e aprovação explícita do autor. As rejeitadas receberam um substituto, quando aplicável, ou uma justificativa da recusa; outras foram adiadas para a versão 2.
 - **Validação da primeira versão (até 14/07/2026).** Os códigos passaram por testagem e validação crítica do autor, a nível de linha.
-- **Validação da revisão (a partir de 22/12/2026).** O autor definiu as regras, revisou pessoalmente todos os códigos R (`00` a `20`), acompanhou os resultados e aprovou cada publicação. Os códigos também foram verificados por testes automáticos e pela comparação com os dados originais (ver [Testes e verificações](#testes-e-verificações)).
-- **Dados.** Os resultados usam dados públicos, das fontes listadas em [De onde vêm os dados](#de-onde-vêm-os-dados). Nenhum dado foi gerado por IA. Meses sem dado são estimados por métodos estatísticos, e a parcela estimada é informada em cada mês.
+- **Validação da revisão (a partir de 22/12/2026).** O autor definiu as regras, revisou pessoalmente todos os códigos R (`00` a `20`), acompanhou os resultados e aprovou cada publicação. Os códigos também foram verificados por testes automáticos e pela comparação com os dados originais (ver [Testes e verificações](#13-testes-e-verificações)).
+- **Dados.** Os resultados usam dados públicos, das fontes listadas em [De onde vêm os dados](#162-de-onde-vêm-os-dados). Nenhum dado foi gerado por IA. Meses sem dado são estimados por métodos estatísticos, e a parcela estimada é informada em cada mês.
 - **Referências.** As fontes foram localizadas com apoio de IA, e o autor conferiu todas, uma por uma. O autor responde por todas as citações.
 
 O autor mantém responsabilidade integral pela exatidão, integridade e originalidade deste trabalho, incluindo código, resultados e interpretações. As ferramentas de IA não são autoras.
 
+<br>
+
 ---
 
-## Histórico de correções e melhorias
+## 18. Histórico de correções e melhorias
 
-### Parte 1. Revisão da versão original: 22/12 a 24/12/2026
+### 18.1. Revisão da versão original: 22/12 a 24/12/2026
 
-**O que foi acrescentado**
+#### 18.1.1. O que foi acrescentado
 
 | Data | Incremento | Onde ler |
 |---|---|---|
-| 23/12 | Painel de resultados na internet | [Painel de resultados](#painel-de-resultados) |
-| 23/12 | Rotina mensal no GitHub, com conferência automática antes de publicar | [Atualização mensal no GitHub](#atualização-mensal-no-github) |
+| 23/12 | Painel de resultados na internet | [Painel de resultados](#1-painel-de-resultados) |
+| 23/12 | Rotina mensal no GitHub, com conferência automática antes de publicar | [Atualização mensal no GitHub](#12-atualização-mensal-no-github) |
 
-**Erros que alteravam o índice**
+<br>
+
+#### 18.1.2. Erros que alteravam o índice
 
 | Onde | Problema | Correção |
 |---|---|---|
@@ -1076,29 +1263,40 @@ O autor mantém responsabilidade integral pela exatidão, integridade e original
 | `06` | Entrada de distribuidoras parecia aumento de cortes e queda da inadimplência; meses finais incompletos pareciam queda; uma taxa de 991% passava sem filtro | Séries encadeadas; meses incompletos e taxas acima de 100% descartados |
 | `05` | Mês do CAGED podia ser gravado só com o arquivo complementar | Exige os dois arquivos |
 
+<br>
+
+#### 18.1.3. Outras mudanças
+
 **Mudanças de método, por decisão do autor**: média simples no lugar da PCA por área; P e R com os pesos oficiais; interpolação dos cortes de energia na pandemia e do valor do Bolsa Família durante o Auxílio Emergencial; suspensões e inadimplência de energia comparadas entre as mesmas distribuidoras.
 
 **Nomes corrigidos**: `consignado_inss_concessoes` passou a `consignado_inss_saldo` (a série é de saldo), e `cheques_sem_fundo_quantidade`, a `inadimplencia_desconto_cheques_pf` (é inadimplência em desconto de cheques). O ICC é da Fecomercio-SP, não da FGV.
 
 **Robustez da coleta**: `anos_revisar` ignorava caches com ano e mês juntos (`mei_202607.rds`); caches salvos durante o ano eram tratados como completos após a virada; o limite de tempo dos downloads não tinha efeito; conexões que caíam não eram refeitas; falhas de uma série não apareciam no resultado.
 
-### Parte 2. Incrementos ao IEPB: a partir de 27/12/2026
+<br>
 
-**O que foi acrescentado**
+### 18.2. Incrementos ao IEPB: a partir de 27/12/2026
+
+#### 18.2.1. O que foi acrescentado
 
 | Data | Incremento | Onde ler |
 |---|---|---|
-| 27/12 | Índice regional: nove regiões, com a validação pelo "Brasil espelho" e a página Regiões | [Índice regional](#índice-regional) |
-| 27/12 | O regional entra na rotina mensal, sem travar o nacional, e SCR e CAGED passam a ser baixados uma só vez | [Um download só](#um-download-só-para-os-dois-índices) |
-| 27/12 | Contrastes: cada região diante do Brasil e das demais, no mesmo mês, com mapa e a variação com outros pesos | [Contrastes entre as regiões](#contrastes-entre-as-regiões) |
-| 28/12 | Licenças, condições de uso de cada fonte e forma de citar | [Licenças, fontes e citação](#licenças-fontes-e-citação) |
-| 28/12 | Difusão, contribuição de cada região e catálogo das séries | [Difusão](#difusão-o-estresse-está-espalhado-ou-concentrado), [Contribuição](#contribuição-de-cada-região) e [Catálogo](#catálogo-das-séries) |
-| 28/12 | Seção que reúne os testes, as conferências e as verificações do método, inclusive as desfavoráveis | [Testes e verificações](#testes-e-verificações) |
-| 28/12 | Internações por Covid-19 somadas às evitáveis, e a subutilização da força de trabalho como 39º indicador. Em 10/2026, o histórico passa de 0,76 para 0,70 e a janela móvel, de 1,05 para 0,92, ambos em Elevado. Na leitura histórica, Amazônia, Sudeste Atlântico, Sul e São Paulo passam de Elevado para Normal | [Internações por Covid-19](#internações-por-covid-19) e [Subutilização](#subutilização-e-não-desemprego) |
-| 28/12 | Bibliografia ampliada com 20 referências sobre sensibilidade dos pesos, comparação entre regiões, revisões, dados abertos, difusão e contribuição | [Bibliografia sugerida](#bibliografia-sugerida) |
-| 28/12 | Declaração de uso de IA generativa refeita segundo as normas do CNPq e da Capes, com fase e finalidade por modelo | [Uso de GenAI](#uso-de-inteligência-artificial-generativa-genai) |
+| 27/12 | Índice regional: nove regiões, com a validação pelo "Brasil espelho" e a página Regiões | [Índice regional](#6-índice-regional) |
+| 27/12 | O regional entra na rotina mensal, sem travar o nacional, e SCR e CAGED passam a ser baixados uma só vez | [Um download só](#66-um-download-só-para-os-dois-índices) |
+| 27/12 | Contrastes: cada região diante do Brasil e das demais, no mesmo mês, com mapa e a variação com outros pesos | [Contrastes entre as regiões](#8-contrastes-entre-as-regiões) |
+| 28/12 | Licenças, condições de uso de cada fonte e forma de citar | [Licenças, fontes e citação](#16-licenças-fontes-e-citação) |
+| 28/12 | Difusão, contribuição de cada região e catálogo das séries | [Difusão](#64-difusão-o-estresse-está-espalhado-ou-concentrado), [Contribuição](#7-contribuição-de-cada-região) e [Catálogo](#163-catálogo-das-séries) |
+| 28/12 | Seção que reúne os testes, as conferências e as verificações do método, inclusive as desfavoráveis | [Testes e verificações](#13-testes-e-verificações) |
+| 28/12 | Internações por Covid-19 somadas às evitáveis, e a subutilização da força de trabalho como 39º indicador. Em 10/2026, o histórico passa de 0,76 para 0,70 e a janela móvel, de 1,05 para 0,92, ambos em Elevado. Na leitura histórica, Amazônia, Sudeste Atlântico, Sul e São Paulo passam de Elevado para Normal | [Internações por Covid-19](#321-internações-por-covid-19) e [Subutilização](#322-subutilização-e-não-desemprego) |
+| 28/12 | Bibliografia ampliada com 20 referências sobre sensibilidade dos pesos, comparação entre regiões, revisões, dados abertos, difusão e contribuição | [Bibliografia sugerida](#19-bibliografia-sugerida) |
+| 28/12 | Declaração de uso de IA generativa refeita segundo as normas do CNPq e da Capes, com fase e finalidade por modelo | [Uso de GenAI](#17-uso-de-inteligência-artificial-generativa-genai) |
+| 28/12 | Levantamento de índices parecidos e o que o IEPB acrescenta a eles | [O que o IEPB acrescenta](#34-o-que-o-iepb-acrescenta) |
+| 28/12 | Explicação de por que as notificações obrigatórias ficaram fora | [Notificações obrigatórias](#327-por-que-não-usar-as-notificações-obrigatórias) |
+| 28/12 | Seções deste ReadMe numeradas e mais separadas | - |
 
-**Correções feitas no caminho**
+<br>
+
+#### 18.2.2. Correções feitas no caminho
 
 | Onde | Problema | Correção |
 |---|---|---|
@@ -1107,18 +1305,22 @@ O autor mantém responsabilidade integral pela exatidão, integridade e original
 | `docs/index.html` | A manchete anunciava a faixa da janela móvel, mas a frase seguinte destacava a área com o valor do histórico | A frase mostra a área mais pressionada em cada leitura |
 | `10` | Uma falha momentânea na consulta ao Banco Central interrompia a rotina inteira, embora o ICC e o IBC-Br só sirvam para comparação | Novas tentativas; se a falha persistir, valem os comparadores da edição anterior, com aviso |
 | `09`/`11` | Mensagens e legendas citavam sempre 30 meses, mesmo que `janela_movel_meses` fosse outro | O texto segue o valor escolhido; o nome dos arquivos não muda |
-| `05` | O fator que leva a informalidade da PME ao nível da PNAD Contínua era uma estimativa (1,156) e não estava explicado aqui | Fator calculado no período em que as duas pesquisas coexistiram (1,148), com a conta e a margem [documentadas](#informalidade-até-102015-ajuste-da-pme-para-a-pnad-contínua). O índice histórico muda 0,02 no máximo (em 10/2026, de 0,70 para 0,71), e o de janela móvel, 0,04 |
-| `07` | A cesta nacional era a média das capitais com dado em cada mês, de 16 a 27. A entrada e a saída de dez delas (2016 a 2019 e 04/2025) pareciam variação de preço | [17 capitais fixas](#cesta-básica-17-capitais-fixas), as mesmas do índice regional. Em 10/2026, o histórico passa de 0,71 para 0,77 e a janela móvel, de 0,92 para 1,01, ambos ainda em Elevado; mudam de faixa 4 meses no histórico e 10 na janela móvel. A correlação da cesta com a do Brasil espelho sobe de 0,990 para 0,997 |
+| `05` | O fator que leva a informalidade da PME ao nível da PNAD Contínua era uma estimativa (1,156) e não estava explicado aqui | Fator calculado no período em que as duas pesquisas coexistiram (1,148), com a conta e a margem [documentadas](#323-informalidade-até-102015-ajuste-da-pme-para-a-pnad-contínua). O índice histórico muda 0,02 no máximo (em 10/2026, de 0,70 para 0,71), e o de janela móvel, 0,04 |
+| `07` | A cesta nacional era a média das capitais com dado em cada mês, de 16 a 27. A entrada e a saída de dez delas (2016 a 2019 e 04/2025) pareciam variação de preço | [17 capitais fixas](#324-cesta-básica-17-capitais-fixas), as mesmas do índice regional. Em 10/2026, o histórico passa de 0,71 para 0,77 e a janela móvel, de 0,92 para 1,01, ambos ainda em Elevado; mudam de faixa 4 meses no histórico e 10 na janela móvel. A correlação da cesta com a do Brasil espelho sobe de 0,990 para 0,997 |
 
 O arquivo de 03/2011 está corrompido no próprio site do Ministério do Trabalho. O mês foi incluído em `config/excecoes_dados.csv` e é interpolado; a verificação não repete avisos sobre meses listados ali.
 
+<br>
+
 ---
 
-## Bibliografia sugerida
+## 19. Bibliografia sugerida
 
 A lista abaixo contempla referências sugeridas para aprofundar os diversos temas deste projeto, desde a construção de um indicador composto até as técnicas estatísticas utilizadas e as escolhas de áreas para compor o indicador. Esta lista não é exaustiva, servindo como referências iniciais para estudo dos diversos sub-temas que compõem a constituição de um indicador composto de estresse conjuntural. As referências estão agrupadas por tema, e cada uma aparece uma vez, no tema em que mais ajuda.
 
-### Vulnerabilidade social e pobreza
+<br>
+
+### 19.1. Vulnerabilidade social e pobreza
 
 O conceito por trás do índice: o que é vulnerabilidade e como ela difere de pobreza.
 
@@ -1133,7 +1335,9 @@ O conceito por trás do índice: o que é vulnerabilidade e como ela difere de p
 - PIZARRO, R. La vulnerabilidad social y sus desafíos: una mirada desde América Latina. Santiago: CEPAL, División de Estadística y Proyecciones Económicas, 2001. (Serie Estudios Estadísticos y Prospectivos, n. 6). Disponível em: https://repositorio.cepal.org/handle/11362/4762
 - ROWNTREE, B. S. Poverty: a study of town life. London: Macmillan, 1901. Disponível em: https://archive.org/details/povertyastudyto02rowngoog
 
-### O "normal" que muda: adaptação e ponto de referência
+<br>
+
+### 19.2. O "normal" que muda: adaptação e ponto de referência
 
 Por que comparar com um "normal recente", e não só com a série inteira: a base da janela móvel.
 
@@ -1142,7 +1346,9 @@ Por que comparar com um "normal recente", e não só com a série inteira: a bas
 - KŐSZEGI, B.; RABIN, M. A model of reference-dependent preferences. The Quarterly Journal of Economics, v. 121, n. 4, p. 1133-1165, nov. 2006. DOI: https://doi.org/10.1093/qje/121.4.1133
 - PAULY, D. Anecdotes and the shifting baseline syndrome of fisheries. Trends in Ecology and Evolution, v. 10, n. 10, p. 430, 1995. DOI: https://doi.org/10.1016/S0169-5347(00)89171-5
 
-### Indicadores compostos: pesos, robustez e ordenação
+<br>
+
+### 19.3. Indicadores compostos: pesos, robustez e ordenação
 
 Como juntar indicadores, escolher pesos e testar o quanto eles mudam o resultado, inclusive ao ordenar regiões.
 
@@ -1155,7 +1361,9 @@ Como juntar indicadores, escolher pesos e testar o quanto eles mudam o resultado
 - SAISANA, M.; SALTELLI, A.; TARANTOLA, S. Uncertainty and sensitivity analysis techniques as tools for the quality assessment of composite indicators. Journal of the Royal Statistical Society: Series A, v. 168, n. 2, p. 307-323, 2005. DOI: https://doi.org/10.1111/j.1467-985X.2005.00350.x
 - SALTELLI, A. Composite indicators between analysis and advocacy. Social Indicators Research, v. 81, n. 1, p. 65-77, 2007. DOI: https://doi.org/10.1007/s11205-006-0024-9
 
-### Índices de estresse e de monitoramento
+<br>
+
+### 19.4. Índices de estresse e de monitoramento
 
 Índices parecidos em outras áreas (finanças, clima e atividade econômica). O SPI, usado para medir secas, inspirou as faixas de score.
 
@@ -1166,7 +1374,9 @@ Como juntar indicadores, escolher pesos e testar o quanto eles mudam o resultado
 - MCKEE, T. B.; DOESKEN, N. J.; KLEIST, J. The relationship of drought frequency and duration to time scales. In: CONFERENCE ON APPLIED CLIMATOLOGY, 8., 1993, Anaheim. Proceedings (...). Boston: American Meteorological Society, 1993. p. 179-184. Disponível em: https://www.droughtmanagement.info/literature/AMS_Relationship_Drought_Frequency_Duration_Time_Scales_1993.pdf
 - SVOBODA, M.; HAYES, M.; WOOD, D. Standardized Precipitation Index: user guide. Geneva: World Meteorological Organization, 2012. (WMO-No. 1090). Disponível em: https://digitalcommons.unl.edu/droughtfacpub/209/
 
-### Séries temporais e revisão de dados
+<br>
+
+### 19.5. Séries temporais e revisão de dados
 
 Projeção dos meses sem dado, valores fora do comum e revisão do que já foi publicado.
 
@@ -1176,7 +1386,9 @@ Projeção dos meses sem dado, valores fora do comum e revisão do que já foi p
 - HAMILTON, J. D. A new approach to the economic analysis of nonstationary time series and the business cycle. Econometrica, v. 57, n. 2, p. 357-384, 1989. DOI: https://doi.org/10.2307/1912559
 - HYNDMAN, R. J.; KHANDAKAR, Y. Automatic time series forecasting: the forecast package for R. Journal of Statistical Software, v. 27, n. 3, p. 1-22, 2008. DOI: https://doi.org/10.18637/jss.v027.i03
 
-### As áreas do índice
+<br>
+
+### 19.6. As áreas do índice
 
 Referências sobre as áreas do IEPB. A área de cada uma está no fim, entre parênteses.
 
@@ -1190,7 +1402,9 @@ Referências sobre as áreas do IEPB. A área de cada uma está no fim, entre pa
 - SOARES, F. V.; RIBAS, R. P.; OSÓRIO, R. G. Evaluating the impact of Brazil's Bolsa Família: cash transfer programs in comparative perspective. Latin American Research Review, v. 45, n. 2, p. 173-190, 2010. Disponível em: https://www.jstor.org/stable/27919200 (**Benefícios sociais**)
 - ULYSSEA, G. Firms, informality, and development: theory and evidence from Brazil. American Economic Review, v. 108, n. 8, p. 2015-2047, 2018. DOI: https://doi.org/10.1257/aer.20141745 (**Trabalho**)
 
-### Regiões e comparação entre territórios
+<br>
+
+### 19.7. Regiões e comparação entre territórios
 
 A divisão em nove regiões e os cuidados ao comparar territórios, na página Contrastes.
 
@@ -1202,7 +1416,9 @@ A divisão em nove regiões e os cuidados ao comparar territórios, na página C
 - SILVEIRA, M. L. Diferencias regionales en el territorio brasileño: perspectiva diacrónica y sincrónica. Scripta Nova, v. XI, n. 244, 2007. Disponível em: https://www.ub.edu/geocrit/sn/sn-244.htm
 - WENNBERG, J.; GITTELSOHN, A. Small area variations in health care delivery. Science, v. 182, n. 4117, p. 1102-1108, 1973. DOI: https://doi.org/10.1126/science.182.4117.1102
 
-### Difusão e contribuição
+<br>
+
+### 19.8. Difusão e contribuição
 
 Como medir se um movimento está espalhado e como dividir a mudança de um total entre as suas partes.
 
@@ -1211,7 +1427,9 @@ Como medir se um movimento está espalhado e como dividir a mudança de um total
 - OWYANG, M. T.; PIGER, J.; WALL, H. J. Business cycle phases in U.S. states. The Review of Economics and Statistics, v. 87, n. 4, p. 604-616, 2005. DOI: https://doi.org/10.1162/003465305775098198 (**Difusão**)
 - SHORROCKS, A. F. Inequality decomposition by factor components. Econometrica, v. 50, n. 1, p. 193-211, 1982. DOI: https://doi.org/10.2307/1912537 (**Contribuição**)
 
-### Dados abertos e citação
+<br>
+
+### 19.9. Dados abertos e citação
 
 Boas práticas para publicar dados e código de forma que possam ser reutilizados e citados.
 
