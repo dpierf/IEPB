@@ -234,7 +234,8 @@ data,area,serie,codigo_serie,valor
 2026-07-01,credito,cheque_especial_saldo,20573,44743
 2026-08-01,credito,cheque_especial_saldo,20573,45336
 2026-09-01,credito,cheque_especial_saldo,20573,46171
-2026-10-01,credito,cheque_especial_saldo,20573,46469
+2026-10-01,credito,cheque_especial_saldo,20573,46247
+2026-11-01,credito,cheque_especial_saldo,20573,46537
 2005-03-01,credito,comprometimento_renda_familias,29035,16.61
 2005-04-01,credito,comprometimento_renda_familias,29035,16.85
 2005-05-01,credito,comprometimento_renda_familias,29035,17.09
@@ -493,7 +494,8 @@ data,area,serie,codigo_serie,valor
 2026-06-01,credito,comprometimento_renda_familias,29035,26.44
 2026-07-01,credito,comprometimento_renda_familias,29035,26.53
 2026-08-01,credito,comprometimento_renda_familias,29035,26.62
-2026-09-01,credito,comprometimento_renda_familias,29035,26.64
+2026-09-01,credito,comprometimento_renda_familias,29035,26.62
+2026-10-01,credito,comprometimento_renda_familias,29035,26.52
 2011-03-01,credito,concessoes_pessoal_nao_consignado,20666,6198
 2011-04-01,credito,concessoes_pessoal_nao_consignado,20666,5871
 2011-05-01,credito,concessoes_pessoal_nao_consignado,20666,6663
@@ -679,9 +681,10 @@ data,area,serie,codigo_serie,valor
 2026-05-01,credito,concessoes_pessoal_nao_consignado,20666,20077
 2026-06-01,credito,concessoes_pessoal_nao_consignado,20666,20746
 2026-07-01,credito,concessoes_pessoal_nao_consignado,20666,22728
-2026-08-01,credito,concessoes_pessoal_nao_consignado,20666,23047
-2026-09-01,credito,concessoes_pessoal_nao_consignado,20666,23939
-2026-10-01,credito,concessoes_pessoal_nao_consignado,20666,23652
+2026-08-01,credito,concessoes_pessoal_nao_consignado,20666,23012
+2026-09-01,credito,concessoes_pessoal_nao_consignado,20666,23643
+2026-10-01,credito,concessoes_pessoal_nao_consignado,20666,23643
+2026-11-01,credito,concessoes_pessoal_nao_consignado,20666,23076
 2007-03-01,credito,consignado_inss_saldo,20578,19221
 2007-04-01,credito,consignado_inss_saldo,20578,19487
 2007-05-01,credito,consignado_inss_saldo,20578,20216
@@ -917,7 +920,8 @@ data,area,serie,codigo_serie,valor
 2026-07-01,credito,consignado_inss_saldo,20578,277052
 2026-08-01,credito,consignado_inss_saldo,20578,277789
 2026-09-01,credito,consignado_inss_saldo,20578,280892
-2026-10-01,credito,consignado_inss_saldo,20578,281827
+2026-10-01,credito,consignado_inss_saldo,20578,281792
+2026-11-01,credito,consignado_inss_saldo,20578,284102
 2011-03-01,credito,juros_cartao_rotativo,22022,267.99
 2011-04-01,credito,juros_cartao_rotativo,22022,277.13
 2011-05-01,credito,juros_cartao_rotativo,22022,279.03
@@ -1105,7 +1109,8 @@ data,area,serie,codigo_serie,valor
 2026-07-01,credito,juros_cartao_rotativo,22022,436.1
 2026-08-01,credito,juros_cartao_rotativo,22022,444.89
 2026-09-01,credito,juros_cartao_rotativo,22022,451.57
-2026-10-01,credito,juros_cartao_rotativo,22022,445.99
+2026-10-01,credito,juros_cartao_rotativo,22022,446
+2026-11-01,credito,juros_cartao_rotativo,22022,452.44
 2007-03-01,credito,rotativo_cartao_saldo,20587,11407
 2007-04-01,credito,rotativo_cartao_saldo,20587,11942
 2007-05-01,credito,rotativo_cartao_saldo,20587,11980
@@ -1340,5 +1345,6 @@ data,area,serie,codigo_serie,valor
 2026-06-01,credito,rotativo_cartao_saldo,20587,90505
 2026-07-01,credito,rotativo_cartao_saldo,20587,91691
 2026-08-01,credito,rotativo_cartao_saldo,20587,96190
-2026-09-01,credito,rotativo_cartao_saldo,20587,97758
-2026-10-01,credito,rotativo_cartao_saldo,20587,97511
+2026-09-01,credito,rotativo_cartao_saldo,20587,97864
+2026-10-01,credito,rotativo_cartao_saldo,20587,97638
+2026-11-01,credito,rotativo_cartao_saldo,20587,100997
