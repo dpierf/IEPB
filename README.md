@@ -889,55 +889,95 @@ O arquivo de 03/2011 está corrompido no próprio site do Ministério do Trabalh
 
 ## Bibliografia sugerida
 
-A lista abaixo contempla referências sugeridas para aprofundar os diversos temas deste projeto, desde a construção de um indicador composto até as técnicas estatísticas utilizadas e as escolhas de áreas para compor o indicador. Esta lista não é exaustiva, servindo como referências iniciais para estudo dos diversos sub-temas que compõem a constituição de um indicador composto de estresse conjuntural.
+A lista abaixo contempla referências sugeridas para aprofundar os diversos temas deste projeto, desde a construção de um indicador composto até as técnicas estatísticas utilizadas e as escolhas de áreas para compor o indicador. Esta lista não é exaustiva, servindo como referências iniciais para estudo dos diversos sub-temas que compõem a constituição de um indicador composto de estresse conjuntural. As referências estão agrupadas por tema, e cada uma aparece uma vez, no tema em que mais ajuda.
 
-- ALFRADIQUE, M. E. et al. Internações por condições sensíveis à atenção primária: a construção da lista brasileira como ferramenta para medir o desempenho do sistema de saúde (Projeto ICSAP - Brasil). Cadernos de Saúde Pública, v. 25, n. 6, p. 1337-1349, 2009. DOI: https://doi.org/10.1590/S0102-311X2009000600016
+### Vulnerabilidade social e pobreza
+
+O conceito por trás do índice: o que é vulnerabilidade e como ela difere de pobreza.
+
 - ALKIRE, S.; FOSTER, J. Counting and multidimensional poverty measurement. Journal of Public Economics, v. 95, n. 7-8, p. 476-487, 2011. DOI: https://doi.org/10.1016/j.jpubeco.2010.11.006
-- AZZONI, C. R. Economic growth and regional income inequality in Brazil. The Annals of Regional Science, v. 35, n. 1, p. 133-152, 2001. DOI: https://doi.org/10.1007/s001680000038
-- BILLIO, M.; GETMANSKY, M.; LO, A. W.; PELIZZON, L. Econometric measures of connectedness and systemic risk in the finance and insurance sectors. Journal of Financial Economics, v. 104, n. 3, p. 535-559, 2012. DOI: https://doi.org/10.1016/j.jfineco.2011.12.010
-- BOARDMAN, B. Fuel poverty: from cold homes to affordable warmth. London: Belhaven Press, 1991.
-- BOX, G. E. P.; JENKINS, G. M.; REINSEL, G. C.; LJUNG, G. M. Time series analysis: forecasting and control. 5. ed. Hoboken: Wiley, 2016.
-- BUSSO, G. Vulnerabilidad social: nociones e implicancias de políticas para Latinoamérica a inicios del siglo XXI. In: SEMINARIO INTERNACIONAL LAS DIFERENTES EXPRESIONES DE LA VULNERABILIDAD SOCIAL EN AMÉRICA LATINA Y EL CARIBE, 2001, Santiago de Chile. Anais (...). Santiago de Chile: CEPAL/CELADE, División de Población, 2001. Disponível em: http://www.derechoshumanos.unlp.edu.ar/assets/files/documentos/vulnerabilidad-social-nociones-e-implicancias-de-politicas-para-latinoamerica-a-inicios-del-siglo-xxi.pdf
-- CASE, A.; DEATON, A. Rising morbidity and mortality in midlife among white non-Hispanic Americans in the 21st century. Proceedings of the National Academy of Sciences, v. 112, n. 49, p. 15078-15083, 2015. DOI: https://doi.org/10.1073/pnas.1518393112
-- CHEN, C.; LIU, L.-M. Joint estimation of model parameters and outlier effects in time series. Journal of the American Statistical Association, v. 88, n. 421, p. 284-297, 1993. DOI: https://doi.org/10.1080/01621459.1993.10594321
-- CHETTY, R.; FRIEDMAN, J. N.; STEPNER, M.; OPPORTUNITY INSIGHTS TEAM. The economic impacts of COVID-19: evidence from a new public database built using private sector data. The Quarterly Journal of Economics, v. 139, n. 2, p. 829-889, 2024. DOI: https://doi.org/10.1093/qje/qjad048
-- CRETTAZ, E.; SUTER, C. The impact of adaptive preferences on subjective indicators: an analysis of poverty indicators. Social Indicators Research, v. 114, n. 1, p. 139-152, 2013. Disponível em: https://www.jstor.org/stable/24719530
-- CROCCO, M.; FARIA-SILVA, F.; PAULO-REZENDE, L.; RODRÍGUEZ-FUENTES, C. J. Banks and regional development: an empirical analysis on the determinants of credit availability in Brazilian regions. Regional Studies, v. 48, n. 5, p. 883-895, 2014. DOI: https://doi.org/10.1080/00343404.2012.697141
-- CROUSHORE, D.; STARK, T. A real-time data set for macroeconomists. Journal of Econometrics, v. 105, n. 1, p. 111-130, 2001. DOI: https://doi.org/10.1016/S0304-4076(01)00072-0
+- BUSSO, G. Vulnerabilidad social: nociones e implicancias de políticas para Latinoamérica a inicios del siglo XXI. In: SEMINARIO INTERNACIONAL LAS DIFERENTES EXPRESIONES DE LA VULNERABILIDAD SOCIAL EN AMÉRICA LATINA Y EL CARIBE, 2001, Santiago de Chile. Anais (...). Santiago de Chile: CEPAL/CELADE, División de Población, 2001. Disponível em: [Internet Archive (cópia de 07/10/2026)](https://web.archive.org/web/20261007154928/http://www.derechoshumanos.unlp.edu.ar/assets/files/documentos/vulnerabilidad-social-nociones-e-implicancias-de-politicas-para-latinoamerica-a-inicios-del-siglo-xxi.pdf)
 - CUTTER, S. L.; BORUFF, B. J.; SHIRLEY, W. L. Social vulnerability to environmental hazards. Social Science Quarterly, v. 84, n. 2, p. 242-261, 2003. DOI: https://doi.org/10.1111/1540-6237.8402002
+- KAZTMAN, R. (coord.). Activos y estructuras de oportunidades: estudios sobre las raíces de la vulnerabilidad social en Uruguay. Montevideo: CEPAL/PNUD, 1999. Disponível em: https://repositorio.cepal.org/server/api/core/bitstreams/7cb04f5a-220f-40de-89ee-114ccb1d4195/content
+- KAZTMAN, R. Notas sobre la medición de la vulnerabilidad social. Santiago: CEPAL, 2000. Disponível em: https://repositorio.cepal.org/server/api/core/bitstreams/d203624a-eb5f-440b-ab9f-86c5db0fafb7/content
+- KAZTMAN, R.; FILGUEIRA, C. Marco conceptual sobre activos, vulnerabilidad y estructuras de oportunidades. Montevideo: CEPAL, 1999. (LC/MVD/R.176/Rev.1). Disponível em: https://repositorio.cepal.org/handle/11362/28663
+- LUSTIG, N. Economic shocks, inequality and poverty: the need for safety nets. Washington, D.C.: Inter-American Development Bank, 1998. DOI: https://dx.doi.org/10.18235/0006886
+- MOSER, C. O. N. The asset vulnerability framework: reassessing urban poverty reduction strategies. World Development, v. 26, n. 1, p. 1-19, jan. 1998. DOI: https://doi.org/10.1016/S0305-750X(97)10015-8
+- PIZARRO, R. La vulnerabilidad social y sus desafíos: una mirada desde América Latina. Santiago: CEPAL, División de Estadística y Proyecciones Económicas, 2001. (Serie Estudios Estadísticos y Prospectivos, n. 6). Disponível em: https://repositorio.cepal.org/handle/11362/4762
+- ROWNTREE, B. S. Poverty: a study of town life. London: Macmillan, 1901. Disponível em: https://archive.org/details/povertyastudyto02rowngoog
+
+### O "normal" que muda: adaptação e ponto de referência
+
+Por que comparar com um "normal recente", e não só com a série inteira: a base da janela móvel.
+
+- CRETTAZ, E.; SUTER, C. The impact of adaptive preferences on subjective indicators: an analysis of poverty indicators. Social Indicators Research, v. 114, n. 1, p. 139-152, 2013. Disponível em: https://www.jstor.org/stable/24719530
+- ELSTER, J. Sour grapes: studies in the subversion of rationality. Cambridge: Cambridge University Press, 2016. DOI: https://doi.org/10.1017/CBO9781316494172
+- KŐSZEGI, B.; RABIN, M. A model of reference-dependent preferences. The Quarterly Journal of Economics, v. 121, n. 4, p. 1133-1165, nov. 2006. DOI: https://doi.org/10.1093/qje/121.4.1133
+- PAULY, D. Anecdotes and the shifting baseline syndrome of fisheries. Trends in Ecology and Evolution, v. 10, n. 10, p. 430, 1995. DOI: https://doi.org/10.1016/S0169-5347(00)89171-5
+
+### Indicadores compostos: pesos, robustez e ordenação
+
+Como juntar indicadores, escolher pesos e testar o quanto eles mudam o resultado, inclusive ao ordenar regiões.
+
 - DAWES, R. M. The robust beauty of improper linear models in decision making. American Psychologist, v. 34, n. 7, p. 571-582, 1979. DOI: https://doi.org/10.1037/0003-066X.34.7.571
-- DIEESE. Metodologia da Pesquisa Nacional da Cesta Básica de Alimentos: janeiro de 2016. São Paulo: DIEESE, 2016. Disponível em: https://www.dieese.org.br/metodologia/metodologiaCestaBasica2016.pdf
-- ELSTER, J. Sour grapes: studies in the subversion of rationality. Cambridge: Cambridge University Press, 2016
-- FOTHERINGHAM, A. S.; WONG, D. W. S. The modifiable areal unit problem in multivariate statistical analysis. Environment and Planning A, v. 23, n. 7, p. 1025-1044, 1991. DOI: https://doi.org/10.1068/a231025
 - GOLDSTEIN, H.; SPIEGELHALTER, D. J. League tables and their limitations: statistical issues in comparisons of institutional performance. Journal of the Royal Statistical Society: Series A, v. 159, n. 3, p. 385-443, 1996. DOI: https://doi.org/10.2307/2983325
 - GRECO, S.; ISHIZAKA, A.; TASIOU, M.; TORRISI, G. On the methodological framework of composite indices: a review of the issues of weighting, aggregation, and robustness. Social Indicators Research, v. 141, n. 1, p. 61-94, 2019. DOI: https://doi.org/10.1007/s11205-017-1832-9
-- HAKKIO, C. S.; KEETON, W. R. Financial stress: what is it, how can it be measured, and why does it matter? Federal Reserve Bank of Kansas City, Economic Review, v. 94, n. 2, p. 5-50, 2009. Disponível em: https://www.kansascityfed.org/documents/1392/2009-Financial%20Stress:%20What%20Is%20It,%20How%20Can%20It%20Be%20Measured,%20and%20Why%20Does%20It%20Matter%3F.pdf
-- HAMILTON, J. D. A new approach to the economic analysis of nonstationary time series and the business cycle. Econometrica, v. 57, n. 2, p. 357-384, 1989. DOI: https://doi.org/10.2307/1912559
-- HOLLÓ, D.; KREMER, M.; LO DUCA, M. CISS - a composite indicator of systemic stress in the financial system. Frankfurt: European Central Bank, 2012. (ECB Working Paper, n. 1426). Disponível em: https://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp1426.pdf
-- HYNDMAN, R. J.; KHANDAKAR, Y. Automatic time series forecasting: the forecast package for R. Journal of Statistical Software, v. 27, n. 3, p. 1-22, 2008. DOI: https://doi.org/10.18637/jss.v027.i03
-- JOLLIFFE, I. T. Principal component analysis. 2. ed. New York: Springer, 2002. (Springer Series in Statistics).
-- KAZTMAN, R. Notas sobre la medición de la vulnerabilidad social. Santiago: CEPAL, 2000. Disponível em: https://repositorio.cepal.org/server/api/core/bitstreams/d203624a-eb5f-440b-ab9f-86c5db0fafb7/content
-- KAZTMAN, R.; FILGUEIRA, C. Marco conceptual sobre activos, vulnerabilidad y estructura de oportunidades. In: KAZTMAN, R. (coord.). Activos y estructura de oportunidades: estudios sobre las raíces de la vulnerabilidad social en Uruguay. Montevideo: CEPAL/PNUD, 1999. Disponível em: https://repositorio.cepal.org/server/api/core/bitstreams/7cb04f5a-220f-40de-89ee-114ccb1d4195/content
-- KŐSZEGI, B.; RABIN, M. A model of reference-dependent preferences. The Quarterly Journal of Economics, v. 121, n. 4, p. 1133-1165, nov. 2006. DOI: https://doi.org/10.1093/qje/121.4.1133
-- LAGI, M.; BERTRAND, K. Z.; BAR-YAM, Y. The food crises and political instability in North Africa and the Middle East. arXiv:1108.2455, 2011. DOI: https://doi.org/10.48550/arXiv.1108.2455
-- LEMOS, M. B.; DINIZ, C. C.; GUERRA, L. P.; MORO, S. A nova configuração regional brasileira e sua geografia econômica. Estudos Econômicos, v. 33, n. 4, p. 665-700, 2003. DOI: https://doi.org/10.1590/S0101-41612003000400003
-- LUSARDI, A.; TUFANO, P.; SCHNEIDER, D. Financially fragile households: evidence and implications. Brookings Papers on Economic Activity, p. 83-134, 2011. Disponível em: https://www.nber.org/system/files/working_papers/w17072/w17072.pdf
-- LUSTIG, N. Economic shocks, inequality and poverty: the need for safety nets. Washington, D.C.: Inter-American Development Bank, 1998. DOI: https://dx.doi.org/10.18235/0006886
-- MCKEE, T. B.; DOESKEN, N. J.; KLEIST, J. The relationship of drought frequency and duration to time scales. In: CONFERENCE ON APPLIED CLIMATOLOGY, 8., 1993, Anaheim. Proceedings (...). Boston: American Meteorological Society, 1993. p. 179-184. Disponível em: https://www.droughtmanagement.info/literature/AMS_Relationship_Drought_Frequency_Duration_Time_Scales_1993.pdf
-- MOSER, C. O. N. The asset vulnerability framework: reassessing urban poverty reduction strategies. World Development, v. 26, n. 1, p. 1-19, jan. 1998. DOI: https://doi.org/10.1016/S0305-750X(97)10015-8
+- JOLLIFFE, I. T. Principal component analysis. 2. ed. New York: Springer, 2002. (Springer Series in Statistics). DOI: https://doi.org/10.1007/b98835
 - OECD/EUROPEAN UNION/EC-JRC. Handbook on constructing composite indicators: methodology and user guide. Paris: OECD Publishing, 2008. DOI: https://doi.org/10.1787/9789264043466-en
 - PARUOLO, P.; SAISANA, M.; SALTELLI, A. Ratings and rankings: voodoo or science? Journal of the Royal Statistical Society: Series A, v. 176, n. 3, p. 609-634, 2013. DOI: https://doi.org/10.1111/j.1467-985X.2012.01059.x
-- PAULY, D. Anecdotes and the shifting baseline syndrome of fisheries. Trends in Ecology and Evolution, v. 10, n. 10, p. 430, 1995. DOI: https://doi.org/10.1016/S0169-5347(00)89171-5
-- PIZARRO, R. La vulnerabilidad social y sus desafíos: una mirada desde América Latina. Santiago: CEPAL, División de Estadística y Proyecciones Económicas, 2001. (Serie Estudios Estadísticos y Prospectivos, n. 6). Disponível em: https://repositorio.cepal.org/handle/11362/4762
-- RAO, J. N. K.; MOLINA, I. Small area estimation. 2. ed. Hoboken: Wiley, 2015. DOI: https://doi.org/10.1002/9781118735855
-- ROWNTREE, B. S. Poverty: a study of town life. London: Macmillan, 1901.
-- RUHM, C. J. Are recessions good for your health? The Quarterly Journal of Economics, v. 115, n. 2, p. 617-650, 2000. DOI: https://doi.org/10.1162/003355300554872
 - SAISANA, M.; SALTELLI, A.; TARANTOLA, S. Uncertainty and sensitivity analysis techniques as tools for the quality assessment of composite indicators. Journal of the Royal Statistical Society: Series A, v. 168, n. 2, p. 307-323, 2005. DOI: https://doi.org/10.1111/j.1467-985X.2005.00350.x
 - SALTELLI, A. Composite indicators between analysis and advocacy. Social Indicators Research, v. 81, n. 1, p. 65-77, 2007. DOI: https://doi.org/10.1007/s11205-006-0024-9
-- SILVEIRA, M. L. Diferencias regionales en el territorio brasileño: perspectiva diacrónica y sincrónica. Scripta Nova, v. XI, n. 244, 2007. Disponível em: https://www.ub.edu/geocrit/sn/sn-244.htm
-- SMITH, A. M.; KATZ, D. S.; NIEMEYER, K. E.; FORCE11 SOFTWARE CITATION WORKING GROUP. Software citation principles. PeerJ Computer Science, v. 2, e86, 2016. DOI: https://doi.org/10.7717/peerj-cs.86
-- SOARES, F. V.; RIBAS, R. P.; OSÓRIO, R. G. Evaluating the impact of Brazil's Bolsa Família: cash transfer programs in comparative perspective. Latin American Research Review, v. 45, n. 2, p. 173-190, 2010. Disponível em: https://www.jstor.org/stable/27919200
+
+### Índices de estresse e de monitoramento
+
+Índices parecidos em outras áreas (finanças, clima e atividade econômica). O SPI, usado para medir secas, inspirou as faixas de score.
+
+- BILLIO, M.; GETMANSKY, M.; LO, A. W.; PELIZZON, L. Econometric measures of connectedness and systemic risk in the finance and insurance sectors. Journal of Financial Economics, v. 104, n. 3, p. 535-559, 2012. DOI: https://doi.org/10.1016/j.jfineco.2011.12.010
+- CHETTY, R.; FRIEDMAN, J. N.; STEPNER, M.; OPPORTUNITY INSIGHTS TEAM. The economic impacts of COVID-19: evidence from a new public database built using private sector data. The Quarterly Journal of Economics, v. 139, n. 2, p. 829-889, 2024. DOI: https://doi.org/10.1093/qje/qjad048
+- HAKKIO, C. S.; KEETON, W. R. Financial stress: what is it, how can it be measured, and why does it matter? Federal Reserve Bank of Kansas City, Economic Review, v. 94, n. 2, p. 5-50, 2009. Disponível em: https://www.kansascityfed.org/documents/1392/2009-Financial%20Stress:%20What%20Is%20It,%20How%20Can%20It%20Be%20Measured,%20and%20Why%20Does%20It%20Matter%3F.pdf
+- HOLLÓ, D.; KREMER, M.; LO DUCA, M. CISS - a composite indicator of systemic stress in the financial system. Frankfurt: European Central Bank, 2012. (ECB Working Paper, n. 1426). Disponível em: https://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp1426.pdf
+- MCKEE, T. B.; DOESKEN, N. J.; KLEIST, J. The relationship of drought frequency and duration to time scales. In: CONFERENCE ON APPLIED CLIMATOLOGY, 8., 1993, Anaheim. Proceedings (...). Boston: American Meteorological Society, 1993. p. 179-184. Disponível em: https://www.droughtmanagement.info/literature/AMS_Relationship_Drought_Frequency_Duration_Time_Scales_1993.pdf
 - SVOBODA, M.; HAYES, M.; WOOD, D. Standardized Precipitation Index: user guide. Geneva: World Meteorological Organization, 2012. (WMO-No. 1090). Disponível em: https://digitalcommons.unl.edu/droughtfacpub/209/
-- ULYSSEA, G. Firms, informality, and development: theory and evidence from Brazil. American Economic Review, v. 108, n. 8, p. 2015-2047, 2018. DOI: https://doi.org/10.1257/aer.20141745
+
+### Séries temporais e revisão de dados
+
+Projeção dos meses sem dado, valores fora do comum e revisão do que já foi publicado.
+
+- BOX, G. E. P.; JENKINS, G. M.; REINSEL, G. C.; LJUNG, G. M. Time series analysis: forecasting and control. 5. ed. Hoboken: Wiley, 2015.
+- CHEN, C.; LIU, L.-M. Joint estimation of model parameters and outlier effects in time series. Journal of the American Statistical Association, v. 88, n. 421, p. 284-297, 1993. DOI: https://doi.org/10.1080/01621459.1993.10594321
+- CROUSHORE, D.; STARK, T. A real-time data set for macroeconomists. Journal of Econometrics, v. 105, n. 1, p. 111-130, 2001. DOI: https://doi.org/10.1016/S0304-4076(01)00072-0
+- HAMILTON, J. D. A new approach to the economic analysis of nonstationary time series and the business cycle. Econometrica, v. 57, n. 2, p. 357-384, 1989. DOI: https://doi.org/10.2307/1912559
+- HYNDMAN, R. J.; KHANDAKAR, Y. Automatic time series forecasting: the forecast package for R. Journal of Statistical Software, v. 27, n. 3, p. 1-22, 2008. DOI: https://doi.org/10.18637/jss.v027.i03
+
+### As áreas do índice
+
+Referências sobre as áreas do IEPB. A área de cada uma está no fim, entre parênteses.
+
+- ALFRADIQUE, M. E. et al. Internações por condições sensíveis à atenção primária: a construção da lista brasileira como ferramenta para medir o desempenho do sistema de saúde (Projeto ICSAP - Brasil). Cadernos de Saúde Pública, v. 25, n. 6, p. 1337-1349, 2009. DOI: https://doi.org/10.1590/S0102-311X2009000600016 (**Saúde**)
+- BOARDMAN, B. Fuel poverty: from cold homes to affordable warmth. London: Belhaven Press, 1991. (**Energia**)
+- CASE, A.; DEATON, A. Rising morbidity and mortality in midlife among white non-Hispanic Americans in the 21st century. Proceedings of the National Academy of Sciences, v. 112, n. 49, p. 15078-15083, 2015. DOI: https://doi.org/10.1073/pnas.1518393112 (**Saúde**)
+- DIEESE. Metodologia da Pesquisa Nacional da Cesta Básica de Alimentos: janeiro de 2016. São Paulo: DIEESE, 2016. Disponível em: https://www.dieese.org.br/metodologia/metodologiaCestaBasica2016.pdf (**Custo de vida**)
+- LAGI, M.; BERTRAND, K. Z.; BAR-YAM, Y. The food crises and political instability in North Africa and the Middle East. arXiv:1108.2455, 2011. DOI: https://doi.org/10.48550/arXiv.1108.2455 (**Custo de vida**)
+- LUSARDI, A.; SCHNEIDER, D. J.; TUFANO, P. Financially fragile households: evidence and implications. Cambridge, MA: National Bureau of Economic Research, 2011. (NBER Working Paper, n. 17072). DOI: 10.3386/w17072. Disponível em: https://www.nber.org/papers/w17072 (**Crédito e inadimplência**)
+- RUHM, C. J. Are recessions good for your health? The Quarterly Journal of Economics, v. 115, n. 2, p. 617-650, 2000. DOI: https://doi.org/10.1162/003355300554872 (**Saúde**)
+- SOARES, F. V.; RIBAS, R. P.; OSÓRIO, R. G. Evaluating the impact of Brazil's Bolsa Família: cash transfer programs in comparative perspective. Latin American Research Review, v. 45, n. 2, p. 173-190, 2010. Disponível em: https://www.jstor.org/stable/27919200 (**Benefícios sociais**)
+- ULYSSEA, G. Firms, informality, and development: theory and evidence from Brazil. American Economic Review, v. 108, n. 8, p. 2015-2047, 2018. DOI: https://doi.org/10.1257/aer.20141745 (**Trabalho**)
+
+### Regiões e comparação entre territórios
+
+A divisão em nove regiões e os cuidados ao comparar territórios, na página Contrastes.
+
+- AZZONI, C. R. Economic growth and regional income inequality in Brazil. The Annals of Regional Science, v. 35, n. 1, p. 133-152, 2001. DOI: https://doi.org/10.1007/s001680000038
+- CROCCO, M.; FARIA-SILVA, F.; PAULO-REZENDE, L.; RODRÍGUEZ-FUENTES, C. J. Banks and regional development: an empirical analysis on the determinants of credit availability in Brazilian regions. Regional Studies, v. 48, n. 5, p. 883-895, 2014. DOI: https://doi.org/10.1080/00343404.2012.697141
+- FOTHERINGHAM, A. S.; WONG, D. W. S. The modifiable areal unit problem in multivariate statistical analysis. Environment and Planning A, v. 23, n. 7, p. 1025-1044, 1991. DOI: https://doi.org/10.1068/a231025
+- LEMOS, M. B.; DINIZ, C. C.; GUERRA, L. P.; MORO, S. A nova configuração regional brasileira e sua geografia econômica. Estudos Econômicos, v. 33, n. 4, p. 665-700, 2003. DOI: https://doi.org/10.1590/S0101-41612003000400003
+- RAO, J. N. K.; MOLINA, I. Small area estimation. 2. ed. Hoboken: Wiley, 2015. DOI: https://doi.org/10.1002/9781118735855
+- SILVEIRA, M. L. Diferencias regionales en el territorio brasileño: perspectiva diacrónica y sincrónica. Scripta Nova, v. XI, n. 244, 2007. Disponível em: https://www.ub.edu/geocrit/sn/sn-244.htm
 - WENNBERG, J.; GITTELSOHN, A. Small area variations in health care delivery. Science, v. 182, n. 4117, p. 1102-1108, 1973. DOI: https://doi.org/10.1126/science.182.4117.1102
+
+### Dados abertos e citação
+
+Boas práticas para publicar dados e código de forma que possam ser reutilizados e citados.
+
+- SMITH, A. M.; KATZ, D. S.; NIEMEYER, K. E.; FORCE11 SOFTWARE CITATION WORKING GROUP. Software citation principles. PeerJ Computer Science, v. 2, e86, 2016. DOI: https://doi.org/10.7717/peerj-cs.86
 - WILKINSON, M. D. et al. The FAIR Guiding Principles for scientific data management and stewardship. Scientific Data, v. 3, 160018, 2016. DOI: https://doi.org/10.1038/sdata.2016.18
