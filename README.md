@@ -105,10 +105,10 @@ Cada bloco é a média das suas áreas com os pesos oficiais. **IEPB-P** e **IEP
 
 Na janela móvel, cada **indicador** é comparado com os seus 30 meses mais recentes, e as notas viram a média de cada área e, depois, o índice. No fim, o **índice** é padronizado outra vez, sobre toda a sua série. É intencional:
 
-- **O motivo é a escala.** Uma média de muitas notas varia menos do que cada uma: antes desse passo, o desvio do índice é de 0,38, e a faixa seria "Normal" em 151 dos 186 meses calculados. Em 10/2026, por exemplo, 0,41 vira 1,07.
+- **O motivo é a escala.** Uma média de muitas notas varia menos do que cada uma: antes desse passo, o desvio do índice é de 0,38, e a faixa seria "Normal" em 151 dos 186 meses calculados. Na edição de 28/12/2026, por exemplo, o valor de 10/2026 passa de 0,40 para 1,05.
 - **O nível quase não muda**, porque a média antes do passo já é próxima de zero.
 - **A consequência**: a janela móvel também usa a série inteira, mas só para definir a escala. Por isso, um mês novo pode mudar um pouco os valores passados.
-- **A média publicada não é exatamente zero** (0,10 em 10/2026), porque a conta usa os meses desde 05/2011, e a série publicada começa em 08/2013.
+- **A média publicada não é exatamente zero** (0,10 na edição de 28/12/2026), porque a conta usa os meses desde 05/2011, e a série publicada começa em 08/2013.
 
 As notas das áreas não passam por esse segundo passo. O índice regional segue a mesma regra, com a série de cada região desde 12/2015.
 
