@@ -8,9 +8,9 @@ Este README documenta, com o máximo de detalhe possível, os detalhes metodoló
 
 ## Painel de resultados
 
-**[dpierf.github.io/IEPB](https://dpierf.github.io/IEPB/)**: situação do último mês, série desde 2013, blocos, áreas e download dos dados.
+**[Brasil](https://dpierf.github.io/IEPB/)**: situação do último mês, série desde 2013, blocos, áreas e download dos dados.
 
-**[Página das regiões](https://dpierf.github.io/IEPB/regional.html)**: o índice em nove regiões econômicas, desde 12/2015.
+**[Regiões](https://dpierf.github.io/IEPB/regional.html)**: o índice em nove regiões econômicas, desde 12/2015.
 
 **[Contrastes](https://dpierf.github.io/IEPB/contrastes.html)**: cada região diante do Brasil e das demais, no mesmo mês, com mapa.
 
@@ -101,6 +101,17 @@ Cada bloco é a média das suas áreas com os pesos oficiais. **IEPB-P** e **IEP
    Os pesos oficiais estão em `config/areas.csv`.
 4. **Robustez**: `cor(peso_igual, peso_arb)` é de 0,99 no índice histórico e 0,96 na janela móvel. Ou seja, o resultado depende pouco da escolha dos pesos.
 
+### Por que a janela móvel é padronizada duas vezes
+
+Na janela móvel, cada **indicador** é comparado com os seus 30 meses mais recentes, e as notas viram a média de cada área e, depois, o índice. No fim, o **índice** é padronizado outra vez, sobre toda a sua série. É intencional:
+
+- **O motivo é a escala.** Uma média de muitas notas varia menos do que cada uma: antes desse passo, o desvio do índice é de 0,38, e a faixa seria "Normal" em 151 dos 186 meses calculados. Em 10/2026, por exemplo, 0,41 vira 1,07.
+- **O nível quase não muda**, porque a média antes do passo já é próxima de zero.
+- **A consequência**: a janela móvel também usa a série inteira, mas só para definir a escala. Por isso, um mês novo pode mudar um pouco os valores passados.
+- **A média publicada não é exatamente zero** (0,10 em 10/2026), porque a conta usa os meses desde 05/2011, e a série publicada começa em 08/2013.
+
+As notas das áreas não passam por esse segundo passo. O índice regional segue a mesma regra, com a série de cada região desde 12/2015.
+
 ### Por que média simples, e não PCA, em cada área
 
 Até 12/2026, o score histórico de cada área era o primeiro componente de uma PCA. O método foi trocado porque a PCA escolhia, em algumas áreas, um sentido contrário ao teórico:
@@ -144,7 +155,7 @@ Os meses finais em que menos de 80% das distribuidoras já informaram ficam de f
 
 O z-score final (tanto o global quanto o de janela móvel) varia, na grande maioria dos meses, entre -2 e +2, o que tem baixo poder de comunicação para público amplo, se comparado a escalas como Gini (0 a ~1) ou MPI-LA (0 a 1). Para tal, foram adotadas duas estratégias de comunicação para ampliar a compreensão dos resultados obtidos.
 - Construção de **percentil empírico** (`ecdf()`, sem suposição de forma) em vez da CDF normal (`Φ(z)`), que assumiria unimodalidade
-- Elaboração de **faixas de score** a partir de cortes fixos em z, sendo inspirada no SPI (Standardized Precipitation Index)
+- Elaboração de **faixas de score** a partir de cortes fixos em z, sendo inspirada no SPI (*Standardized Precipitation Index*), o índice padronizado de precipitação de McKee, Doesken e Kleist (1993), recomendado pela Organização Meteorológica Mundial ([guia do SPI](https://digitalcommons.unl.edu/droughtfacpub/209/)). Os cortes daqui são próprios do IEPB
 
 | z-score | Faixa |
 |---|---|
@@ -230,7 +241,7 @@ Um índice de estresse deveria se mover **contra** a atividade econômica e **ju
 
 ## Índice regional
 
-O IEPB também é calculado para **nove regiões econômicas**, com as mesmas 7 áreas, 38 indicadores (quatro deles substituídos) e os mesmos pesos do nacional. Resultados em **[dpierf.github.io/IEPB/regional.html](https://dpierf.github.io/IEPB/regional.html)**.
+O IEPB também é calculado para **nove regiões econômicas**, com as mesmas 7 áreas, 38 indicadores (quatro deles substituídos) e os mesmos pesos do nacional. Resultados na página **[Regiões](https://dpierf.github.io/IEPB/regional.html)**.
 
 Cada região é comparada **com o próprio histórico**. Um valor alto quer dizer "acima do normal desta região", e não "pior que as outras". Por isso, as regiões não somam o índice nacional. Para compará-las entre si, ver [Contrastes entre as regiões](#contrastes-entre-as-regiões).
 
@@ -248,7 +259,7 @@ Cada região é comparada **com o próprio histórico**. Um valor alto quer dize
 | São Paulo | SP |
 | Sul | PR, RS, SC |
 
-A divisão é uma adaptação própria, com estados inteiros, e fica em `config/regioes.csv`. Inspira-se nas áreas de influência dos polos econômicos de Lemos et al. (2003) e, quanto ao Tocantins no Centro-Oeste, na regionalização de Santos e Silveira, como apresentada em Silveira (2007). No estudo original, as áreas de influência cortam estados: o Triângulo Mineiro e o Mato Grosso do Sul, por exemplo, ficam com São Paulo.
+A divisão é uma adaptação própria, com estados inteiros, e fica em `config/regioes.csv`. Inspira-se nas áreas de influência dos polos econômicos de [Lemos et al. (2003)](https://doi.org/10.1590/S0101-41612003000400003) e, quanto ao Tocantins no Centro-Oeste, na regionalização de Santos e Silveira, como apresentada em [Silveira (2007)](https://www.ub.edu/geocrit/sn/sn-244.htm). No estudo original, as áreas de influência cortam estados: o Triângulo Mineiro e o Mato Grosso do Sul, por exemplo, ficam com São Paulo.
 
 **Por que regiões, e não estados.** Em estados pequenos, há poucos casos por mês, e o ruído encobre o sinal. Num teste com os dados de saúde, a confiabilidade do score (1 = só sinal, 0 = só ruído de contagem) ia de 0,50 a 0,86 entre as UFs, mês a mês, e só 10 das 27 passavam de 0,7. Nas nove regiões, com a média de 3 meses, a menor é 0,82.
 
@@ -374,6 +385,8 @@ Entram 30 dos 38 indicadores, listados em `config/contrastes.csv`. Comparada con
 | Inadimplência de energia | Foi de 24% a 56% entre as regiões, na média de 12 meses até 10/2026, diferença que pode vir da forma de informar de cada distribuidora |
 
 O peso de quem sai se divide entre os que ficam na mesma área.
+
+**Dois casos no limite.** O crédito pessoal e o consignado de aposentados continuam, divididos pela renda, mas também podem refletir acesso a banco. Sem os dois, em 10/2026, a ordem das nove regiões seria a mesma, e só o Cerrado Central mudaria de grupo (de 0,18 para 0,11, "perto do Brasil"). Foram mantidos porque, sem eles, a área de crédito ficaria com dois indicadores.
 
 ### O traço preto: até onde os pesos mudam o resultado
 
@@ -721,7 +734,7 @@ Se `TcpTestSucceeded` for `False`, tente outra rede. O DataSUS também usa FTP, 
 
 `05_trabalho.R` usa `archive::archive_extract()` como método primário para extrair `.7z` do CAGED, mas alguns meses falham nesse método por incompatibilidade pontual de compressão. Para estes casos, há um *fallback* para o binário externo `7za.exe`:
 
-- **Windows**: baixar `7za.exe` (7-Zip Extra, [7-zip.org](https://www.7-zip.org/download.html)) e colocar em `tools/7za.exe`.
+- **Windows**: baixar `7za.exe` ([7-Zip Extra](https://www.7-zip.org/download.html)) e colocar em `tools/7za.exe`.
 - **Linux/Mac**: instalar via gerenciador de pacotes (`apt install p7zip-full` / `brew install p7zip`) e ajustar `CAMINHO_7ZA` em `05_trabalho.R` para o caminho do binário `7z` — o `.exe` do Windows não é portável para outros sistemas.
 
 ---
@@ -786,7 +799,7 @@ Projeto independente, sem vínculo com as fontes citadas nem aval delas. Código
 
 ## Uso de Inteligência Artificial Generativa (GenAI)
 
-Este projeto foi desenvolvido em colaboração extensiva com grandes modelos de linguagem (LLMs) da Anthropic ao longo de múltiplas sessões de trabalho: **Claude Sonnet 4.6** (17/05/2026 a 30/06/2026), **Claude Sonnet 5** (01/07/2026 a 14/07/2026) e **Claude Opus 5.6**, por meio do Claude Code (revisão de 22/12/2026). Esta seção documenta essa colaboração seguindo os princípios de divulgação adotados por órgãos como ICMJE, COPE e WAME: identificação da ferramenta e versão, descrição de como e em que extensão foi usada, e reafirmação de que a responsabilidade final pelo conteúdo é exclusivamente do autor. 
+Este projeto foi desenvolvido em colaboração extensiva com grandes modelos de linguagem (LLMs) da Anthropic ao longo de múltiplas sessões de trabalho: **Claude Sonnet 4.6** (17/05/2026 a 30/06/2026), **Claude Sonnet 5** (01/07/2026 a 14/07/2026) e **Claude Opus 5.6**, por meio do Claude Code (22/12/2026 a 28/12/2026). Esta seção documenta essa colaboração seguindo os princípios de divulgação adotados por órgãos como ICMJE, COPE e WAME: identificação da ferramenta e versão, descrição de como e em que extensão foi usada, e reafirmação de que a responsabilidade final pelo conteúdo é exclusivamente do autor. 
 
 As versões do LLM da Anthropic foram utilizadas conforme descrito a seguir:
 - **Claude Sonnet 4.6**:
@@ -804,23 +817,31 @@ As versões do LLM da Anthropic foram utilizadas conforme descrito a seguir:
   - Preparação (a partir de todo o histórico) deste ReadMe.
 - **Claude Opus 5.6**, por meio do Claude Code:
   - Auditoria dos códigos, dados e resultados;
-  - Correção dos erros listados no histórico de correções;
+  - Correção dos erros listados no [histórico](#histórico-de-correções-e-melhorias);
   - Reorganização em funções comuns, cadastro de indicadores e testes automáticos;
   - Automação dos catálogos de links e do relatório de execução;
   - Medição de alternativas metodológicas, com decisão do autor;
-  - Índice regional (27/12/2026): testes, códigos e página, com regiões, trocas de indicadores e forma de publicação decididas pelo autor;
-  - Contrastes entre as regiões (27/12/2026): cálculo, testes e página, com indicadores, pesos, nome e forma de publicação decididos pelo autor;
+  - Índice regional: testes, códigos e página, com regiões, trocas de indicadores e forma de publicação decididas pelo autor;
+  - Contrastes entre as regiões: cálculo, testes e página, com indicadores, pesos, nome e forma de publicação decididos pelo autor;
+  - Licenças: levantamento dos termos de uso de cada fonte e comparação das licenças possíveis, com escolha do autor;
   - Revisão deste ReadMe.
 
-O desenho de todos os códigos passou por etapas sequenciais de construção entre o autor e a GenAI. As versões desenvolvidas até 14/07/2026 passaram por testagem e validação crítica do autor, a nível de linha. Na revisão de 22/12/2026, o autor definiu as escolhas metodológicas e acompanhou os resultados; os códigos foram verificados por testes automáticos e pela comparação com os dados originais. Cada questão e crítica levou ao desenvolvimento das estratégias de construção do indicador final, bem como suas análises e interpretações visuais.
+O desenho de todos os códigos passou por etapas sequenciais de construção entre o autor e a GenAI. As versões desenvolvidas até 14/07/2026 passaram por testagem e validação crítica do autor, a nível de linha. Nas revisões a partir de 22/12/2026, o autor definiu as escolhas metodológicas e acompanhou os resultados; os códigos foram verificados por testes automáticos e pela comparação com os dados originais. Cada questão e crítica levou ao desenvolvimento das estratégias de construção do indicador final, bem como suas análises e interpretações visuais.
 
 O autor mantém responsabilidade integral pela exatidão, integridade e originalidade deste trabalho, incluindo todo o código, resultados e interpretações apresentados. Nenhum conteúdo gerado por IA foi utilizado como fonte primária de dado ou citação sem verificação independente por parte do autor. Conforme as diretrizes de publicação vigentes (ICMJE, COPE), a ferramenta de IA aqui descrita não é listada como autora deste produto.
 
 ---
 
-## Histórico de correções
+## Histórico de correções e melhorias
 
-### Revisão de 12/2026
+### Parte 1. Revisão da versão original: 22/12 a 24/12/2026
+
+**O que foi acrescentado**
+
+| Data | Incremento | Onde ler |
+|---|---|---|
+| 23/12 | Painel de resultados na internet | [Painel de resultados](#painel-de-resultados) |
+| 23/12 | Rotina mensal no GitHub, com conferência automática antes de publicar | [Atualização mensal no GitHub](#atualização-mensal-no-github) |
 
 **Erros que alteravam o índice**
 
@@ -835,9 +856,6 @@ O autor mantém responsabilidade integral pela exatidão, integridade e original
 | `03` | Links trocados no catálogo do BEPS em 2007-12, 2012-07 e 2013-07 | Links corrigidos; repetição passa a gerar aviso |
 | `06` | Entrada de distribuidoras parecia aumento de cortes e queda da inadimplência; meses finais incompletos pareciam queda; uma taxa de 991% passava sem filtro | Séries encadeadas; meses incompletos e taxas acima de 100% descartados |
 | `05` | Mês do CAGED podia ser gravado só com o arquivo complementar | Exige os dois arquivos |
-| `05` | Dez meses do CAGED ainda vinham de arquivos cortados (08/2008, 06 e 08/2009, 05, 06 e 12/2010, 05 e 08/2012, 03 e 09/2014), com 17% a 42% de demissões a menos: a verificação só acusava quedas acima de 40% nos dois totais e não olhava os meses já gravados | Baixados de novo e recontados em 27/12/2026. No índice histórico, a maior revisão foi em 08/2013 (de -0,44 para -0,95). A série inteira passa a ser conferida, com aviso no log e no pull request |
-
-O arquivo de 03/2011 está corrompido no próprio site do Ministério do Trabalho. O mês foi incluído em `config/excecoes_dados.csv` e é interpolado; a verificação não repete avisos sobre meses listados ali.
 
 **Mudanças de método, por decisão do autor**: média simples no lugar da PCA por área; P e R com os pesos oficiais; interpolação dos cortes de energia na pandemia e do valor do Bolsa Família durante o Auxílio Emergencial; suspensões e inadimplência de energia comparadas entre as mesmas distribuidoras.
 
@@ -845,13 +863,37 @@ O arquivo de 03/2011 está corrompido no próprio site do Ministério do Trabalh
 
 **Robustez da coleta**: `anos_revisar` ignorava caches com ano e mês juntos (`mei_202607.rds`); caches salvos durante o ano eram tratados como completos após a virada; o limite de tempo dos downloads não tinha efeito; conexões que caíam não eram refeitas; falhas de uma série não apareciam no resultado.
 
+### Parte 2. Incrementos ao IEPB: a partir de 27/12/2026
+
+**O que foi acrescentado**
+
+| Data | Incremento | Onde ler |
+|---|---|---|
+| 27/12 | Índice regional: nove regiões, com a validação pelo "Brasil espelho" e a página Regiões | [Índice regional](#índice-regional) |
+| 27/12 | O regional entra na rotina mensal, sem travar o nacional, e SCR e CAGED passam a ser baixados uma só vez | [Um download só](#um-download-só-para-os-dois-índices) |
+| 27/12 | Contrastes: cada região diante do Brasil e das demais, no mesmo mês, com mapa e a variação com outros pesos | [Contrastes entre as regiões](#contrastes-entre-as-regiões) |
+| 28/12 | Licenças, condições de uso de cada fonte e forma de citar | [Licenças, fontes e citação](#licenças-fontes-e-citação) |
+| 28/12 | Bibliografia ampliada com 16 referências sobre sensibilidade dos pesos, comparação entre regiões, revisões e dados abertos | [Bibliografia sugerida](#bibliografia-sugerida) |
+
+**Correções feitas no caminho**
+
+| Onde | Problema | Correção |
+|---|---|---|
+| `05` | Dez meses do CAGED ainda vinham de arquivos cortados (08/2008, 06 e 08/2009, 05, 06 e 12/2010, 05 e 08/2012, 03 e 09/2014), com 17% a 42% de demissões a menos: a verificação só acusava quedas acima de 40% nos dois totais e não olhava os meses já gravados | Baixados de novo e recontados em 27/12/2026. No índice histórico, a maior revisão foi em 08/2013 (de -0,44 para -0,95). A série inteira passa a ser conferida, com aviso no log e no pull request |
+| `14` | Desde 2018, o DF registra benefícios indeferidos em volume muito acima do que a população explicaria, provavelmente por registro centralizado, e isso entrava no Cerrado Central | O DF sai da soma dos indeferidos do Cerrado Central. O índice dessa região muda 0,04 em média e 0,17 no máximo |
+| `docs/index.html` | A manchete anunciava a faixa da janela móvel, mas a frase seguinte destacava a área com o valor do histórico | A frase mostra a área mais pressionada em cada leitura |
+
+O arquivo de 03/2011 está corrompido no próprio site do Ministério do Trabalho. O mês foi incluído em `config/excecoes_dados.csv` e é interpolado; a verificação não repete avisos sobre meses listados ali.
+
 ---
 
 ## Bibliografia sugerida
 
 A lista abaixo contempla referências sugeridas para aprofundar os diversos temas deste projeto, desde a construção de um indicador composto até as técnicas estatísticas utilizadas e as escolhas de áreas para compor o indicador. Esta lista não é exaustiva, servindo como referências iniciais para estudo dos diversos sub-temas que compõem a constituição de um indicador composto de estresse conjuntural.
 
+- ALFRADIQUE, M. E. et al. Internações por condições sensíveis à atenção primária: a construção da lista brasileira como ferramenta para medir o desempenho do sistema de saúde (Projeto ICSAP - Brasil). Cadernos de Saúde Pública, v. 25, n. 6, p. 1337-1349, 2009. DOI: https://doi.org/10.1590/S0102-311X2009000600016
 - ALKIRE, S.; FOSTER, J. Counting and multidimensional poverty measurement. Journal of Public Economics, v. 95, n. 7-8, p. 476-487, 2011. DOI: https://doi.org/10.1016/j.jpubeco.2010.11.006
+- AZZONI, C. R. Economic growth and regional income inequality in Brazil. The Annals of Regional Science, v. 35, n. 1, p. 133-152, 2001. DOI: https://doi.org/10.1007/s001680000038
 - BILLIO, M.; GETMANSKY, M.; LO, A. W.; PELIZZON, L. Econometric measures of connectedness and systemic risk in the finance and insurance sectors. Journal of Financial Economics, v. 104, n. 3, p. 535-559, 2012. DOI: https://doi.org/10.1016/j.jfineco.2011.12.010
 - BOARDMAN, B. Fuel poverty: from cold homes to affordable warmth. London: Belhaven Press, 1991.
 - BOX, G. E. P.; JENKINS, G. M.; REINSEL, G. C.; LJUNG, G. M. Time series analysis: forecasting and control. 5. ed. Hoboken: Wiley, 2016.
@@ -860,8 +902,15 @@ A lista abaixo contempla referências sugeridas para aprofundar os diversos tema
 - CHEN, C.; LIU, L.-M. Joint estimation of model parameters and outlier effects in time series. Journal of the American Statistical Association, v. 88, n. 421, p. 284-297, 1993. DOI: https://doi.org/10.1080/01621459.1993.10594321
 - CHETTY, R.; FRIEDMAN, J. N.; STEPNER, M.; OPPORTUNITY INSIGHTS TEAM. The economic impacts of COVID-19: evidence from a new public database built using private sector data. The Quarterly Journal of Economics, v. 139, n. 2, p. 829-889, 2024. DOI: https://doi.org/10.1093/qje/qjad048
 - CRETTAZ, E.; SUTER, C. The impact of adaptive preferences on subjective indicators: an analysis of poverty indicators. Social Indicators Research, v. 114, n. 1, p. 139-152, 2013. Disponível em: https://www.jstor.org/stable/24719530
+- CROCCO, M.; FARIA-SILVA, F.; PAULO-REZENDE, L.; RODRÍGUEZ-FUENTES, C. J. Banks and regional development: an empirical analysis on the determinants of credit availability in Brazilian regions. Regional Studies, v. 48, n. 5, p. 883-895, 2014. DOI: https://doi.org/10.1080/00343404.2012.697141
+- CROUSHORE, D.; STARK, T. A real-time data set for macroeconomists. Journal of Econometrics, v. 105, n. 1, p. 111-130, 2001. DOI: https://doi.org/10.1016/S0304-4076(01)00072-0
 - CUTTER, S. L.; BORUFF, B. J.; SHIRLEY, W. L. Social vulnerability to environmental hazards. Social Science Quarterly, v. 84, n. 2, p. 242-261, 2003. DOI: https://doi.org/10.1111/1540-6237.8402002
+- DAWES, R. M. The robust beauty of improper linear models in decision making. American Psychologist, v. 34, n. 7, p. 571-582, 1979. DOI: https://doi.org/10.1037/0003-066X.34.7.571
+- DIEESE. Metodologia da Pesquisa Nacional da Cesta Básica de Alimentos: janeiro de 2016. São Paulo: DIEESE, 2016. Disponível em: https://www.dieese.org.br/metodologia/metodologiaCestaBasica2016.pdf
 - ELSTER, J. Sour grapes: studies in the subversion of rationality. Cambridge: Cambridge University Press, 2016
+- FOTHERINGHAM, A. S.; WONG, D. W. S. The modifiable areal unit problem in multivariate statistical analysis. Environment and Planning A, v. 23, n. 7, p. 1025-1044, 1991. DOI: https://doi.org/10.1068/a231025
+- GOLDSTEIN, H.; SPIEGELHALTER, D. J. League tables and their limitations: statistical issues in comparisons of institutional performance. Journal of the Royal Statistical Society: Series A, v. 159, n. 3, p. 385-443, 1996. DOI: https://doi.org/10.2307/2983325
+- GRECO, S.; ISHIZAKA, A.; TASIOU, M.; TORRISI, G. On the methodological framework of composite indices: a review of the issues of weighting, aggregation, and robustness. Social Indicators Research, v. 141, n. 1, p. 61-94, 2019. DOI: https://doi.org/10.1007/s11205-017-1832-9
 - HAKKIO, C. S.; KEETON, W. R. Financial stress: what is it, how can it be measured, and why does it matter? Federal Reserve Bank of Kansas City, Economic Review, v. 94, n. 2, p. 5-50, 2009. Disponível em: https://www.kansascityfed.org/documents/1392/2009-Financial%20Stress:%20What%20Is%20It,%20How%20Can%20It%20Be%20Measured,%20and%20Why%20Does%20It%20Matter%3F.pdf
 - HAMILTON, J. D. A new approach to the economic analysis of nonstationary time series and the business cycle. Econometrica, v. 57, n. 2, p. 357-384, 1989. DOI: https://doi.org/10.2307/1912559
 - HOLLÓ, D.; KREMER, M.; LO DUCA, M. CISS - a composite indicator of systemic stress in the financial system. Frankfurt: European Central Bank, 2012. (ECB Working Paper, n. 1426). Disponível em: https://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp1426.pdf
@@ -877,11 +926,18 @@ A lista abaixo contempla referências sugeridas para aprofundar os diversos tema
 - MCKEE, T. B.; DOESKEN, N. J.; KLEIST, J. The relationship of drought frequency and duration to time scales. In: CONFERENCE ON APPLIED CLIMATOLOGY, 8., 1993, Anaheim. Proceedings (...). Boston: American Meteorological Society, 1993. p. 179-184. Disponível em: https://www.droughtmanagement.info/literature/AMS_Relationship_Drought_Frequency_Duration_Time_Scales_1993.pdf
 - MOSER, C. O. N. The asset vulnerability framework: reassessing urban poverty reduction strategies. World Development, v. 26, n. 1, p. 1-19, jan. 1998. DOI: https://doi.org/10.1016/S0305-750X(97)10015-8
 - OECD/EUROPEAN UNION/EC-JRC. Handbook on constructing composite indicators: methodology and user guide. Paris: OECD Publishing, 2008. DOI: https://doi.org/10.1787/9789264043466-en
+- PARUOLO, P.; SAISANA, M.; SALTELLI, A. Ratings and rankings: voodoo or science? Journal of the Royal Statistical Society: Series A, v. 176, n. 3, p. 609-634, 2013. DOI: https://doi.org/10.1111/j.1467-985X.2012.01059.x
 - PAULY, D. Anecdotes and the shifting baseline syndrome of fisheries. Trends in Ecology and Evolution, v. 10, n. 10, p. 430, 1995. DOI: https://doi.org/10.1016/S0169-5347(00)89171-5
 - PIZARRO, R. La vulnerabilidad social y sus desafíos: una mirada desde América Latina. Santiago: CEPAL, División de Estadística y Proyecciones Económicas, 2001. (Serie Estudios Estadísticos y Prospectivos, n. 6). Disponível em: https://repositorio.cepal.org/handle/11362/4762
+- RAO, J. N. K.; MOLINA, I. Small area estimation. 2. ed. Hoboken: Wiley, 2015. DOI: https://doi.org/10.1002/9781118735855
 - ROWNTREE, B. S. Poverty: a study of town life. London: Macmillan, 1901.
 - RUHM, C. J. Are recessions good for your health? The Quarterly Journal of Economics, v. 115, n. 2, p. 617-650, 2000. DOI: https://doi.org/10.1162/003355300554872
+- SAISANA, M.; SALTELLI, A.; TARANTOLA, S. Uncertainty and sensitivity analysis techniques as tools for the quality assessment of composite indicators. Journal of the Royal Statistical Society: Series A, v. 168, n. 2, p. 307-323, 2005. DOI: https://doi.org/10.1111/j.1467-985X.2005.00350.x
 - SALTELLI, A. Composite indicators between analysis and advocacy. Social Indicators Research, v. 81, n. 1, p. 65-77, 2007. DOI: https://doi.org/10.1007/s11205-006-0024-9
 - SILVEIRA, M. L. Diferencias regionales en el territorio brasileño: perspectiva diacrónica y sincrónica. Scripta Nova, v. XI, n. 244, 2007. Disponível em: https://www.ub.edu/geocrit/sn/sn-244.htm
+- SMITH, A. M.; KATZ, D. S.; NIEMEYER, K. E.; FORCE11 SOFTWARE CITATION WORKING GROUP. Software citation principles. PeerJ Computer Science, v. 2, e86, 2016. DOI: https://doi.org/10.7717/peerj-cs.86
 - SOARES, F. V.; RIBAS, R. P.; OSÓRIO, R. G. Evaluating the impact of Brazil's Bolsa Família: cash transfer programs in comparative perspective. Latin American Research Review, v. 45, n. 2, p. 173-190, 2010. Disponível em: https://www.jstor.org/stable/27919200
+- SVOBODA, M.; HAYES, M.; WOOD, D. Standardized Precipitation Index: user guide. Geneva: World Meteorological Organization, 2012. (WMO-No. 1090). Disponível em: https://digitalcommons.unl.edu/droughtfacpub/209/
 - ULYSSEA, G. Firms, informality, and development: theory and evidence from Brazil. American Economic Review, v. 108, n. 8, p. 2015-2047, 2018. DOI: https://doi.org/10.1257/aer.20141745
+- WENNBERG, J.; GITTELSOHN, A. Small area variations in health care delivery. Science, v. 182, n. 4117, p. 1102-1108, 1973. DOI: https://doi.org/10.1126/science.182.4117.1102
+- WILKINSON, M. D. et al. The FAIR Guiding Principles for scientific data management and stewardship. Scientific Data, v. 3, 160018, 2016. DOI: https://doi.org/10.1038/sdata.2016.18

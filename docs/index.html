@@ -87,7 +87,7 @@ try { const t = localStorage.getItem('iepb-tema'); if (t) document.documentEleme
       <li>A divisão entre Pressão de Custo e Risco Social é conceitual, não um resultado estatístico.</li>
       <li>O índice histórico não foi confirmado por comparadores externos. A janela móvel anda junto com o pessimismo do consumidor, com correlação moderada.</li>
     </ul>
-    <p><a href="https://github.com/dpierf/IEPB">Metodologia completa, código e histórico de correções no GitHub</a></p>
+    <p><a href="https://github.com/dpierf/IEPB">Metodologia completa, código e histórico de correções e melhorias no GitHub</a></p>
   </div>
 </main>
 
@@ -106,10 +106,12 @@ if (!D) { document.getElementById('manchete').textContent = 'Os dados não carre
 const estado = { inicio: 0, leitura: 'movel', mes: D.datas.length - 1 };
 const { N, U, $, el, MES, FAIXAS, AREAS, LEITURAS, PRELIMINAR, num, sinal, mesAno, curto, mostrarDica, esconderDica, linhas, legenda, controle } = criarPainel(D, estado);
 /* ---------- Textos do topo ---------- */
-const maior = Object.entries(D.historico.areas).map(([a, v]) => [a, v[U]]).sort((a, b) => b[1] - a[1])[0];
+// A manchete é a da janela móvel; a frase diz a área mais pressionada em cada leitura, sem misturar as duas
+const topo = k => Object.entries(D[k].areas).map(([a, v]) => [a, v[U]]).sort((a, b) => b[1] - a[1])[0];
+const [tm, th] = [topo('movel'), topo('historico')], area = t => `${AREAS[t[0]].toLowerCase()} (${num(t[1])})`;
 const [fh, fm] = [D.historico.faixa[U], D.movel.faixa[U]];
 $('manchete').textContent = `Estresse ${fm.toLowerCase()} em ${mesAno(D.datas[U])}`;
-$('resumo').textContent = (fh === fm ? `As duas leituras apontam para a mesma faixa.` : `Na comparação com toda a série, a faixa é ${fh.toLowerCase()}.`) + ` A área mais distante do normal é ${AREAS[maior[0]].toLowerCase()}, ${num(maior[1], 1)} desvios-padrão acima da sua média desde 2013.`;
+$('resumo').textContent = (fh === fm ? `As duas leituras apontam para a mesma faixa.` : `Na comparação com toda a série, a faixa é ${fh.toLowerCase()}.`) + (tm[0] === th[0] && tm[1] > 0 && th[1] > 0 ? ` A área mais acima do normal é a mesma nas duas: ${AREAS[tm[0]].toLowerCase()} (${num(tm[1])} diante dos últimos ${D.janela} meses e ${num(th[1])} diante de toda a série).` : (tm[1] > 0 ? ` Diante dos últimos ${D.janela} meses, a área mais acima do normal é ${area(tm)}; ` : ` Diante dos últimos ${D.janela} meses, nenhuma área está acima do normal; `) + (th[1] > 0 ? `diante de toda a série, é ${area(th)}.` : 'diante de toda a série, nenhuma está.'));
 if (D.estimado[U] >= PRELIMINAR) { $('aviso').hidden = false; $('aviso').textContent = `Resultado preliminar: ${num(D.estimado[U], 0)}% dos indicadores de ${mesAno(D.datas[U])} ainda são estimativas, porque as fontes não publicaram. O valor pode mudar nas próximas edições.`; }
 const quadro = (rot, valor, sub) => el('div', { className: 'cartao' }, el('div', { className: 'rot', textContent: rot }), el('div', { className: 'valor', textContent: valor }), el('div', { className: 'rot', textContent: sub }));
 const passado = k => `${num(D[k].indice[U])} no índice, ${sinal(D[k].indice[U] - D[k].indice[U - 1])} em relação ao mês anterior`;
