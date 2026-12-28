@@ -775,9 +775,9 @@ Amazônia,2025-09-01,saude,0.030656,0.056669
 Amazônia,2025-10-01,saude,0.021191,0.046654
 Amazônia,2025-11-01,saude,-0.001123,0.00263
 Amazônia,2025-12-01,saude,-0.005014,0.01035
-Amazônia,2026-01-01,saude,-0.003531,0.004517
-Amazônia,2026-02-01,saude,0.005307,0.024509
-Amazônia,2026-03-01,saude,0.010077,0.015582
+Amazônia,2026-01-01,saude,-0.00353,0.004518
+Amazônia,2026-02-01,saude,0.005307,0.02451
+Amazônia,2026-03-01,saude,0.010077,0.015583
 Amazônia,2026-04-01,saude,0.017318,0.025536
 Amazônia,2026-05-01,saude,0.01178,0.005471
 Amazônia,2026-06-01,saude,0.00202,-0.01051
@@ -1308,7 +1308,7 @@ Cerrado Central,2026-06-01,credito,0.03897,-0.022059
 Cerrado Central,2026-07-01,credito,0.035528,-0.024622
 Cerrado Central,2026-08-01,credito,0.035591,-0.014292
 Cerrado Central,2026-09-01,credito,0.036789,-0.010254
-Cerrado Central,2026-10-01,credito,0.036465,-0.00809
+Cerrado Central,2026-10-01,credito,0.036465,-0.008091
 Cerrado Central,2015-12-01,custo_vida,-0.018389,NA
 Cerrado Central,2016-01-01,custo_vida,-0.018686,NA
 Cerrado Central,2016-02-01,custo_vida,-0.015048,NA
@@ -1824,15 +1824,15 @@ Cerrado Central,2025-10-01,saude,-0.017776,-0.033319
 Cerrado Central,2025-11-01,saude,-0.017749,-0.032987
 Cerrado Central,2025-12-01,saude,-0.010723,-0.007813
 Cerrado Central,2026-01-01,saude,-0.001428,0.005373
-Cerrado Central,2026-02-01,saude,-0.007909,-0.014507
+Cerrado Central,2026-02-01,saude,-0.007908,-0.014506
 Cerrado Central,2026-03-01,saude,-0.003533,-0.003899
 Cerrado Central,2026-04-01,saude,-0.009805,-0.001885
 Cerrado Central,2026-05-01,saude,-0.011223,0.005264
 Cerrado Central,2026-06-01,saude,-0.005404,0.014573
-Cerrado Central,2026-07-01,saude,2.27e-4,0.013224
-Cerrado Central,2026-08-01,saude,8.15e-4,0.011887
+Cerrado Central,2026-07-01,saude,2.28e-4,0.013224
+Cerrado Central,2026-08-01,saude,8.15e-4,0.011886
 Cerrado Central,2026-09-01,saude,-0.006523,0.0018600000000000001
-Cerrado Central,2026-10-01,saude,-0.007117,0.010659
+Cerrado Central,2026-10-01,saude,-0.007116,0.01066
 Cerrado Central,2015-12-01,total,-0.095454,NA
 Cerrado Central,2016-01-01,total,-0.071401,NA
 Cerrado Central,2016-02-01,total,-0.046975,NA
@@ -1955,14 +1955,14 @@ Cerrado Central,2025-10-01,total,0.029555,0.050008
 Cerrado Central,2025-11-01,total,0.021287,0.035813
 Cerrado Central,2025-12-01,total,0.022926,0.034208
 Cerrado Central,2026-01-01,total,0.033588,0.033673
-Cerrado Central,2026-02-01,total,0.0255,-0.019113
-Cerrado Central,2026-03-01,total,0.027176,0.005034
+Cerrado Central,2026-02-01,total,0.0255,-0.019112
+Cerrado Central,2026-03-01,total,0.027177,0.005034
 Cerrado Central,2026-04-01,total,-0.002121,-0.024966
 Cerrado Central,2026-05-01,total,-0.012543,-0.027929
 Cerrado Central,2026-06-01,total,-0.003839,-0.018002
 Cerrado Central,2026-07-01,total,0.012039,-0.011167
 Cerrado Central,2026-08-01,total,0.035647,0.02034
-Cerrado Central,2026-09-01,total,0.038739,0.012147
+Cerrado Central,2026-09-01,total,0.038739,0.012148
 Cerrado Central,2026-10-01,total,0.04727,0.017716
 Cerrado Central,2015-12-01,trabalho_informalidade,-0.007996,NA
 Cerrado Central,2016-01-01,trabalho_informalidade,-0.010442,NA
@@ -2355,7 +2355,7 @@ Minas Gerais,2026-05-01,credito,0.007472,0.006244
 Minas Gerais,2026-06-01,credito,0.005712,0.003246
 Minas Gerais,2026-07-01,credito,0.00458,2.74e-4
 Minas Gerais,2026-08-01,credito,0.004792,-0.004561
-Minas Gerais,2026-09-01,credito,0.005587,-0.005128
+Minas Gerais,2026-09-01,credito,0.005586,-0.005128
 Minas Gerais,2026-10-01,credito,0.006141,-0.005232
 Minas Gerais,2015-12-01,custo_vida,-0.015452,NA
 Minas Gerais,2016-01-01,custo_vida,0.004278,NA
@@ -2618,7 +2618,7 @@ Minas Gerais,2026-06-01,energia_combustiveis,0.006419,0.004061
 Minas Gerais,2026-07-01,energia_combustiveis,0.004945,0.001563
 Minas Gerais,2026-08-01,energia_combustiveis,0.002685,-0.002962
 Minas Gerais,2026-09-01,energia_combustiveis,0.002842,-0.003364
-Minas Gerais,2026-10-01,energia_combustiveis,0.004367,-9.27e-4
+Minas Gerais,2026-10-01,energia_combustiveis,0.004367,-9.28e-4
 Minas Gerais,2015-12-01,inadimplencia,0.001987,NA
 Minas Gerais,2016-01-01,inadimplencia,0.008409,NA
 Minas Gerais,2016-02-01,inadimplencia,0.012042,NA
@@ -2871,16 +2871,16 @@ Minas Gerais,2025-09-01,saude,-0.026814,-0.028599
 Minas Gerais,2025-10-01,saude,-0.024119,-0.018232
 Minas Gerais,2025-11-01,saude,-0.031289,-0.024005
 Minas Gerais,2025-12-01,saude,-0.006109,0.027849
-Minas Gerais,2026-01-01,saude,8.5e-5,0.024496
-Minas Gerais,2026-02-01,saude,0.005363,0.021184
-Minas Gerais,2026-03-01,saude,-0.001333,0.004123
-Minas Gerais,2026-04-01,saude,-0.004881,0.014685
+Minas Gerais,2026-01-01,saude,8.2e-5,0.024493
+Minas Gerais,2026-02-01,saude,0.00536,0.021181
+Minas Gerais,2026-03-01,saude,-0.001336,0.004121
+Minas Gerais,2026-04-01,saude,-0.00488,0.014686
 Minas Gerais,2026-05-01,saude,-0.010503,0.005083
-Minas Gerais,2026-06-01,saude,-0.029401,-0.027442
-Minas Gerais,2026-07-01,saude,-0.023708,-0.018668
+Minas Gerais,2026-06-01,saude,-0.029401,-0.027441
+Minas Gerais,2026-07-01,saude,-0.023708,-0.018669
 Minas Gerais,2026-08-01,saude,-0.022919,-0.017546
-Minas Gerais,2026-09-01,saude,-0.005412,0.021403
-Minas Gerais,2026-10-01,saude,-0.025663,-0.001544
+Minas Gerais,2026-09-01,saude,-0.005412,0.021402
+Minas Gerais,2026-10-01,saude,-0.025666,-0.001547
 Minas Gerais,2015-12-01,total,-0.080525,NA
 Minas Gerais,2016-01-01,total,-0.041979,NA
 Minas Gerais,2016-02-01,total,0.016267,NA
@@ -3002,16 +3002,16 @@ Minas Gerais,2025-09-01,total,-0.053745,0.050455
 Minas Gerais,2025-10-01,total,-0.050843,0.052753
 Minas Gerais,2025-11-01,total,-0.063568,0.02733
 Minas Gerais,2025-12-01,total,-0.034359,0.078033
-Minas Gerais,2026-01-01,total,-0.020284,0.075407
-Minas Gerais,2026-02-01,total,-0.035498,0.042845
-Minas Gerais,2026-03-01,total,-0.038804,0.036412
-Minas Gerais,2026-04-01,total,-0.053993,0.049081
+Minas Gerais,2026-01-01,total,-0.020286,0.075404
+Minas Gerais,2026-02-01,total,-0.035501,0.042843
+Minas Gerais,2026-03-01,total,-0.038806,0.03641
+Minas Gerais,2026-04-01,total,-0.053992,0.049082
 Minas Gerais,2026-05-01,total,-0.020127,0.073375
-Minas Gerais,2026-06-01,total,-0.022374,0.031011
-Minas Gerais,2026-07-01,total,-0.029612,9.06e-4
+Minas Gerais,2026-06-01,total,-0.022373,0.031011
+Minas Gerais,2026-07-01,total,-0.029612,9.05e-4
 Minas Gerais,2026-08-01,total,-0.05809,-0.037746
-Minas Gerais,2026-09-01,total,-0.065219,-0.011474
-Minas Gerais,2026-10-01,total,-0.070266,-0.019423
+Minas Gerais,2026-09-01,total,-0.06522,-0.011475
+Minas Gerais,2026-10-01,total,-0.070269,-0.019426
 Minas Gerais,2015-12-01,trabalho_informalidade,0.005297,NA
 Minas Gerais,2016-01-01,trabalho_informalidade,7.61e-4,NA
 Minas Gerais,2016-02-01,trabalho_informalidade,-0.0031,NA
@@ -3919,16 +3919,16 @@ Nordeste Meridional,2025-09-01,saude,0.00758,0.024129
 Nordeste Meridional,2025-10-01,saude,-0.003918,0.001278
 Nordeste Meridional,2025-11-01,saude,0.005789,0.022561
 Nordeste Meridional,2025-12-01,saude,-9.4e-5,0.017312
-Nordeste Meridional,2026-01-01,saude,0.01229,0.050282
-Nordeste Meridional,2026-02-01,saude,0.002233,0.027164
-Nordeste Meridional,2026-03-01,saude,0.020807,0.055166
+Nordeste Meridional,2026-01-01,saude,0.01229,0.050283
+Nordeste Meridional,2026-02-01,saude,0.002234,0.027164
+Nordeste Meridional,2026-03-01,saude,0.020807,0.055167
 Nordeste Meridional,2026-04-01,saude,0.015964,0.044514
 Nordeste Meridional,2026-05-01,saude,0.005692,0.022967
 Nordeste Meridional,2026-06-01,saude,-0.007997,-0.015102
 Nordeste Meridional,2026-07-01,saude,-0.01143,-0.030552
 Nordeste Meridional,2026-08-01,saude,-0.015625,-0.041225
-Nordeste Meridional,2026-09-01,saude,-0.005189,-0.01277
-Nordeste Meridional,2026-10-01,saude,-8.96e-4,0.003022
+Nordeste Meridional,2026-09-01,saude,-0.005189,-0.012769
+Nordeste Meridional,2026-10-01,saude,-8.95e-4,0.003022
 Nordeste Meridional,2015-12-01,total,0.137859,NA
 Nordeste Meridional,2016-01-01,total,0.13606,NA
 Nordeste Meridional,2016-02-01,total,0.177786,NA
@@ -4452,7 +4452,7 @@ Nordeste Oriental,2026-06-01,credito,0.039818,0.009189
 Nordeste Oriental,2026-07-01,credito,0.039031,0.006373
 Nordeste Oriental,2026-08-01,credito,0.038909,0.003434
 Nordeste Oriental,2026-09-01,credito,0.040666,0.003033
-Nordeste Oriental,2026-10-01,credito,0.04199,0.00246
+Nordeste Oriental,2026-10-01,credito,0.041991,0.002461
 Nordeste Oriental,2015-12-01,custo_vida,0.007031,NA
 Nordeste Oriental,2016-01-01,custo_vida,0.018541,NA
 Nordeste Oriental,2016-02-01,custo_vida,0.014385,NA
@@ -4974,9 +4974,9 @@ Nordeste Oriental,2026-04-01,saude,-0.006234,0.017478
 Nordeste Oriental,2026-05-01,saude,-0.001378,0.04175
 Nordeste Oriental,2026-06-01,saude,-0.001151,0.034496
 Nordeste Oriental,2026-07-01,saude,-0.010851,0.003562
-Nordeste Oriental,2026-08-01,saude,-0.018204,-0.030414
-Nordeste Oriental,2026-09-01,saude,-0.010314,-0.014894
-Nordeste Oriental,2026-10-01,saude,-1.7e-4,0.003139
+Nordeste Oriental,2026-08-01,saude,-0.018204,-0.030413
+Nordeste Oriental,2026-09-01,saude,-0.010314,-0.014893
+Nordeste Oriental,2026-10-01,saude,-1.69e-4,0.003139
 Nordeste Oriental,2015-12-01,total,0.070003,NA
 Nordeste Oriental,2016-01-01,total,0.101346,NA
 Nordeste Oriental,2016-02-01,total,0.133831,NA
@@ -5107,7 +5107,7 @@ Nordeste Oriental,2026-06-01,total,0.128898,0.121025
 Nordeste Oriental,2026-07-01,total,0.110926,0.066966
 Nordeste Oriental,2026-08-01,total,0.07609,-0.014336
 Nordeste Oriental,2026-09-01,total,0.063408,-0.034053
-Nordeste Oriental,2026-10-01,total,0.102671,0.009605
+Nordeste Oriental,2026-10-01,total,0.102672,0.009606
 Nordeste Oriental,2015-12-01,trabalho_informalidade,0.092309,NA
 Nordeste Oriental,2016-01-01,trabalho_informalidade,0.095959,NA
 Nordeste Oriental,2016-02-01,trabalho_informalidade,0.109996,NA
@@ -6016,15 +6016,15 @@ Nordeste Setentrional,2025-10-01,saude,-0.049913,-0.068637
 Nordeste Setentrional,2025-11-01,saude,-0.040093,-0.05665
 Nordeste Setentrional,2025-12-01,saude,-0.019856,-0.016721
 Nordeste Setentrional,2026-01-01,saude,-0.013406,-0.006914
-Nordeste Setentrional,2026-02-01,saude,-0.007595,-0.011132
-Nordeste Setentrional,2026-03-01,saude,0.001713,-0.003842
+Nordeste Setentrional,2026-02-01,saude,-0.007594,-0.011132
+Nordeste Setentrional,2026-03-01,saude,0.001713,-0.003841
 Nordeste Setentrional,2026-04-01,saude,-0.01279,-0.020591
 Nordeste Setentrional,2026-05-01,saude,-0.021028,-0.015518
 Nordeste Setentrional,2026-06-01,saude,-0.024012,0.003173
 Nordeste Setentrional,2026-07-01,saude,-0.014817,0.015696
 Nordeste Setentrional,2026-08-01,saude,-0.005084,0.039613
-Nordeste Setentrional,2026-09-01,saude,0.008914,0.062344
-Nordeste Setentrional,2026-10-01,saude,-1.66e-4,0.049748
+Nordeste Setentrional,2026-09-01,saude,0.008915,0.062345
+Nordeste Setentrional,2026-10-01,saude,-1.65e-4,0.049748
 Nordeste Setentrional,2015-12-01,total,0.170473,NA
 Nordeste Setentrional,2016-01-01,total,0.165793,NA
 Nordeste Setentrional,2016-02-01,total,0.216174,NA
@@ -6146,16 +6146,16 @@ Nordeste Setentrional,2025-09-01,total,0.173026,0.016856
 Nordeste Setentrional,2025-10-01,total,0.169358,-0.002095
 Nordeste Setentrional,2025-11-01,total,0.171795,-0.018164
 Nordeste Setentrional,2025-12-01,total,0.166039,-0.016282
-Nordeste Setentrional,2026-01-01,total,0.149359,-0.026074
-Nordeste Setentrional,2026-02-01,total,0.144671,-0.070442
+Nordeste Setentrional,2026-01-01,total,0.149359,-0.026073
+Nordeste Setentrional,2026-02-01,total,0.144672,-0.070442
 Nordeste Setentrional,2026-03-01,total,0.173555,-0.039971
-Nordeste Setentrional,2026-04-01,total,0.182173,-0.037959
+Nordeste Setentrional,2026-04-01,total,0.182172,-0.037959
 Nordeste Setentrional,2026-05-01,total,0.181822,-0.009663
 Nordeste Setentrional,2026-06-01,total,0.186481,0.005118
 Nordeste Setentrional,2026-07-01,total,0.185745,-0.007834
 Nordeste Setentrional,2026-08-01,total,0.210397,0.033828
 Nordeste Setentrional,2026-09-01,total,0.213776,0.04075
-Nordeste Setentrional,2026-10-01,total,0.199407,0.030048
+Nordeste Setentrional,2026-10-01,total,0.199407,0.030049
 Nordeste Setentrional,2015-12-01,trabalho_informalidade,0.176939,NA
 Nordeste Setentrional,2016-01-01,trabalho_informalidade,0.17877,NA
 Nordeste Setentrional,2016-02-01,trabalho_informalidade,0.180226,NA
@@ -6810,7 +6810,7 @@ Sudeste Atlântico,2026-06-01,energia_combustiveis,0.009685,-0.010429
 Sudeste Atlântico,2026-07-01,energia_combustiveis,0.010075,-0.014261
 Sudeste Atlântico,2026-08-01,energia_combustiveis,0.011002,-0.01685
 Sudeste Atlântico,2026-09-01,energia_combustiveis,0.01871,-0.012953
-Sudeste Atlântico,2026-10-01,energia_combustiveis,0.028371,-0.001388
+Sudeste Atlântico,2026-10-01,energia_combustiveis,0.028371,-0.001389
 Sudeste Atlântico,2015-12-01,inadimplencia,0.050251,NA
 Sudeste Atlântico,2016-01-01,inadimplencia,0.055541,NA
 Sudeste Atlântico,2016-02-01,inadimplencia,0.05885,NA
@@ -7063,16 +7063,16 @@ Sudeste Atlântico,2025-09-01,saude,0.015316,0.003753
 Sudeste Atlântico,2025-10-01,saude,0.016551,0.008359
 Sudeste Atlântico,2025-11-01,saude,-0.001634,0.004195
 Sudeste Atlântico,2025-12-01,saude,0.00132,0.012549
-Sudeste Atlântico,2026-01-01,saude,-0.013846,-0.021913
+Sudeste Atlântico,2026-01-01,saude,-0.013845,-0.021913
 Sudeste Atlântico,2026-02-01,saude,4.4e-5,-0.004857
-Sudeste Atlântico,2026-03-01,saude,-0.015503,-0.029439
+Sudeste Atlântico,2026-03-01,saude,-0.015502,-0.029439
 Sudeste Atlântico,2026-04-01,saude,0.003174,0.01623
 Sudeste Atlântico,2026-05-01,saude,0.001574,0.014911
 Sudeste Atlântico,2026-06-01,saude,0.007156,0.015151
 Sudeste Atlântico,2026-07-01,saude,0.004132,0.001557
 Sudeste Atlântico,2026-08-01,saude,-0.006979,-0.023789
-Sudeste Atlântico,2026-09-01,saude,-0.010387,-0.025703
-Sudeste Atlântico,2026-10-01,saude,-0.014188,-0.030739
+Sudeste Atlântico,2026-09-01,saude,-0.010386,-0.025702
+Sudeste Atlântico,2026-10-01,saude,-0.014187,-0.030739
 Sudeste Atlântico,2015-12-01,total,-0.048527,NA
 Sudeste Atlântico,2016-01-01,total,-0.048301,NA
 Sudeste Atlântico,2016-02-01,total,-0.012855,NA
@@ -7194,16 +7194,16 @@ Sudeste Atlântico,2025-09-01,total,0.02389,0.047478
 Sudeste Atlântico,2025-10-01,total,0.020203,0.043205
 Sudeste Atlântico,2025-11-01,total,-0.025959,0.005544
 Sudeste Atlântico,2025-12-01,total,-0.035961,0.010994
-Sudeste Atlântico,2026-01-01,total,-0.059225,-0.032045
+Sudeste Atlântico,2026-01-01,total,-0.059224,-0.032045
 Sudeste Atlântico,2026-02-01,total,-0.051395,-0.043339
-Sudeste Atlântico,2026-03-01,total,-0.055648,-0.050258
+Sudeste Atlântico,2026-03-01,total,-0.055647,-0.050258
 Sudeste Atlântico,2026-04-01,total,-0.031863,0.009007
 Sudeste Atlântico,2026-05-01,total,-6.6e-4,0.051471
 Sudeste Atlântico,2026-06-01,total,0.015415,0.043299
 Sudeste Atlântico,2026-07-01,total,0.026861,0.022974
 Sudeste Atlântico,2026-08-01,total,0.014752,-0.010482
 Sudeste Atlântico,2026-09-01,total,0.021913,-0.001977
-Sudeste Atlântico,2026-10-01,total,0.024482,0.00428
+Sudeste Atlântico,2026-10-01,total,0.024483,0.00428
 Sudeste Atlântico,2015-12-01,trabalho_informalidade,-0.059283,NA
 Sudeste Atlântico,2016-01-01,trabalho_informalidade,-0.070043,NA
 Sudeste Atlântico,2016-02-01,trabalho_informalidade,-0.067986,NA
@@ -8111,15 +8111,15 @@ Sul,2025-09-01,saude,-0.020084,-0.052862
 Sul,2025-10-01,saude,-0.02305,-0.047884
 Sul,2025-11-01,saude,-0.004617,0.00625
 Sul,2025-12-01,saude,0.004527,0.024773
-Sul,2026-01-01,saude,0.026736,0.073255
-Sul,2026-02-01,saude,0.01457,0.054113
-Sul,2026-03-01,saude,0.017838,0.058345
-Sul,2026-04-01,saude,0.010271,0.058396000000000003
+Sul,2026-01-01,saude,0.026737,0.073255
+Sul,2026-02-01,saude,0.014571,0.054113
+Sul,2026-03-01,saude,0.017839,0.058346
+Sul,2026-04-01,saude,0.010271,0.058395
 Sul,2026-05-01,saude,0.00236,0.027002
-Sul,2026-06-01,saude,0.001728,0.027034
+Sul,2026-06-01,saude,0.001727,0.027034
 Sul,2026-07-01,saude,-0.009769,-6.3e-5
 Sul,2026-08-01,saude,-0.005599,0.02176
-Sul,2026-09-01,saude,-0.012719,0.007365
+Sul,2026-09-01,saude,-0.012719,0.007366
 Sul,2026-10-01,saude,0.004025,0.027075
 Sul,2015-12-01,total,-0.28522,NA
 Sul,2016-01-01,total,-0.185923,NA
@@ -8242,15 +8242,15 @@ Sul,2025-09-01,total,-0.201668,0.073637
 Sul,2025-10-01,total,-0.198509,0.086398
 Sul,2025-11-01,total,-0.184784,0.112522
 Sul,2025-12-01,total,-0.13945,0.150089
-Sul,2026-01-01,total,-0.136511,0.171201
-Sul,2026-02-01,total,-0.169875,0.128411
-Sul,2026-03-01,total,-0.185233,0.098629
+Sul,2026-01-01,total,-0.13651,0.171201
+Sul,2026-02-01,total,-0.169874,0.128412
+Sul,2026-03-01,total,-0.185232,0.098629
 Sul,2026-04-01,total,-0.181355,0.079148
 Sul,2026-05-01,total,-0.161268,0.049355
 Sul,2026-06-01,total,-0.148452,0.081996
 Sul,2026-07-01,total,-0.144088,0.067992
 Sul,2026-08-01,total,-0.119577,0.104682
-Sul,2026-09-01,total,-0.139375,0.062292
+Sul,2026-09-01,total,-0.139375,0.062293
 Sul,2026-10-01,total,-0.122364,0.076145
 Sul,2015-12-01,trabalho_informalidade,-0.106668,NA
 Sul,2016-01-01,trabalho_informalidade,-0.104379,NA
@@ -9159,15 +9159,15 @@ São Paulo,2025-09-01,saude,0.010678,-0.012649
 São Paulo,2025-10-01,saude,0.011594,0.002325
 São Paulo,2025-11-01,saude,0.003663,0.007809
 São Paulo,2025-12-01,saude,0.038261,0.060073
-São Paulo,2026-01-01,saude,0.022687,0.032786
-São Paulo,2026-02-01,saude,0.026362,0.043392
+São Paulo,2026-01-01,saude,0.022688,0.032787
+São Paulo,2026-02-01,saude,0.026363,0.043392
 São Paulo,2026-03-01,saude,0.004626,5.52e-4
-São Paulo,2026-04-01,saude,0.020279,0.049531
+São Paulo,2026-04-01,saude,0.020278,0.049531
 São Paulo,2026-05-01,saude,0.004587,-0.004477
-São Paulo,2026-06-01,saude,0.006672,0.002645
-São Paulo,2026-07-01,saude,-0.01331,-0.052682
+São Paulo,2026-06-01,saude,0.006671,0.002645
+São Paulo,2026-07-01,saude,-0.01331,-0.052681
 São Paulo,2026-08-01,saude,-8.15e-4,-0.025049
-São Paulo,2026-09-01,saude,0.009971,-7.06e-4
+São Paulo,2026-09-01,saude,0.009972,-7.06e-4
 São Paulo,2026-10-01,saude,0.013547,0.001953
 São Paulo,2015-12-01,total,-0.446842,NA
 São Paulo,2016-01-01,total,-0.378801,NA
@@ -9291,8 +9291,8 @@ São Paulo,2025-10-01,total,-0.080717,0.254509
 São Paulo,2025-11-01,total,-0.106236,0.210344
 São Paulo,2025-12-01,total,-0.064511,0.225632
 São Paulo,2026-01-01,total,-0.152584,0.082461
-São Paulo,2026-02-01,total,-0.167918,-0.012209
-São Paulo,2026-03-01,total,-0.213727,-0.027458
+São Paulo,2026-02-01,total,-0.167917,-0.012208
+São Paulo,2026-03-01,total,-0.213727,-0.027457
 São Paulo,2026-04-01,total,-0.186543,0.068802
 São Paulo,2026-05-01,total,-0.156756,0.090098
 São Paulo,2026-06-01,total,-0.154764,0.046028
