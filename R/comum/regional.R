@@ -21,7 +21,7 @@ SUBSTITUTOS <- c(
 )
 
 # O trimestre da PNAD já é uma média de três meses
-SERIES_TRIMESTRAIS <- c('pnad_taxa_informalidade', 'pnad_massa_rendimento_real')
+SERIES_TRIMESTRAIS <- c('pnad_taxa_informalidade', 'pnad_taxa_subutilizacao', 'pnad_massa_rendimento_real')
 
 
 # --- Regiões ------------------------------------------------------------------
@@ -115,6 +115,12 @@ contar_caged_uf <- function(local, saldo, tipo, codigo_sjc, data, regioes = carr
 mes_central <- function(trimestre) {
   as.Date(sprintf('%d-%02d-01', trimestre %/% 100L, (trimestre %% 100L) * 3L - 1L))
 }
+
+# Força de trabalho ampliada: ocupados, desocupados e força potencial (quem gostaria de trabalhar, mas
+# não procurou ou não estava disponível). É o denominador da subutilização. O IBGE publica por UF as
+# taxas; o tamanho sai de uma delas e dos ocupados.
+# potencial: desocupados e força potencial, em % da força ampliada (os demais são os ocupados)
+forca_ampliada <- function(ocupados, potencial) ocupados / (1 - potencial / 100)
 
 # Interpola valores trimestrais nos meses entre o primeiro e o último
 mensalizar <- function(d) {

@@ -27,7 +27,8 @@ espelho  <- read_csv(here('data', 'processed', 'regional_series.csv'), show_col_
 indicadores <- carregar_indicadores() |> filter(usar_pca == 'sim')
 oficial <- bind_rows(lapply(unique(indicadores$arquivo), function(a) read_csv(here('data', 'raw', a), show_col_types = FALSE)[, COLUNAS_RAW])) |>
   filter(serie %in% indicadores$serie, data >= as.Date('2012-01-01')) |>
-  transmute(unidade = 'oficial', serie, data, valor)
+  transmute(unidade = 'oficial', serie, data, valor) |>
+  somar_covid()   # como no 08
 
 future::plan(future::multisession, workers = 4)
 r <- calcular_regional(bind_rows(espelho, oficial), fim, JANELA)

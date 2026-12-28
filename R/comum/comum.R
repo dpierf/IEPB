@@ -60,6 +60,24 @@ codigos_sgs <- function(area_alvo, indicadores = carregar_indicadores()) {
 }
 
 
+# --- Internações por covid-19 --------------------------------------------------
+
+# Na emergência sanitária, os leitos do SUS ocupados pela covid derrubaram as demais internações, e a
+# queda parecia alívio. As internações por covid são somadas às evitáveis. O arquivo é fixo: 04/2020 a
+# 11/2022, por mês de processamento, como as demais internações (ver README).
+SERIE_COVID <- 'internacoes_causas_evitaveis'
+
+# d: serie, data, valor e, se for por estado, uf. Os outros indicadores não mudam
+somar_covid <- function(d, covid = readr::read_csv(here::here('data', 'raw', 'uf_covid.csv'), show_col_types = FALSE)) {
+  chave <- intersect(c('data', 'uf'), names(d))
+  total <- covid |> group_by(across(all_of(chave))) |> summarise(internacoes_covid = sum(internacoes_covid), .groups = 'drop')
+  d |>
+    left_join(total, by = chave) |>
+    mutate(valor = if_else(serie == SERIE_COVID, valor + coalesce(internacoes_covid, 0), valor)) |>
+    select(-internacoes_covid)
+}
+
+
 # --- Datas --------------------------------------------------------------------
 
 meses_entre <- function(inicio, fim) {

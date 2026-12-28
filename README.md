@@ -38,8 +38,8 @@ Cada uma das 7 áreas do índice é, na prática, um sinal de erosão de algum t
 1. **Crédito**: substituição de renda por endividamento ou crédito mais caro
 2. **Inadimplência**: esgotamento da capacidade de honrar dívidas de diversos tipos
 3. **Benefícios sociais**: acionamento da rede estatal porque os recursos próprios já não bastam
-4. **Saúde**: efeitos da tensão conjuntural sobre internações e óbitos evitáveis, desnutrição, álcool e causas externas
-5. **Trabalho/informalidade**: deterioração do vínculo formal de trabalho e suas proteções
+4. **Saúde**: efeitos da tensão conjuntural sobre internações (evitáveis e por covid-19) e óbitos evitáveis, desnutrição, álcool e causas externas
+5. **Trabalho/informalidade**: deterioração do vínculo formal de trabalho e suas proteções, e falta de trabalho suficiente
 6. **Energia**: dificuldade de manter serviços básicos, medida por inadimplência e cortes de energia e pelo preço do gás de cozinha
 7. **Custo de Vida**: erosão do poder de compra medida pelo custo de aluguel e cesta-básica
 
@@ -54,12 +54,37 @@ O cadastro completo das séries (fonte, código, transformação, polaridade e d
 | `credito` | cheque_especial_saldo, comprometimento_renda_familias, rotativo_cartao_saldo, concessoes_pessoal_nao_consignado, juros_cartao_rotativo, consignado_inss_saldo | 43,8% | 2005-03 |
 | `inadimplencia` | inadimplencia_total_pf, scr_inadimplencia_pf_ratio, scr_ativo_problematico_pf_ratio, inadimplencia_pessoal_nao_consignado_pf, inadimplencia_desconto_cheques_pf, inadimplencia_cheque_especial_pf, inadimplencia_cartao_rotativo_pf | 69,7% | 2011-03 |
 | `beneficios_sociais` | bpc_idosos, bpc_pcd, cadunico_familias_acima_meio_sm, auxilio_doenca_concedidos, bolsa_familia_familias, cadunico_familias_baixa_renda, bolsa_familia_valor, beneficios_indeferidos_contagem | 36,2% | 2006-01 |
-| `saude` | internacoes_desnutricao, internacoes_causas_evitaveis, internacoes_alcool, mortalidade_infantil_evitaveis, obitos_causas_externas, suicidio | 48,3% | 2008-01 |
-| `trabalho_informalidade` | caged_rotatividade_ratio, caged_demissao_sjc, pnad_massa_rendimento_real, pnad_taxa_informalidade | 31,5% | 2003-01 |
+| `saude` | internacoes_desnutricao, internacoes_causas_evitaveis, internacoes_alcool, mortalidade_infantil_evitaveis, obitos_causas_externas, suicidio | 35,1% | 2008-01 |
+| `trabalho_informalidade` | caged_rotatividade_ratio, caged_demissao_sjc, pnad_massa_rendimento_real, pnad_taxa_informalidade, pnad_taxa_subutilizacao | 38,8% | 2003-01 |
 | `energia_combustiveis` | energia_suspensoes, glp_p13_preco_medio, energia_inadimplencia_pct | 46,6% | 2005-05 |
 | `custo_vida` | sm_necessario_ratio, cesta_basica_sm_ratio, cesta_basica_desvio_sm, aluguel_residencial_var | 65,1% | 2003-01 |
 
 **Importante**: nem todos os indicadores de cada área estão disponíveis desde o início da cobertura temporal (por exemplo, o SCR contém dados públicos a partir de 2012-07). Para outras áreas, optou-se por iniciar a coleta de dados entre 2003 e 2008 (por exemplo, dados do DataSUS). Todos os indicadores existem a partir de 2012-08; como parte deles entra em variação anual, a série histórica do IEPB começa 12 meses depois, em **2013-08**.
+
+#### Internações por covid-19
+
+Durante a emergência sanitária, as internações evitáveis caíram, e o índice lia isso como **alívio**. A covid ocupava os leitos e afastava as pessoas dos hospitais. Por isso, as internações por covid no SUS são **somadas às evitáveis**, no mesmo indicador (`internacoes_causas_evitaveis`):
+
+| Comparado aos mesmos meses de 2019 | Só evitáveis | Evitáveis + covid |
+|---|---|---|
+| Maio a dezembro de 2020 | -32% | 0% |
+| Janeiro a julho de 2021 | -32% | +44% |
+| Agosto a dezembro de 2021 | -16% | +9% |
+| 2022 | -7% | -1% |
+
+- **Fonte**: [TabNet do DataSUS](http://tabnet.datasus.gov.br/cgi/deftohtm.exe?sih/cnv/qiuf.def), procedimento 0303010223 (tratamento de infecção pelo coronavírus), por UF. São 1,79 milhão de internações.
+- **Só a emergência sanitária**: todas ocorreram até 05/2022, mês em que ela terminou ([Portaria 913/2022](https://www.planalto.gov.br/CCIVIL_03/Portaria/PRT/Portaria-913-22-MS.htm)). A série vai de 04/2020 a 11/2022 porque conta o mês de processamento, como as demais internações. As de março de 2020 quase não aparecem nesse código.
+- **Arquivo fixo**: `data/raw/uf_covid.csv` não é atualizado. A soma é feita no cálculo, e os dados brutos guardam as internações evitáveis sem a covid.
+- **A covid não é uma causa evitável** na lista oficial (ICSAP). A soma existe para medir a pressão sobre os hospitais.
+- **E a rede privada?** O índice só usa internações do SUS. Para saber se isso distorce a covid, a série foi comparada com o [SIVEP-Gripe](https://dadosabertos.saude.gov.br/dataset/srag-2019-a-2026), que reúne hospitais públicos e privados. De 04/2020 a 04/2022, por mês de internação, a correlação é de 0,99 no país e de 0,93 a 1,00 nas nove regiões.
+
+#### Subutilização, e não desemprego
+
+A taxa de desemprego só conta quem procurou trabalho. A **subutilização** (IBGE) inclui também quem trabalha menos horas do que gostaria e quem desistiu de procurar, grupo que cresceu na pandemia: ela chegou a 30,7% em meados de 2020, a maior da série, e estava em 12,7% em 09/2026. As duas andam quase juntas (correlação de 0,97) e, nos testes, davam resultados muito parecidos no índice; por isso, só uma entra.
+
+#### Por que 2020 aparece baixo
+
+Mesmo com essas duas séries, a leitura histórica tem o seu **mínimo em 08/2020** (-1,67). De maio a dezembro de 2020, o que mais puxa para baixo é o **crédito**, com a queda no uso do cheque especial e do rotativo do cartão, seguido da **saúde**, porque as internações por álcool e desnutrição também caíram. O trabalho puxa para cima. O índice mede o que chega aos registros: medo, luto e isolamento não aparecem, e parte da queda reflete menos acesso aos serviços, e não menos estresse.
 
 #### Séries coletadas, mas fora do índice
 
@@ -105,7 +130,7 @@ Cada bloco é a média das suas áreas com os pesos oficiais. **IEPB-P** e **IEP
 
 Na janela móvel, cada **indicador** é comparado com os seus 30 meses mais recentes, e as notas viram a média de cada área e, depois, o índice. No fim, o **índice** é padronizado outra vez, sobre toda a sua série. É intencional:
 
-- **O motivo é a escala.** Uma média de muitas notas varia menos do que cada uma: antes desse passo, o desvio do índice é de 0,38, e a faixa seria "Normal" em 151 dos 186 meses calculados. Na edição de 28/12/2026, por exemplo, o valor de 10/2026 passa de 0,40 para 1,05.
+- **O motivo é a escala.** Uma média de muitas notas varia menos do que cada uma: antes desse passo, o desvio do índice é de 0,37, e a faixa seria "Normal" em 153 dos 186 meses calculados. Na edição de 28/12/2026, por exemplo, o valor de 10/2026 passa de 0,34 para 0,92.
 - **O nível quase não muda**, porque a média antes do passo já é próxima de zero.
 - **A consequência**: a janela móvel também usa a série inteira, mas só para definir a escala. Por isso, um mês novo pode mudar um pouco os valores passados.
 - **A média publicada não é exatamente zero** (0,10 na edição de 28/12/2026), porque a conta usa os meses desde 05/2011, e a série publicada começa em 08/2013.
@@ -117,8 +142,9 @@ As notas das áreas não passam por esse segundo passo. O índice regional segue
 Até 12/2026, o score histórico de cada área era o primeiro componente de uma PCA. O método foi trocado porque a PCA escolhia, em algumas áreas, um sentido contrário ao teórico:
 
 - **O caso da informalidade**: ela entrava com loading de -0,58, ou seja, mais informalidade *reduzia* o estresse.
-- **A causa**: os quatro indicadores de trabalho não andam juntos. O primeiro componente explica 31% da variância e o segundo, 30%, de modo que a direção escolhida é quase arbitrária. Quem desempata é a pandemia: em 04/2020 a razão entre desligamentos e admissões disparou, enquanto a informalidade caiu, provavelmente porque os informais perderam o trabalho primeiro.
-- **Tirar a informalidade não resolveria**: sem 2020 e 2021, o sinal dela se corrige, mas o das demissões se inverte.
+- **A causa**: os quatro indicadores de trabalho usados até então não andavam juntos. O primeiro componente explicava 31% da variância e o segundo, 30%, de modo que a direção escolhida era quase arbitrária. Quem desempatava era a pandemia: em 04/2020 a razão entre desligamentos e admissões disparou, enquanto a informalidade caiu, provavelmente porque os informais perderam o trabalho primeiro.
+- **Tirar a informalidade não resolveria**: sem 2020 e 2021, o sinal dela se corrigia, mas o das demissões se invertia.
+- **Com a subutilização**, incluída depois, o sinal da informalidade se corrige, mas o das demissões e o da rotatividade ficam invertidos. A PCA continua inadequada.
 
 A média simples respeita o sinal definido para cada indicador e iguala o método do índice histórico ao da janela móvel, que já a usava. A PCA continua sendo calculada como diagnóstico (`iepb_diagnostico_pca.csv` e `iepb_loadings_pca.csv`). Para voltar ao método anterior, use `metodo_area: pca` em `config/pipeline.yml`.
 
@@ -229,9 +255,9 @@ Um índice de estresse deveria se mover **contra** a atividade econômica e **ju
 
 | Comparador | Esperado | Histórico | Janela móvel |
 |---|---|---|---|
-| **IBC-Br**, nível (BCB, série 24363) | negativo | 0,32 | -0,17 |
-| **IBC-Br**, variação em 12 meses | negativo | 0,29 | -0,08 |
-| **ICC invertido** (Fecomercio-SP, BCB série 4393) | positivo | -0,14 | **0,33** |
+| **IBC-Br**, nível (BCB, série 24363) | negativo | 0,29 | -0,24 |
+| **IBC-Br**, variação em 12 meses | negativo | 0,38 | -0,10 |
+| **ICC invertido** (Fecomercio-SP, BCB série 4393) | positivo | -0,14 | **0,38** |
 
 - **Janela móvel**: tem os sinais esperados, embora as correlações sejam fracas a moderadas. É a versão mais indicada para leituras de conjuntura.
 - **Índice histórico**: os sinais são contrários ao esperado. Ele não deve ser apresentado como validado por esses comparadores; seu uso é comparar a magnitude do estresse entre períodos.
@@ -241,7 +267,7 @@ Um índice de estresse deveria se mover **contra** a atividade econômica e **ju
 
 ## Índice regional
 
-O IEPB também é calculado para **nove regiões econômicas**, com as mesmas 7 áreas, 38 indicadores (quatro deles substituídos) e os mesmos pesos do nacional. Resultados na página **[Regiões](https://dpierf.github.io/IEPB/regional.html)**.
+O IEPB também é calculado para **nove regiões econômicas**, com as mesmas 7 áreas, 39 indicadores (quatro deles substituídos) e os mesmos pesos do nacional. Resultados na página **[Regiões](https://dpierf.github.io/IEPB/regional.html)**.
 
 Cada região é comparada **com o próprio histórico**. Um valor alto quer dizer "acima do normal desta região", e não "pior que as outras". Por isso, as regiões não somam o índice nacional. Para compará-las entre si, ver [Contrastes entre as regiões](#contrastes-entre-as-regiões).
 
@@ -261,7 +287,7 @@ Cada região é comparada **com o próprio histórico**. Um valor alto quer dize
 
 A divisão é uma adaptação própria, com estados inteiros, e fica em `config/regioes.csv`. Inspira-se nas áreas de influência dos polos econômicos de [Lemos et al. (2003)](https://doi.org/10.1590/S0101-41612003000400003) e, quanto ao Tocantins no Centro-Oeste, na regionalização de Santos e Silveira, como apresentada em [Silveira (2007)](https://www.ub.edu/geocrit/sn/sn-244.htm). No estudo original, as áreas de influência cortam estados: o Triângulo Mineiro e o Mato Grosso do Sul, por exemplo, ficam com São Paulo.
 
-**Por que regiões, e não estados.** Em estados pequenos, há poucos casos por mês, e o ruído encobre o sinal. Num teste com os dados de saúde, a confiabilidade do score (1 = só sinal, 0 = só ruído de contagem) ia de 0,50 a 0,86 entre as UFs, mês a mês, e só 10 das 27 passavam de 0,7. Nas nove regiões, com a média de 3 meses, a menor é 0,82.
+**Por que regiões, e não estados.** Em estados pequenos, há poucos casos por mês, e o ruído encobre o sinal. Num teste com os dados de saúde, feito antes da soma da covid, a confiabilidade do score (1 = só sinal, 0 = só ruído de contagem) ia de 0,50 a 0,86 entre as UFs, mês a mês, e só 10 das 27 passavam de 0,7. Nas nove regiões, com a média de 3 meses, a menor é 0,82.
 
 **A divisão faz sentido nos dados?** Descontado o movimento nacional, as demissões de UFs da mesma região andam mais juntas do que em grupos sorteados (correlação média de 0,24 contra 0,06; p = 0,001) e mais do que nas cinco macrorregiões do IBGE (0,17). Há exceções: Rio de Janeiro com Espírito Santo e Bahia com Sergipe não andam juntos no emprego.
 
@@ -270,7 +296,7 @@ A divisão é uma adaptação própria, com estados inteiros, e fica em `config/
 | Tipo de dado | Regra |
 |---|---|
 | Contagens e valores (internações, óbitos, famílias, demissões) | Soma das UFs |
-| Razões e percentuais (inadimplência, rotatividade, informalidade) | Soma dos numeradores dividida pela soma dos denominadores |
+| Razões e percentuais (inadimplência, rotatividade, informalidade, subutilização) | Soma dos numeradores dividida pela soma dos denominadores |
 | Inadimplência de energia | Média das distribuidoras, ponderada pelos consumidores na região e encadeada entre as mesmas empresas |
 | Suspensões de energia | Soma encadeada; a distribuidora que atende duas regiões é repartida pelos consumidores |
 | Cesta, aluguel, alimentos e gás | Média das UFs, ponderada pela população |
@@ -278,7 +304,7 @@ A divisão é uma adaptação própria, com estados inteiros, e fica em `config/
 Nunca se usa a média simples das taxas das UFs. Depois disso, o método é o do nacional, com três diferenças:
 
 - **Média de 3 meses.** Cada série é a média dos três últimos meses, antes da variação anual e da padronização, para reduzir o ruído. O índice nacional não usa essa média e, por isso, oscila mais.
-- **PNAD trimestral.** Por UF, rendimento e informalidade só existem por trimestre. Cada trimestre vai para o seu mês central, e os meses entre dois trimestres são interpolados. Essas duas séries não passam pela média de 3 meses.
+- **PNAD trimestral.** Por UF, rendimento, informalidade e subutilização só existem por trimestre. Cada trimestre vai para o seu mês central, e os meses entre dois trimestres são interpolados. Essas três séries não passam pela média de 3 meses.
 - **Início em 12/2015.** A taxa de informalidade por UF começa no 4º trimestre de 2015. Antes disso, para os cálculos que olham para trás, ela é aproximada pela parcela de trabalhadores sem carteira, por conta própria e auxiliares familiares, ajustada ao primeiro ano com taxa oficial.
 
 As duas leituras são mantidas: **histórica** (toda a série da região) e **janela móvel** (os mesmos 30 meses do nacional).
@@ -304,7 +330,7 @@ As demais séries de crédito e inadimplência vêm do SCR, por UF e modalidade,
 
 A página [Regiões](https://dpierf.github.io/IEPB/regional.html) mostra, mês a mês, **quantas das nove regiões estão em cada faixa**, de muito baixo a crítico. A linha por cima é o Brasil espelho, com eixo próprio, fixo de -3 a 3. As faixas são as da própria região: a coluna diz quantas estão acima ou abaixo do normal **delas**.
 
-Na leitura histórica, o estresse alto é quase sempre de poucas regiões ou de todas. Em 131 meses (12/2015 a 10/2026), 0 ou 1 região estava em elevado ou crítico em 91; de 2 a 7, em 15; e 8 ou 9, em 25. As grandes ondas são nacionais, e os meses intermediários mostram um estresse que ainda não se espalhou ou que está recuando. A difusão acompanha o índice, mas não o antecipa.
+Na leitura histórica, o estresse alto é quase sempre de poucas regiões ou de todas. Em 131 meses (12/2015 a 10/2026), 0 ou 1 região estava em elevado ou crítico em 91; de 2 a 7, em 13; e 8 ou 9, em 27. As grandes ondas são nacionais, e os meses intermediários mostram um estresse que ainda não se espalhou ou que está recuando. A difusão acompanha o índice, mas não o antecipa.
 
 ### Validação: o "Brasil espelho"
 
@@ -337,7 +363,7 @@ Os scripts 13 a 17 rodam **depois** do índice nacional, quando `rodar_regional:
   - **Cerrado Central**: os indeferidos somam só GO, MS, MT e TO, em toda a série. O índice muda 0,04 em média e 0,17 no máximo. O Brasil espelho mantém o DF, porque o total do país não depende do local do registro.
   - **Outras regiões**: podem ter indeferidos a menos, e isso não é corrigido, porque qualquer divisão seria arbitrária. Em duas simulações, uma devolvendo os pedidos em proporção e outra mantendo a parte de cada região em 2016-2017, a diferença máxima foi de 0,03 e 0,13.
 - **Auxílio-doença no Distrito Federal em 2020**: de maio a dezembro de 2020, o DF registrou de 9% a 15% das concessões do país, contra cerca de 2% antes e depois. A série não foi alterada. Sem o DF, o índice do Cerrado Central mudaria até 0,20 em meados de 2020 e 0,03 em 10/2026.
-- **Rendimento e informalidade** vêm de amostra e oscilam mais nas regiões menores.
+- **Rendimento, informalidade e subutilização** vêm de amostra e oscilam mais nas regiões menores.
 - **Bolsa Família** quase não diferencia as regiões (correlação de 0,98 com o país), porque cada uma é comparada consigo mesma e as mudanças do programa são nacionais.
 - **Choques locais**: o score de saúde não reagiu às enchentes de 2024 no Rio Grande do Sul nem ao apagão de 2020 no Amapá.
 - Os consumidores de 12 distribuidoras extintas foram estimados em ordem de grandeza (`data/raw/uf_distribuidoras.csv`).
@@ -356,7 +382,7 @@ A seção "Quem puxou a mudança?", na página [Regiões](https://dpierf.github.
 
 Cada índice regional tem a sua própria régua: compara a região com o passado dela. Somados, eles não formam o índice do país. O que se pode dividir é **cada indicador**, antes de virar nota, porque o valor do país é a soma dos valores das regiões, cada uma com o seu peso.
 
-O país aqui é o **Brasil espelho**, calculado com as regras e os substitutos regionais. Ele acompanha o índice oficial, mas não é igual. Na variação em 12 meses, a correlação entre os dois é de 0,96 (o oficial com a mesma média de 3 meses); a diferença pode ser relevante em alguns meses, como 12/2020 (-0,20 no espelho e -0,49 no oficial).
+O país aqui é o **Brasil espelho**, calculado com as regras e os substitutos regionais. Ele acompanha o índice oficial, mas não é igual. Na variação em 12 meses, a correlação entre os dois é de 0,95 (o oficial com a mesma média de 3 meses); a diferença pode ser relevante em alguns meses. A maior é a de 09/2017 (-2,04 no espelho e -1,15 no oficial).
 
 ### O cálculo, passo a passo
 
@@ -364,7 +390,7 @@ O país aqui é o **Brasil espelho**, calculado com as regras e os substitutos r
 
 | Tipo de indicador | Peso da região |
 |---|---|
-| Taxas e razões (inadimplência, informalidade, comprometimento, rotatividade) | Parte dela no denominador: carteira de crédito, ocupados, massa de rendimento, admissões |
+| Taxas e razões (inadimplência, informalidade, subutilização, comprometimento, rotatividade) | Parte dela no denominador: carteira de crédito, ocupados, força de trabalho ampliada, massa de rendimento, admissões |
 | Contagens e valores em variação anual (demissões, benefícios, internações, óbitos, saldos) | Parte dela no total de 12 meses antes |
 | Preços (cesta, aluguel, alimentos) | População. No gás, população vezes o preço de 12 meses antes. Na cesta sobre a renda, população vezes a renda por ocupado |
 | Inadimplência de energia | Consumidores |
@@ -387,12 +413,12 @@ Nem todo indicador fecha com exatidão. Os de energia são encadeados, os meses 
 
 ### O traço: o esperado pelo tamanho
 
-Regiões maiores pesam mais. A população explica cerca de 87% das diferenças entre as contribuições. O traço em cada barra mostra quanto caberia à região se a variação do país fosse repartida só pela população: o que interessa é **passar do traço ou ficar aquém**.
+Regiões maiores pesam mais. A população explica cerca de 85% das diferenças entre as contribuições. O traço em cada barra mostra quanto caberia à região se a variação do país fosse repartida só pela população: o que interessa é **passar do traço ou ficar aquém**.
 
 ### O que levar em conta
 
 - A contribuição diz **onde a mudança apareceu**, e não o que a causou.
-- Valores de até **0,02** são do tamanho do ajuste e não sustentam conclusão. Em meses de variação pequena, como 10/2026 (+0,03 no total), isso vale para boa parte das regiões.
+- Valores de até **0,02** são do tamanho do ajuste e não sustentam conclusão. Em meses de variação pequena, como 10/2026 (+0,04 no total), isso vale para boa parte das regiões.
 - Só existe na leitura **histórica**. Na janela móvel, a régua muda a cada mês, e a divisão não seria comparável.
 - Os meses recentes são preliminares, como no índice.
 
@@ -409,7 +435,7 @@ A página **[Contrastes](https://dpierf.github.io/IEPB/contrastes.html)** mostra
 | Índice regional | A região está pior que o normal dela? | O próprio histórico |
 | Contrastes | A região está pior que as outras? | O Brasil, no mesmo mês |
 
-As respostas podem ser opostas. Em 10/2026, o Sul tinha o maior índice regional na leitura histórica e o menor contraste: estava acima do seu normal, mas ainda em situação melhor que as outras.
+As respostas podem ser opostas. Em 10/2026, o Sul tinha o maior índice regional na leitura histórica e o menor contraste: estava acima da sua própria média, mas ainda em situação melhor que as outras.
 
 ### Como é calculado
 
@@ -429,7 +455,7 @@ As respostas podem ser opostas. Em 10/2026, o Sul tinha o maior índice regional
 
 ### Os oito indicadores que ficam fora
 
-Entram 30 dos 38 indicadores, listados em `config/contrastes.csv`. Comparada consigo mesma, uma região quase não sofre com diferenças permanentes, como ter mais bancos ou mais hospitais. Comparada com outra, sofre, e em alguns indicadores "mais" não quer dizer "pior":
+Entram 31 dos 39 indicadores, listados em `config/contrastes.csv`. Comparada consigo mesma, uma região quase não sofre com diferenças permanentes, como ter mais bancos ou mais hospitais. Comparada com outra, sofre, e em alguns indicadores "mais" não quer dizer "pior":
 
 | Fica fora | Por quê |
 |---|---|
@@ -444,7 +470,7 @@ Entram 30 dos 38 indicadores, listados em `config/contrastes.csv`. Comparada con
 
 O peso de quem sai se divide entre os que ficam na mesma área.
 
-**Dois casos no limite.** O crédito pessoal e o consignado de aposentados continuam, divididos pela renda, mas também podem refletir acesso a banco. Sem os dois, em 10/2026, a ordem das nove regiões seria a mesma, e só o Cerrado Central mudaria de grupo (de 0,18 para 0,11, "perto do Brasil"). Foram mantidos porque, sem eles, a área de crédito ficaria com dois indicadores.
+**Dois casos no limite.** O crédito pessoal e o consignado de aposentados continuam, divididos pela renda, mas também podem refletir acesso a banco. Sem os dois, em 10/2026, a ordem das nove regiões seria a mesma, e só o Cerrado Central mudaria de grupo (de 0,16 para 0,09, "perto do Brasil"). Foram mantidos porque, sem eles, a área de crédito ficaria com dois indicadores.
 
 ### O traço preto: até onde os pesos mudam o resultado
 
@@ -463,7 +489,7 @@ O traço só trata dos pesos. Ele não inclui o erro das pesquisas por amostra n
 - **Internações** dependem também de haver hospital. A mortalidade infantil evitável está dividida pela população total, e não pelos nascimentos.
 - **Cortes de energia**: a distribuidora do DF informa zero, o que reduz um pouco o valor do Cerrado Central.
 - **Custo de vida** se apoia em um só preço, o da cesta básica, medido nas capitais e comparado ao salário mínimo e à renda.
-- Os grupos no limite podem mudar com uma revisão pequena dos dados. Em 10/2026, é o caso do Nordeste Oriental, cujo traço começa em 0,01.
+- Os grupos no limite podem mudar com uma revisão pequena dos dados. Em 10/2026, é o caso do Nordeste Oriental e do Cerrado Central, cujos traços começam em 0,02.
 
 O `18_contrastes.R` roda depois do regional. Se falhar, os índices nacional e regional saem normalmente, e a página fica na edição anterior. O mapa (`docs/mapa_regioes.js`) vem da malha de estados do IBGE e só precisa ser refeito, com `R/gerar_mapa_regioes.R`, se `config/regioes.csv` mudar.
 
@@ -548,7 +574,7 @@ Diferente dos outros 6 scripts de coleta, `01_credito.R` não tem `DIR_CACHE`. O
 | `01_credito.R` | credito | BCB (SGS, via `rbcb`) |
 | `02_inadimplencia.R` | inadimplencia | BCB + SCR.data (dados-base desde 2012-06) |
 | `03_beneficios.R` | beneficios_sociais | BEPS (Boletim Estatístico da Previdência Social), Bolsa Família/Auxílio Brasil e CadÚnico (SAGI/MDS), BPC (scraping HTML), Requerimentos Pendentes e Benefícios Indeferidos (INSS) |
-| `04_saude.R` | saude | SIH (internações, DataSUS, por UF/mês), SINASC (nascimentos) e SIM (óbitos), bases nacionais por ano |
+| `04_saude.R` | saude | SIH (internações, DataSUS, por UF/mês), SINASC (nascimentos) e SIM (óbitos), bases nacionais por ano. A covid vem de um arquivo fixo (`uf_covid.csv`), somado no `08` e no `14` |
 | `05_trabalho.R` | trabalho_informalidade | CAGED (antigo e novo layout), MEI (scraping), PNAD Contínua (SIDRA, com expansão histórica via PME 2003-2015) |
 | `06_servicos.R` | energia_combustiveis | ANEEL (inadimplência e suspensões de energia), ANP (preço de GLP-13) |
 | `07_precos.R` | custo_vida | DIEESE (cesta básica por cidade, salário mínimo), IBGE/SIDRA (INPC-aluguel) |
@@ -565,7 +591,7 @@ e terminam com `merge_e_gravar(dados_novos, ARQUIVO_SAIDA)` e `encerrar_coleta(A
 
 | Script | Função |
 |---|---|
-| `08_normalizacao.R` | Lê os 7 CSVs brutos, anula os meses listados em `config/excecoes_dados.csv`, preenche lacunas internas (interpolação com sazonalidade) e meses finais (SARIMA), aplica transformações (nível/YoY), grava `indicadores_normalizados.csv` |
+| `08_normalizacao.R` | Lê os 7 CSVs brutos, soma a covid às internações evitáveis, anula os meses listados em `config/excecoes_dados.csv`, preenche lacunas internas (interpolação com sazonalidade) e meses finais (SARIMA), aplica transformações (nível/YoY), grava `indicadores_normalizados.csv` |
 | `09_indicador.R` | Score por área (média simples) e PCA de diagnóstico, combinação em índice (peso igual/arbitrário/meta-PCA), decomposição P/R, percentil empírico e faixas, grava `iepb_final.csv` e diagnósticos |
 | `10_validacao.R` | Busca ICC/IBC-Br (BCB), calcula correlações e CCF, grava `iepb_validacao_mensal.csv` |
 | `11_visualizacao.R` | Lê os CSVs de `09`/`10`, gera as figuras de análise do indicador em `output/figuras/` |
@@ -629,7 +655,7 @@ Os endereços desses arquivos variam muito, então o pipeline não tenta adivinh
 
 ### Testes
 
-`source("tests/rodar_testes.R")` confere o cadastro, a gravação, o cache, os catálogos e as regras sobre os dados. Rode depois de qualquer mudança no código ou em `config/`.
+`source("tests/rodar_testes.R")`. Rode depois de qualquer mudança no código ou em `config/`. O que eles conferem está em [Testes e verificações](#testes-e-verificações).
 
 ---
 
@@ -723,6 +749,67 @@ Para rodar fora da data: aba *Actions → Atualização mensal → Run workflow*
 **Links do INSS**: o portal do INSS recusa acessos vindos do GitHub. Antes do dia 23, rode `R/atualizar_catalogos.R` no computador e envie as mudanças em `config/`. Sem isso, a série de benefícios indeferidos fica projetada no mês novo (no índice regional, também a de auxílio-doença), e o relatório avisa.
 
 **Antes de trabalhar no computador**, faça *Pull origin*, para receber o que a rotina publicou.
+
+---
+
+## Testes e verificações
+
+São três tipos de checagem, que respondem a perguntas diferentes:
+
+| Tipo | Pergunta | Quando roda |
+|---|---|---|
+| Testes automáticos | O código faz o que promete? | No começo de cada rotina mensal e depois de mudanças no código |
+| Conferência da edição | Os dados deste mês parecem corretos? | Antes de cada publicação |
+| Verificações do método | O índice se sustenta? | Em parte a cada edição, em parte quando o método muda |
+
+Passar nos testes automáticos prova que a conta sai como foi programada, e não que ela é uma boa medida. Isso cabe às verificações do método.
+
+### Testes automáticos
+
+`source("tests/rodar_testes.R")` roda 103 testes (28/12/2026), sem acessar a internet nem alterar os dados. Cada um tem um nome que diz o que confere, no próprio arquivo e na tela. Se algum falhar, a rotina mensal para antes da coleta.
+
+| Grupo | Testes | O que protege |
+|---|---|---|
+| Cadastro | 6 | Pesos que somam 1, séries e transformações válidas, nenhum mês repetido |
+| Gravação | 7 | Uma coleta vazia ou com falha não apaga nem duplica o que já existia |
+| Cache | 10 | Fonte fora do ar usa a última cópia; o que falhou volta ao lugar |
+| Período de releitura | 5 | Os meses certos são relidos em qualquer época do ano |
+| Catálogos de links | 12 | Mês lido corretamente, link trocado na fonte, link manual preservado |
+| Regras sobre os dados | 16 | Códigos de doenças, soma da covid, arquivos cortados do CAGED, encadeamento, lacunas, faixas |
+| Índice regional | 20 | As 27 UFs em 9 regiões, somas por UF e isolamento de falhas |
+| Contrastes | 8 | Taxas, denominadores, zero no Brasil, sorteio de pesos, mapa |
+| Contribuição e catálogo | 6 | As partes somam o total; toda série tem cadastro |
+| Conferência | 10 | O que deve bloquear bloqueia, e o que deve só avisar avisa |
+| Edições e pipeline | 3 | Revisões medidas e guardadas; situação de cada script |
+
+**O que eles não cobrem.** Como não acessam as fontes, não percebem se uma delas mudar de formato. Isso aparece durante a coleta, como falha ou série em atraso.
+
+### Conferência da edição
+
+Os próprios scripts param se algo não fechar: meses faltando, P e R que não recompõem o índice, soma das regiões diferente do país. Depois, a edição nova é comparada com a publicada. O que bloqueia a publicação e o que só gera aviso está em [Atualização mensal no GitHub](#atualização-mensal-no-github). Se o problema for só no regional ou num complemento, fica a edição anterior dele, e o resto segue.
+
+### Verificações do método
+
+Resultados da edição de 28/12/2026, com dados até 10/2026. Os desfavoráveis também estão aqui.
+
+| Verificação | Resultado | Leitura |
+|---|---|---|
+| **Pesos iguais no lugar dos oficiais** (nacional) | Correlação de 0,99 no histórico e 0,96 na janela móvel; a faixa muda em 16 de 159 meses | Os pesos importam pouco para o movimento, e um pouco mais para a faixa |
+| **Atividade econômica** (IBC-Br) | O histórico tem sinal contrário ao esperado; na janela móvel, a relação é fraca | ❌ Não confirma o histórico |
+| **Confiança do consumidor** (ICC invertido) | -0,14 no histórico e 0,38 na janela móvel | ❌ histórico; ✅ janela móvel, com correlação moderada |
+| **Antecipação da atividade econômica** | Sem pico definido entre -12 e +12 meses | ❌ Não há evidência |
+| **Internações por covid: SUS e SIVEP-Gripe** | Correlação mensal de 0,99 no país e de 0,93 a 1,00 nas regiões (04/2020 a 04/2022) | ✅ A falta da rede privada não muda o movimento |
+| **Brasil espelho** (regras regionais contra o índice oficial) | 0,96 no histórico e 0,94 na janela móvel. A área mais fraca é crédito (0,91 e 0,87) | ✅ As regras regionais reproduzem o país. Abaixo de 0,85, a edição não sai |
+| **Ruído em estados pequenos** (saúde) | Confiabilidade mínima de 0,50 entre as UFs e de 0,82 entre as nove regiões | ✅ Justifica usar regiões |
+| **Choques locais conhecidos** | A saúde não reagiu às enchentes de 2024 no RS nem ao apagão de 2020 no Amapá | ❌ O índice não capta choques localizados e curtos |
+| **Contrastes: 10 mil sorteios de pesos** | Em 97% deles, o Nordeste Setentrional fica em 1º e a Amazônia em 2º. Os três grupos (1º e 2º; 3º a 5º; 6º a 9º) se mantêm em 99%, mas a ordem dentro dos dois últimos varia | ✅ Os grupos são firmes; ❌ a ordem dentro deles, não |
+| **Contrastes: sem um indicador por vez** | A ordem completa se mantém em 25 de 31 casos, e os três grupos, em todos. Minas Gerais varia de 6º a 8º e São Paulo, de 6º a 9º | ✅ Os grupos; ❌ a ordem exata |
+| **Contrastes: sem uma área por vez** | Nenhuma região troca de grupo | ✅ Nenhuma área sozinha decide o resultado |
+| **Contribuição: soma das regiões** | Fecha com o índice do país. O ajuste equivale a 6% do tamanho médio das contribuições | ✅ Mas valores de até 0,02 não sustentam conclusão |
+
+Os detalhes estão em [Validação externa](#validação-externa), [Brasil espelho](#validação-o-brasil-espelho), [Contrastes](#o-traço-preto-até-onde-os-pesos-mudam-o-resultado) e [Contribuição](#o-ajuste).
+
+**Em resumo:** o resultado resiste à escolha dos pesos e às regras regionais, mas a **confirmação externa é fraca**. Só a janela móvel anda junto com o pessimismo do consumidor, e de forma moderada; o índice histórico não foi confirmado. Nenhuma das duas leituras serve para prever a atividade econômica.
 
 ---
 
@@ -826,7 +913,7 @@ O resumo não substitui o texto das licenças. Elas cobrem o que foi produzido n
 | **ANEEL** | [Inadimplência e suspensões](https://dadosabertos.aneel.gov.br/dataset/indqual-inadimplencia), por distribuidora; consumidores ([INDGER](https://dadosabertos.aneel.gov.br/dataset/indger-indicadores-gerenciais-da-distribuicao)) | ODbL |
 | **INSS** | Benefícios concedidos, indeferidos e requerimentos pendentes | CC BY na maioria dos conjuntos; os demais não informam licença própria |
 | **IBGE** | Tabelas do SIDRA (abaixo) e malha dos estados | Livre utilização, com citação da fonte |
-| **Ministério da Saúde (DataSUS)** | SIH, SIM e SINASC | Livre utilização |
+| **Ministério da Saúde (DataSUS)** | SIH (com a covid pelo TabNet), SIM e SINASC | Livre utilização |
 | **MDS, Previdência Social, Ministério do Trabalho e Receita Federal** | Bolsa Família, CadÚnico, BPC, BEPS, CAGED e MEI | Livre utilização |
 | **ANP** | Preço do botijão de 13 kg | Livre utilização |
 | **DIEESE** | Custo total da cesta básica por capital e salário mínimo necessário | Ver abaixo |
@@ -841,6 +928,7 @@ O resumo não substitui o texto das licenças. Elas cobrem o que foi produzido n
 |---|---|
 | INPC: aluguel e alimentos no domicílio | 653, 1100, 2951 e 7063 |
 | Informalidade | 2056 (PME), 8513 e 8529 |
+| Subutilização | 6441 (país) e 4099 (por UF) |
 | Massa de rendimento | 5606, 6392 e 6474 |
 | Ocupados e empregados com carteira | 4097 |
 | Contribuintes da previdência | 5947 |
@@ -851,7 +939,7 @@ O resumo não substitui o texto das licenças. Elas cobrem o que foi produzido n
 
 ### Catálogo das séries
 
-[`data/catalogo.csv`](data/catalogo.csv) traz **uma linha por série de entrada**: arquivo, nome, descrição, área, abrangência, frequência, unidade, fonte, código ou tabela, primeiro e último período, licença, onde é usada e link. São 83 séries, em 21 arquivos.
+[`data/catalogo.csv`](data/catalogo.csv) traz **uma linha por série de entrada**: arquivo, nome, descrição, área, abrangência, frequência, unidade, fonte, código ou tabela, primeiro e último período, licença, onde é usada e link. São 87 séries, em 22 arquivos.
 
 O período é preenchido pelos próprios dados a cada execução. O resto vem de `config/catalogo_series.csv`, mantido à mão. Se aparecer uma série sem cadastro, o `20_catalogo.R` para e avisa. Os resultados do índice não entram no catálogo: as colunas deles estão descritas neste README.
 
@@ -894,6 +982,7 @@ As versões do LLM da Anthropic foram utilizadas conforme descrito a seguir:
   - Índice regional: testes, códigos e página, com regiões, trocas de indicadores e forma de publicação decididas pelo autor;
   - Contrastes entre as regiões: cálculo, testes e página, com indicadores, pesos, nome e forma de publicação decididos pelo autor;
   - Difusão, contribuição das regiões e catálogo das séries: método, testes e página, com formato e escopo decididos pelo autor;
+  - Internações por covid e subutilização: busca das fontes, testes e códigos, com a escolha dos indicadores pelo autor;
   - Licenças: levantamento dos termos de uso de cada fonte e comparação das licenças possíveis, com escolha do autor;
   - Revisão deste ReadMe.
 
@@ -945,6 +1034,8 @@ O autor mantém responsabilidade integral pela exatidão, integridade e original
 | 27/12 | Contrastes: cada região diante do Brasil e das demais, no mesmo mês, com mapa e a variação com outros pesos | [Contrastes entre as regiões](#contrastes-entre-as-regiões) |
 | 28/12 | Licenças, condições de uso de cada fonte e forma de citar | [Licenças, fontes e citação](#licenças-fontes-e-citação) |
 | 28/12 | Difusão, contribuição de cada região e catálogo das séries | [Difusão](#difusão-o-estresse-está-espalhado-ou-concentrado), [Contribuição](#contribuição-de-cada-região) e [Catálogo](#catálogo-das-séries) |
+| 28/12 | Seção que reúne os testes, as conferências e as verificações do método, inclusive as desfavoráveis | [Testes e verificações](#testes-e-verificações) |
+| 28/12 | Internações por covid somadas às evitáveis, e a subutilização da força de trabalho como 39º indicador. Em 10/2026, o histórico passa de 0,76 para 0,70 e a janela móvel, de 1,05 para 0,92, ambos em Elevado. Na leitura histórica, Amazônia, Sudeste Atlântico, Sul e São Paulo passam de Elevado para Normal | [Internações por covid-19](#internações-por-covid-19) e [Subutilização](#subutilização-e-não-desemprego) |
 | 28/12 | Bibliografia ampliada com 16 referências sobre sensibilidade dos pesos, comparação entre regiões, revisões e dados abertos | [Bibliografia sugerida](#bibliografia-sugerida) |
 
 **Correções feitas no caminho**

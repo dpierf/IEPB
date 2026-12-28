@@ -209,6 +209,16 @@ local({
     x <- completar_calendario(serie[-20, ])
     testar('lacuna interna e preenchida e marcada', nrow(x) == 48 && which(x$estimado) == 20 && abs(x$valor[20] - 100) < 2)
     testar('variacao anual compara com o mesmo mes', { v <- calcular_variacao_anual(c(rep(100, 12), 110)); all(is.na(v[1:12])) && abs(v[13] - 10) < 1e-9 })
+    testar('covid: soma so as internacoes evitaveis, no pais e por estado', {
+      cv <- tibble(data = as.Date('2020-05-01'), uf = c('SP', 'RJ'), internacoes_covid = c(5, 2))
+      d  <- tidyr::expand_grid(serie = c(SERIE_COVID, 'internacoes_alcool'), data = as.Date(c('2020-05-01', '2023-01-01'))) |> mutate(valor = 10)
+      identical(somar_covid(d, cv)$valor, c(17, 10, 10, 10)) && identical(somar_covid(mutate(d, uf = 'RJ'), cv)$valor, c(12, 10, 10, 10))
+    })
+    testar('covid: arquivo com as 27 UFs em todos os meses de 04/2020 a 11/2022, e serie do cadastro', {
+      cv <- read_csv(here('data', 'raw', 'uf_covid.csv'), show_col_types = FALSE)
+      identical(sort(unique(cv$data)), meses('2020-04-01', 32)) && all(count(cv, data)$n == 27) && !anyDuplicated(cv[c('data', 'uf')]) &&
+        !anyNA(cv) && all(cv$internacoes_covid >= 0) && SERIE_COVID %in% ind$serie
+    })
     testar('mes ausente interrompe', da_erro(exigir_meses_consecutivos(meses('2020-01-01', 5)[-3], 't'), '2020-03-01'))
     testar('faixas respeitam os cortes e vazio fica vazio',
            identical(as.character(classificar_faixa(c(-1.51, -1.5, -0.5, 0.49, 0.5, 1.5, NA))),
@@ -234,6 +244,7 @@ local({
       x <- mensalizar(tibble(data = mes_central(c(202501L, 202502L, 202503L)), valor = c(10, 13, NA)))
       identical(x$data, meses('2025-02-01', 4)) && max(abs(x$valor - 10:13)) < 0.1   # os meses nao tem o mesmo tamanho
     })
+    testar('forca ampliada: 80 ocupados, 10 desocupados e 10 na forca potencial somam 100', abs(forca_ampliada(80, 20) - 100) < 1e-9)
     scr <- tibble(uf = c(reg$uf, 'SP', 'SP'), cliente = c(rep('PF', 27), 'PF', 'PJ'), cnae_ocupacao = 'PF - Aposentado/pensionista', modalidade = 'Empréstimos',
                   submodalidade = c(rep('Cheque especial', 27), 'Cartão de crédito - não migrado', 'Cheque especial'), origem = 'Sem destinação específica',
                   carteira_ativa = 100, carteira_inadimplencia = 10, ativo_problematico = 20, a_vencer_ate_90_dias = 30)
@@ -322,7 +333,7 @@ local({
     cad <- carregar_contrastes()
     testar('cadastro dos contrastes e valido, e serie de outra area interrompe', {
       f <- file.path(pasta, 'contrastes.csv'); write_csv(mutate(cad, area = replace(area, 1, 'saude')), f)
-      nrow(cad) == 30 && da_erro(carregar_contrastes(f), 'outra area')
+      nrow(cad) == 31 && da_erro(carregar_contrastes(f), 'outra area')
     })
     testar('taxa: divide, tira a media de 12 meses e repete o ultimo valor', {
       d <- tibble(data = meses('2020-01-01', 24), valor = rep(c(10, 30), 12)); den <- tibble(data = as.Date('2020-07-01'), valor = 4)

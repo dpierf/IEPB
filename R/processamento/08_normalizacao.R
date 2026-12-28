@@ -81,7 +81,8 @@ preencher_serie <- function(df, chave, data_fim) {
 dados_raw <- map_dfr(ARQUIVOS_RAW, function(arq) {
   read_csv(here('data', 'raw', arq), show_col_types = FALSE) |>
     select(data, area, serie, valor)
-})
+}) |>
+  somar_covid()   # os CSVs brutos guardam as internações evitáveis sem a covid
 
 # Uma chave repetida contaria o mesmo mês duas vezes
 duplicadas <- dados_raw |> count(area, serie, data) |> filter(n > 1)

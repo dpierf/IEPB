@@ -224,7 +224,10 @@ fonte('ibge', function() {
   ocupacao  <- pnad(4097, 4090, NA_character_, '/c11913/96165,31723,31726,31729,96171,31731') |>
     mutate(serie = if_else(categoria == '96165', 'ocupados', 'informais_aprox'), valor = coalesce(valor, 0)) |>
     group_by(trimestre, uf, serie) |> summarise(valor = sum(valor), .groups = 'drop')
-  bind_rows(pnad(8529, 12466, 'informalidade_pct'), pnad(5606, 6293, 'massa_real'), pnad(6474, nominal, 'massa_nominal'), ocupacao) |>
+  # Subutilização e o seu denominador, para juntar as UFs sem fazer média de taxas
+  ampliada <- inner_join(filter(ocupacao, serie == 'ocupados'), select(pnad(4099, 4116, NA_character_), trimestre, uf, potencial = valor), by = c('trimestre', 'uf')) |>
+    transmute(trimestre, uf, serie = 'forca_ampliada', valor = round(forca_ampliada(valor, potencial), 3))
+  bind_rows(pnad(4099, 4118, 'subutilizacao_pct'), ampliada, pnad(8529, 12466, 'informalidade_pct'), pnad(5606, 6293, 'massa_real'), pnad(6474, nominal, 'massa_nominal'), ocupacao) |>
     filter(!is.na(valor)) |>
     mesclar_uf('pnad', novos = _, chave = c('serie', 'trimestre', 'uf'))
 

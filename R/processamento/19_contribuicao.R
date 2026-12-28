@@ -65,6 +65,7 @@ denominador <- list(   # indicadores de nível: o que está embaixo da fração
   scr_ativo_problematico_pf_ratio         = carteira(rep(TRUE, nrow(scr))),
   caged_rotatividade_ratio                = por_regiao(ler_uf('caged'), 'admissoes'),
   pnad_taxa_informalidade                 = ocupados,
+  pnad_taxa_subutilizacao                 = por_regiao(filter(pnad, !is.na(forca_ampliada)), 'forca_ampliada'),
   proxy_comprometimento                   = massa,
   proxy_juros_exposicao                   = massa,
   energia_inadimplencia_pct               = consumidores,

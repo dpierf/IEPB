@@ -49,7 +49,7 @@ soma_por_uf <- function(d, coluna) function(ufs) {
 
 # --- Saúde, benefícios e INSS -------------------------------------------------
 
-saude <- ler_uf('saude')
+saude <- somar_covid(ler_uf('saude'))   # covid somada às internações evitáveis, como no 08
 for (s in unique(saude$serie)) {
   d     <- filter(saude, serie == s)
   meses <- tibble(data = seq(INICIO, max(d$data), by = 'month'))   # UF sem caso no mês conta como zero
@@ -92,6 +92,7 @@ pnad_regional <- function(ufs) {
   pnad |> filter(uf %in% ufs) |> group_by(data) |>
     summarise(oficial    = 100 * sum(informalidade_pct / 100 * ocupados) / sum(ocupados),
               aproximada = 100 * sum(informais_aprox) / sum(ocupados),
+              subutilizacao = sum(subutilizacao_pct * forca_ampliada) / sum(forca_ampliada),
               massa_real = sum(massa_real), massa_nominal = sum(massa_nominal),
               renda      = 1000 * sum(massa_nominal) / sum(ocupados), .groups = 'drop') |>   # R$ por ocupado
     arrange(data)
@@ -105,6 +106,7 @@ guardar('pnad_taxa_informalidade', function(ufs) {
   k <- !is.na(d$oficial)
   d |> transmute(data, valor = if_else(k, oficial, aproximada * mean((d$oficial / d$aproximada)[k][1:4]))) |> mensalizar()
 })
+guardar('pnad_taxa_subutilizacao', mensal('subutilizacao'))
 guardar('pnad_massa_rendimento_real', mensal('massa_real'))
 
 

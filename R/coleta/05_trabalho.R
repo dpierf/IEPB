@@ -40,6 +40,8 @@ SIDRA_INFORMAL_PME      <- 2056L
 SIDRA_VAR_INFORMAL_PME  <- 140L
 SIDRA_INFORMALIDADE     <- '8513'
 SIDRA_VAR_INFORMALIDADE <- '12466'
+SIDRA_SUBUTILIZACAO     <- '6441'
+SIDRA_VAR_SUBUTILIZACAO <- '4118'
 SIDRA_MASSA_REND        <- '6392'
 SIDRA_VAR_MASSA_REND    <- '6293'
 
@@ -494,6 +496,11 @@ dados_informalidade <- coletar_pnad_mensal(
   SIDRA_INFORMALIDADE, SIDRA_VAR_INFORMALIDADE, 'pnad_taxa_informalidade'
 )
 
+# Desocupados, quem trabalha menos horas do que gostaria e quem desistiu de procurar
+dados_subutilizacao <- coletar_pnad_mensal(
+  SIDRA_SUBUTILIZACAO, SIDRA_VAR_SUBUTILIZACAO, 'pnad_taxa_subutilizacao'
+)
+
 dados_massa_rend <- coletar_pnad_mensal(
   SIDRA_MASSA_REND, SIDRA_VAR_MASSA_REND, 'pnad_massa_rendimento_real'
 )
@@ -501,6 +508,7 @@ dados_massa_rend <- coletar_pnad_mensal(
 series_pnad <- bind_rows(
   dados_informal_pme,
   agregar_pnad_mensal(dados_informalidade, 'pnad_taxa_informalidade'),
+  agregar_pnad_mensal(dados_subutilizacao, 'pnad_taxa_subutilizacao'),
   agregar_pnad_mensal(dados_massa_rend,    'pnad_massa_rendimento_real')
 )
 

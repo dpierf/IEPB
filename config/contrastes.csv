@@ -6,6 +6,7 @@ proxy_juros_exposicao,credito,1,,1,0,Peso dos juros do rotativo,juro anual x dí
 concessoes_pessoal_nao_consignado,credito,1,massa,100,0,Crédito pessoal,% da renda mensal do trabalho
 consignado_inss_saldo,credito,1,aposentadoria,100000,0,Consignado de aposentados,% da renda mensal de aposentadorias e pensões
 pnad_taxa_informalidade,trabalho_informalidade,1,,1,1,Informalidade,% dos ocupados
+pnad_taxa_subutilizacao,trabalho_informalidade,1,,1,1,Subutilização,% da força de trabalho ampliada
 pnad_massa_rendimento_real,trabalho_informalidade,-1,populacao,1000000,0,Renda do trabalho,R$ por habitante
 caged_demissao_sjc,trabalho_informalidade,1,carteira,0.1,2,Demissões sem justa causa,% dos empregados com carteira
 caged_rotatividade_ratio,trabalho_informalidade,1,,100,1,Desligamentos,por 100 admissões
@@ -22,7 +23,7 @@ bolsa_familia_valor,beneficios_sociais,1,populacao,1,0,Valor do Bolsa Família,R
 bpc_idosos,beneficios_sociais,1,populacao,1000,1,BPC para idosos,por mil habitantes
 bpc_pcd,beneficios_sociais,1,populacao,1000,1,BPC para pessoas com deficiência,por mil habitantes
 cadunico_familias_baixa_renda,beneficios_sociais,1,populacao,1000,0,Baixa renda no CadÚnico,famílias por mil habitantes
-internacoes_causas_evitaveis,saude,1,populacao,100000,0,Internações evitáveis,por 100 mil habitantes
+internacoes_causas_evitaveis,saude,1,populacao,100000,0,Internações evitáveis e por covid,por 100 mil habitantes
 internacoes_desnutricao,saude,1,populacao,1000000,1,Internações por desnutrição,por milhão de habitantes
 mortalidade_infantil_evitaveis,saude,1,populacao,1000000,1,Mortes evitáveis de bebês,por milhão de habitantes
 obitos_causas_externas,saude,1,populacao,100000,1,Mortes por causas externas,por 100 mil habitantes

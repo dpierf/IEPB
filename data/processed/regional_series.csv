@@ -4196,35 +4196,35 @@ Amazônia,internacoes_causas_evitaveis,2019-12-01,15155
 Amazônia,internacoes_causas_evitaveis,2020-01-01,16365
 Amazônia,internacoes_causas_evitaveis,2020-02-01,16062
 Amazônia,internacoes_causas_evitaveis,2020-03-01,15099
-Amazônia,internacoes_causas_evitaveis,2020-04-01,10783
-Amazônia,internacoes_causas_evitaveis,2020-05-01,8432
-Amazônia,internacoes_causas_evitaveis,2020-06-01,7922
-Amazônia,internacoes_causas_evitaveis,2020-07-01,9236
-Amazônia,internacoes_causas_evitaveis,2020-08-01,10480
-Amazônia,internacoes_causas_evitaveis,2020-09-01,10638
-Amazônia,internacoes_causas_evitaveis,2020-10-01,11588
-Amazônia,internacoes_causas_evitaveis,2020-11-01,11570
-Amazônia,internacoes_causas_evitaveis,2020-12-01,11405
-Amazônia,internacoes_causas_evitaveis,2021-01-01,11099
-Amazônia,internacoes_causas_evitaveis,2021-02-01,10902
-Amazônia,internacoes_causas_evitaveis,2021-03-01,10549
-Amazônia,internacoes_causas_evitaveis,2021-04-01,10169
-Amazônia,internacoes_causas_evitaveis,2021-05-01,11571
-Amazônia,internacoes_causas_evitaveis,2021-06-01,11911
-Amazônia,internacoes_causas_evitaveis,2021-07-01,12434
-Amazônia,internacoes_causas_evitaveis,2021-08-01,13645
-Amazônia,internacoes_causas_evitaveis,2021-09-01,13930
-Amazônia,internacoes_causas_evitaveis,2021-10-01,13577
-Amazônia,internacoes_causas_evitaveis,2021-11-01,13634
-Amazônia,internacoes_causas_evitaveis,2021-12-01,13200
-Amazônia,internacoes_causas_evitaveis,2022-01-01,12823
-Amazônia,internacoes_causas_evitaveis,2022-02-01,12544
-Amazônia,internacoes_causas_evitaveis,2022-03-01,14174
-Amazônia,internacoes_causas_evitaveis,2022-04-01,14902
-Amazônia,internacoes_causas_evitaveis,2022-05-01,15516
-Amazônia,internacoes_causas_evitaveis,2022-06-01,14091
-Amazônia,internacoes_causas_evitaveis,2022-07-01,15141
-Amazônia,internacoes_causas_evitaveis,2022-08-01,14884
+Amazônia,internacoes_causas_evitaveis,2020-04-01,11163
+Amazônia,internacoes_causas_evitaveis,2020-05-01,13285
+Amazônia,internacoes_causas_evitaveis,2020-06-01,17607
+Amazônia,internacoes_causas_evitaveis,2020-07-01,16627
+Amazônia,internacoes_causas_evitaveis,2020-08-01,17279
+Amazônia,internacoes_causas_evitaveis,2020-09-01,15147
+Amazônia,internacoes_causas_evitaveis,2020-10-01,14846
+Amazônia,internacoes_causas_evitaveis,2020-11-01,14814
+Amazônia,internacoes_causas_evitaveis,2020-12-01,15144
+Amazônia,internacoes_causas_evitaveis,2021-01-01,17763
+Amazônia,internacoes_causas_evitaveis,2021-02-01,19957
+Amazônia,internacoes_causas_evitaveis,2021-03-01,23638
+Amazônia,internacoes_causas_evitaveis,2021-04-01,23782
+Amazônia,internacoes_causas_evitaveis,2021-05-01,24445
+Amazônia,internacoes_causas_evitaveis,2021-06-01,20904
+Amazônia,internacoes_causas_evitaveis,2021-07-01,19853
+Amazônia,internacoes_causas_evitaveis,2021-08-01,18445
+Amazônia,internacoes_causas_evitaveis,2021-09-01,16659
+Amazônia,internacoes_causas_evitaveis,2021-10-01,15170
+Amazônia,internacoes_causas_evitaveis,2021-11-01,15295
+Amazônia,internacoes_causas_evitaveis,2021-12-01,15474
+Amazônia,internacoes_causas_evitaveis,2022-01-01,15653
+Amazônia,internacoes_causas_evitaveis,2022-02-01,16280
+Amazônia,internacoes_causas_evitaveis,2022-03-01,16005
+Amazônia,internacoes_causas_evitaveis,2022-04-01,15925
+Amazônia,internacoes_causas_evitaveis,2022-05-01,15990
+Amazônia,internacoes_causas_evitaveis,2022-06-01,14152
+Amazônia,internacoes_causas_evitaveis,2022-07-01,15150
+Amazônia,internacoes_causas_evitaveis,2022-08-01,14885
 Amazônia,internacoes_causas_evitaveis,2022-09-01,15512
 Amazônia,internacoes_causas_evitaveis,2022-10-01,15029
 Amazônia,internacoes_causas_evitaveis,2022-11-01,14962
@@ -5139,6 +5139,181 @@ Amazônia,pnad_taxa_informalidade,2026-05-01,51.686702
 Amazônia,pnad_taxa_informalidade,2026-06-01,52.044082
 Amazônia,pnad_taxa_informalidade,2026-07-01,52.389934
 Amazônia,pnad_taxa_informalidade,2026-08-01,52.747314
+Amazônia,pnad_taxa_subutilizacao,2012-02-01,27.084762
+Amazônia,pnad_taxa_subutilizacao,2012-03-01,25.902947
+Amazônia,pnad_taxa_subutilizacao,2012-04-01,24.639627
+Amazônia,pnad_taxa_subutilizacao,2012-05-01,23.41706
+Amazônia,pnad_taxa_subutilizacao,2012-06-01,22.538936
+Amazônia,pnad_taxa_subutilizacao,2012-07-01,21.68914
+Amazônia,pnad_taxa_subutilizacao,2012-08-01,20.811016
+Amazônia,pnad_taxa_subutilizacao,2012-09-01,20.852761
+Amazônia,pnad_taxa_subutilizacao,2012-10-01,20.89316
+Amazônia,pnad_taxa_subutilizacao,2012-11-01,20.934905
+Amazônia,pnad_taxa_subutilizacao,2012-12-01,21.094071
+Amazônia,pnad_taxa_subutilizacao,2013-01-01,21.258542
+Amazônia,pnad_taxa_subutilizacao,2013-02-01,21.423014
+Amazônia,pnad_taxa_subutilizacao,2013-03-01,21.210661
+Amazônia,pnad_taxa_subutilizacao,2013-04-01,20.975557
+Amazônia,pnad_taxa_subutilizacao,2013-05-01,20.748036
+Amazônia,pnad_taxa_subutilizacao,2013-06-01,20.398818
+Amazônia,pnad_taxa_subutilizacao,2013-07-01,20.060866
+Amazônia,pnad_taxa_subutilizacao,2013-08-01,19.711648
+Amazônia,pnad_taxa_subutilizacao,2013-09-01,19.067717
+Amazônia,pnad_taxa_subutilizacao,2013-10-01,18.444557
+Amazônia,pnad_taxa_subutilizacao,2013-11-01,17.800626
+Amazônia,pnad_taxa_subutilizacao,2013-12-01,18.017849
+Amazônia,pnad_taxa_subutilizacao,2014-01-01,18.242312
+Amazônia,pnad_taxa_subutilizacao,2014-02-01,18.466776
+Amazônia,pnad_taxa_subutilizacao,2014-03-01,18.205548
+Amazônia,pnad_taxa_subutilizacao,2014-04-01,17.916332
+Amazônia,pnad_taxa_subutilizacao,2014-05-01,17.636445
+Amazônia,pnad_taxa_subutilizacao,2014-06-01,17.228083
+Amazônia,pnad_taxa_subutilizacao,2014-07-01,16.832895
+Amazônia,pnad_taxa_subutilizacao,2014-08-01,16.424533
+Amazônia,pnad_taxa_subutilizacao,2014-09-01,16.701163
+Amazônia,pnad_taxa_subutilizacao,2014-10-01,16.96887
+Amazônia,pnad_taxa_subutilizacao,2014-11-01,17.2455
+Amazônia,pnad_taxa_subutilizacao,2014-12-01,18.088707
+Amazônia,pnad_taxa_subutilizacao,2015-01-01,18.960022
+Amazônia,pnad_taxa_subutilizacao,2015-02-01,19.831336
+Amazônia,pnad_taxa_subutilizacao,2015-03-01,20.058394
+Amazônia,pnad_taxa_subutilizacao,2015-04-01,20.30978
+Amazônia,pnad_taxa_subutilizacao,2015-05-01,20.553056
+Amazônia,pnad_taxa_subutilizacao,2015-06-01,20.7103
+Amazônia,pnad_taxa_subutilizacao,2015-07-01,20.862471
+Amazônia,pnad_taxa_subutilizacao,2015-08-01,21.019715
+Amazônia,pnad_taxa_subutilizacao,2015-09-01,20.419692
+Amazônia,pnad_taxa_subutilizacao,2015-10-01,19.839025
+Amazônia,pnad_taxa_subutilizacao,2015-11-01,19.239002
+Amazônia,pnad_taxa_subutilizacao,2015-12-01,19.944692
+Amazônia,pnad_taxa_subutilizacao,2016-01-01,20.673905
+Amazônia,pnad_taxa_subutilizacao,2016-02-01,21.403118
+Amazônia,pnad_taxa_subutilizacao,2016-03-01,22.436599
+Amazônia,pnad_taxa_subutilizacao,2016-04-01,23.541355
+Amazônia,pnad_taxa_subutilizacao,2016-05-01,24.610474
+Amazônia,pnad_taxa_subutilizacao,2016-06-01,24.599455
+Amazônia,pnad_taxa_subutilizacao,2016-07-01,24.588792
+Amazônia,pnad_taxa_subutilizacao,2016-08-01,24.577773
+Amazônia,pnad_taxa_subutilizacao,2016-09-01,24.91465
+Amazônia,pnad_taxa_subutilizacao,2016-10-01,25.240661
+Amazônia,pnad_taxa_subutilizacao,2016-11-01,25.577538
+Amazônia,pnad_taxa_subutilizacao,2016-12-01,26.412147
+Amazônia,pnad_taxa_subutilizacao,2017-01-01,27.274576
+Amazônia,pnad_taxa_subutilizacao,2017-02-01,28.137004
+Amazônia,pnad_taxa_subutilizacao,2017-03-01,27.947805
+Amazônia,pnad_taxa_subutilizacao,2017-04-01,27.738335
+Amazônia,pnad_taxa_subutilizacao,2017-05-01,27.535622
+Amazônia,pnad_taxa_subutilizacao,2017-06-01,27.627282
+Amazônia,pnad_taxa_subutilizacao,2017-07-01,27.715985
+Amazônia,pnad_taxa_subutilizacao,2017-08-01,27.807644
+Amazônia,pnad_taxa_subutilizacao,2017-09-01,27.670828
+Amazônia,pnad_taxa_subutilizacao,2017-10-01,27.538426
+Amazônia,pnad_taxa_subutilizacao,2017-11-01,27.40161
+Amazônia,pnad_taxa_subutilizacao,2017-12-01,28.031484
+Amazônia,pnad_taxa_subutilizacao,2018-01-01,28.682353
+Amazônia,pnad_taxa_subutilizacao,2018-02-01,29.333223
+Amazônia,pnad_taxa_subutilizacao,2018-03-01,28.9582
+Amazônia,pnad_taxa_subutilizacao,2018-04-01,28.542996
+Amazônia,pnad_taxa_subutilizacao,2018-05-01,28.141185
+Amazônia,pnad_taxa_subutilizacao,2018-06-01,28.139574
+Amazônia,pnad_taxa_subutilizacao,2018-07-01,28.138014
+Amazônia,pnad_taxa_subutilizacao,2018-08-01,28.136403
+Amazônia,pnad_taxa_subutilizacao,2018-09-01,28.026611
+Amazônia,pnad_taxa_subutilizacao,2018-10-01,27.920362
+Amazônia,pnad_taxa_subutilizacao,2018-11-01,27.810571
+Amazônia,pnad_taxa_subutilizacao,2018-12-01,28.363823
+Amazônia,pnad_taxa_subutilizacao,2019-01-01,28.935516
+Amazônia,pnad_taxa_subutilizacao,2019-02-01,29.50721
+Amazônia,pnad_taxa_subutilizacao,2019-03-01,29.281556
+Amazônia,pnad_taxa_subutilizacao,2019-04-01,29.031725
+Amazônia,pnad_taxa_subutilizacao,2019-05-01,28.789953
+Amazônia,pnad_taxa_subutilizacao,2019-06-01,28.06962
+Amazônia,pnad_taxa_subutilizacao,2019-07-01,27.372524
+Amazônia,pnad_taxa_subutilizacao,2019-08-01,26.652191
+Amazônia,pnad_taxa_subutilizacao,2019-09-01,26.355156
+Amazônia,pnad_taxa_subutilizacao,2019-10-01,26.067703
+Amazônia,pnad_taxa_subutilizacao,2019-11-01,25.770668
+Amazônia,pnad_taxa_subutilizacao,2019-12-01,26.27622
+Amazônia,pnad_taxa_subutilizacao,2020-01-01,26.798623
+Amazônia,pnad_taxa_subutilizacao,2020-02-01,27.321026
+Amazônia,pnad_taxa_subutilizacao,2020-03-01,28.239379
+Amazônia,pnad_taxa_subutilizacao,2020-04-01,29.221067
+Amazônia,pnad_taxa_subutilizacao,2020-05-01,30.171088
+Amazônia,pnad_taxa_subutilizacao,2020-06-01,30.634369
+Amazônia,pnad_taxa_subutilizacao,2020-07-01,31.082706
+Amazônia,pnad_taxa_subutilizacao,2020-08-01,31.545988
+Amazônia,pnad_taxa_subutilizacao,2020-09-01,31.226251
+Amazônia,pnad_taxa_subutilizacao,2020-10-01,30.916828
+Amazônia,pnad_taxa_subutilizacao,2020-11-01,30.597091
+Amazônia,pnad_taxa_subutilizacao,2020-12-01,31.754614
+Amazônia,pnad_taxa_subutilizacao,2021-01-01,32.950721
+Amazônia,pnad_taxa_subutilizacao,2021-02-01,34.146828
+Amazônia,pnad_taxa_subutilizacao,2021-03-01,33.673206
+Amazônia,pnad_taxa_subutilizacao,2021-04-01,33.148839
+Amazônia,pnad_taxa_subutilizacao,2021-05-01,32.641386
+Amazônia,pnad_taxa_subutilizacao,2021-06-01,31.434612
+Amazônia,pnad_taxa_subutilizacao,2021-07-01,30.266766
+Amazônia,pnad_taxa_subutilizacao,2021-08-01,29.059992
+Amazônia,pnad_taxa_subutilizacao,2021-09-01,28.280111
+Amazônia,pnad_taxa_subutilizacao,2021-10-01,27.525388
+Amazônia,pnad_taxa_subutilizacao,2021-11-01,26.745507
+Amazônia,pnad_taxa_subutilizacao,2021-12-01,26.703667
+Amazônia,pnad_taxa_subutilizacao,2022-01-01,26.660431
+Amazônia,pnad_taxa_subutilizacao,2022-02-01,26.617196
+Amazônia,pnad_taxa_subutilizacao,2022-03-01,25.879537
+Amazônia,pnad_taxa_subutilizacao,2022-04-01,25.062843
+Amazônia,pnad_taxa_subutilizacao,2022-05-01,24.272494
+Amazônia,pnad_taxa_subutilizacao,2022-06-01,23.622528
+Amazônia,pnad_taxa_subutilizacao,2022-07-01,22.993529
+Amazônia,pnad_taxa_subutilizacao,2022-08-01,22.343563
+Amazônia,pnad_taxa_subutilizacao,2022-09-01,21.728384
+Amazônia,pnad_taxa_subutilizacao,2022-10-01,21.133049
+Amazônia,pnad_taxa_subutilizacao,2022-11-01,20.51787
+Amazônia,pnad_taxa_subutilizacao,2022-12-01,21.109126
+Amazônia,pnad_taxa_subutilizacao,2023-01-01,21.72009
+Amazônia,pnad_taxa_subutilizacao,2023-02-01,22.331055
+Amazônia,pnad_taxa_subutilizacao,2023-03-01,21.966834
+Amazônia,pnad_taxa_subutilizacao,2023-04-01,21.563588
+Amazônia,pnad_taxa_subutilizacao,2023-05-01,21.173351
+Amazônia,pnad_taxa_subutilizacao,2023-06-01,20.985571
+Amazônia,pnad_taxa_subutilizacao,2023-07-01,20.803849
+Amazônia,pnad_taxa_subutilizacao,2023-08-01,20.61607
+Amazônia,pnad_taxa_subutilizacao,2023-09-01,20.398653
+Amazônia,pnad_taxa_subutilizacao,2023-10-01,20.188249
+Amazônia,pnad_taxa_subutilizacao,2023-11-01,19.970833
+Amazônia,pnad_taxa_subutilizacao,2023-12-01,20.48101
+Amazônia,pnad_taxa_subutilizacao,2024-01-01,21.008194
+Amazônia,pnad_taxa_subutilizacao,2024-02-01,21.535377
+Amazônia,pnad_taxa_subutilizacao,2024-03-01,20.830564
+Amazônia,pnad_taxa_subutilizacao,2024-04-01,20.077143
+Amazônia,pnad_taxa_subutilizacao,2024-05-01,19.348025
+Amazônia,pnad_taxa_subutilizacao,2024-06-01,18.750105
+Amazônia,pnad_taxa_subutilizacao,2024-07-01,18.171473
+Amazônia,pnad_taxa_subutilizacao,2024-08-01,17.573553
+Amazônia,pnad_taxa_subutilizacao,2024-09-01,17.620604
+Amazônia,pnad_taxa_subutilizacao,2024-10-01,17.666137
+Amazônia,pnad_taxa_subutilizacao,2024-11-01,17.713188
+Amazônia,pnad_taxa_subutilizacao,2024-12-01,18.205184
+Amazônia,pnad_taxa_subutilizacao,2025-01-01,18.713581
+Amazônia,pnad_taxa_subutilizacao,2025-02-01,19.221977
+Amazônia,pnad_taxa_subutilizacao,2025-03-01,18.648147
+Amazônia,pnad_taxa_subutilizacao,2025-04-01,18.012834
+Amazônia,pnad_taxa_subutilizacao,2025-05-01,17.398016
+Amazônia,pnad_taxa_subutilizacao,2025-06-01,17.125297
+Amazônia,pnad_taxa_subutilizacao,2025-07-01,16.861374
+Amazônia,pnad_taxa_subutilizacao,2025-08-01,16.588655
+Amazônia,pnad_taxa_subutilizacao,2025-09-01,16.386061
+Amazônia,pnad_taxa_subutilizacao,2025-10-01,16.190002
+Amazônia,pnad_taxa_subutilizacao,2025-11-01,15.987408
+Amazônia,pnad_taxa_subutilizacao,2025-12-01,16.767944
+Amazônia,pnad_taxa_subutilizacao,2026-01-01,17.574497
+Amazônia,pnad_taxa_subutilizacao,2026-02-01,18.38105
+Amazônia,pnad_taxa_subutilizacao,2026-03-01,17.677696
+Amazônia,pnad_taxa_subutilizacao,2026-04-01,16.898983
+Amazônia,pnad_taxa_subutilizacao,2026-05-01,16.145389
+Amazônia,pnad_taxa_subutilizacao,2026-06-01,16.123766
+Amazônia,pnad_taxa_subutilizacao,2026-07-01,16.10284
+Amazônia,pnad_taxa_subutilizacao,2026-08-01,16.081218
 Amazônia,proxy_alimentos_12m,2012-01-01,4.114202
 Amazônia,proxy_alimentos_12m,2012-02-01,4.749489
 Amazônia,proxy_alimentos_12m,2012-03-01,4.863291
@@ -10725,38 +10900,38 @@ Brasil espelho,internacoes_causas_evitaveis,2019-12-01,171693
 Brasil espelho,internacoes_causas_evitaveis,2020-01-01,176204
 Brasil espelho,internacoes_causas_evitaveis,2020-02-01,171237
 Brasil espelho,internacoes_causas_evitaveis,2020-03-01,168784
-Brasil espelho,internacoes_causas_evitaveis,2020-04-01,127129
-Brasil espelho,internacoes_causas_evitaveis,2020-05-01,118511
-Brasil espelho,internacoes_causas_evitaveis,2020-06-01,115013
-Brasil espelho,internacoes_causas_evitaveis,2020-07-01,120161
-Brasil espelho,internacoes_causas_evitaveis,2020-08-01,123427
-Brasil espelho,internacoes_causas_evitaveis,2020-09-01,124908
-Brasil espelho,internacoes_causas_evitaveis,2020-10-01,133279
-Brasil espelho,internacoes_causas_evitaveis,2020-11-01,131204
-Brasil espelho,internacoes_causas_evitaveis,2020-12-01,123379
-Brasil espelho,internacoes_causas_evitaveis,2021-01-01,127235
-Brasil espelho,internacoes_causas_evitaveis,2021-02-01,125402
-Brasil espelho,internacoes_causas_evitaveis,2021-03-01,120126
-Brasil espelho,internacoes_causas_evitaveis,2021-04-01,112502
-Brasil espelho,internacoes_causas_evitaveis,2021-05-01,120637
-Brasil espelho,internacoes_causas_evitaveis,2021-06-01,124315
-Brasil espelho,internacoes_causas_evitaveis,2021-07-01,134302
-Brasil espelho,internacoes_causas_evitaveis,2021-08-01,144756
-Brasil espelho,internacoes_causas_evitaveis,2021-09-01,148190
-Brasil espelho,internacoes_causas_evitaveis,2021-10-01,149581
-Brasil espelho,internacoes_causas_evitaveis,2021-11-01,155353
-Brasil espelho,internacoes_causas_evitaveis,2021-12-01,158307
-Brasil espelho,internacoes_causas_evitaveis,2022-01-01,157428
-Brasil espelho,internacoes_causas_evitaveis,2022-02-01,142003
-Brasil espelho,internacoes_causas_evitaveis,2022-03-01,162179
-Brasil espelho,internacoes_causas_evitaveis,2022-04-01,166666
-Brasil espelho,internacoes_causas_evitaveis,2022-05-01,175477
-Brasil espelho,internacoes_causas_evitaveis,2022-06-01,171441
-Brasil espelho,internacoes_causas_evitaveis,2022-07-01,175057
-Brasil espelho,internacoes_causas_evitaveis,2022-08-01,178736
-Brasil espelho,internacoes_causas_evitaveis,2022-09-01,174648
-Brasil espelho,internacoes_causas_evitaveis,2022-10-01,174337
-Brasil espelho,internacoes_causas_evitaveis,2022-11-01,168227
+Brasil espelho,internacoes_causas_evitaveis,2020-04-01,131261
+Brasil espelho,internacoes_causas_evitaveis,2020-05-01,151605
+Brasil espelho,internacoes_causas_evitaveis,2020-06-01,173780
+Brasil espelho,internacoes_causas_evitaveis,2020-07-01,199629
+Brasil espelho,internacoes_causas_evitaveis,2020-08-01,200865
+Brasil espelho,internacoes_causas_evitaveis,2020-09-01,186775
+Brasil espelho,internacoes_causas_evitaveis,2020-10-01,184661
+Brasil espelho,internacoes_causas_evitaveis,2020-11-01,178825
+Brasil espelho,internacoes_causas_evitaveis,2020-12-01,182279
+Brasil espelho,internacoes_causas_evitaveis,2021-01-01,199924
+Brasil espelho,internacoes_causas_evitaveis,2021-02-01,204771
+Brasil espelho,internacoes_causas_evitaveis,2021-03-01,261049
+Brasil espelho,internacoes_causas_evitaveis,2021-04-01,290286
+Brasil espelho,internacoes_causas_evitaveis,2021-05-01,298458
+Brasil espelho,internacoes_causas_evitaveis,2021-06-01,299170
+Brasil espelho,internacoes_causas_evitaveis,2021-07-01,268417
+Brasil espelho,internacoes_causas_evitaveis,2021-08-01,234764
+Brasil espelho,internacoes_causas_evitaveis,2021-09-01,203335
+Brasil espelho,internacoes_causas_evitaveis,2021-10-01,186033
+Brasil espelho,internacoes_causas_evitaveis,2021-11-01,180601
+Brasil espelho,internacoes_causas_evitaveis,2021-12-01,178347
+Brasil espelho,internacoes_causas_evitaveis,2022-01-01,191947
+Brasil espelho,internacoes_causas_evitaveis,2022-02-01,191019
+Brasil espelho,internacoes_causas_evitaveis,2022-03-01,187749
+Brasil espelho,internacoes_causas_evitaveis,2022-04-01,180569
+Brasil espelho,internacoes_causas_evitaveis,2022-05-01,184075
+Brasil espelho,internacoes_causas_evitaveis,2022-06-01,174100
+Brasil espelho,internacoes_causas_evitaveis,2022-07-01,175877
+Brasil espelho,internacoes_causas_evitaveis,2022-08-01,179107
+Brasil espelho,internacoes_causas_evitaveis,2022-09-01,174717
+Brasil espelho,internacoes_causas_evitaveis,2022-10-01,174364
+Brasil espelho,internacoes_causas_evitaveis,2022-11-01,168234
 Brasil espelho,internacoes_causas_evitaveis,2022-12-01,165866
 Brasil espelho,internacoes_causas_evitaveis,2023-01-01,168003
 Brasil espelho,internacoes_causas_evitaveis,2023-02-01,164685
@@ -11668,6 +11843,181 @@ Brasil espelho,pnad_taxa_informalidade,2026-05-01,37.427312
 Brasil espelho,pnad_taxa_informalidade,2026-06-01,37.436877
 Brasil espelho,pnad_taxa_informalidade,2026-07-01,37.446133
 Brasil espelho,pnad_taxa_informalidade,2026-08-01,37.455698
+Brasil espelho,pnad_taxa_subutilizacao,2012-02-01,20.813892
+Brasil espelho,pnad_taxa_subutilizacao,2012-03-01,20.187012
+Brasil espelho,pnad_taxa_subutilizacao,2012-04-01,19.516899
+Brasil espelho,pnad_taxa_subutilizacao,2012-05-01,18.868403
+Brasil espelho,pnad_taxa_subutilizacao,2012-06-01,18.233824
+Brasil espelho,pnad_taxa_subutilizacao,2012-07-01,17.619715
+Brasil espelho,pnad_taxa_subutilizacao,2012-08-01,16.985136
+Brasil espelho,pnad_taxa_subutilizacao,2012-09-01,16.870805
+Brasil espelho,pnad_taxa_subutilizacao,2012-10-01,16.760162
+Brasil espelho,pnad_taxa_subutilizacao,2012-11-01,16.645831
+Brasil espelho,pnad_taxa_subutilizacao,2012-12-01,17.032842
+Brasil espelho,pnad_taxa_subutilizacao,2013-01-01,17.432754
+Brasil espelho,pnad_taxa_subutilizacao,2013-02-01,17.832666
+Brasil espelho,pnad_taxa_subutilizacao,2013-03-01,17.50294
+Brasil espelho,pnad_taxa_subutilizacao,2013-04-01,17.137887
+Brasil espelho,pnad_taxa_subutilizacao,2013-05-01,16.784609
+Brasil espelho,pnad_taxa_subutilizacao,2013-06-01,16.49918
+Brasil espelho,pnad_taxa_subutilizacao,2013-07-01,16.222958
+Brasil espelho,pnad_taxa_subutilizacao,2013-08-01,15.937529
+Brasil espelho,pnad_taxa_subutilizacao,2013-09-01,15.580329
+Brasil espelho,pnad_taxa_subutilizacao,2013-10-01,15.234652
+Brasil espelho,pnad_taxa_subutilizacao,2013-11-01,14.877452
+Brasil espelho,pnad_taxa_subutilizacao,2013-12-01,15.09266
+Brasil espelho,pnad_taxa_subutilizacao,2014-01-01,15.315042
+Brasil espelho,pnad_taxa_subutilizacao,2014-02-01,15.537424
+Brasil espelho,pnad_taxa_subutilizacao,2014-03-01,15.330481
+Brasil espelho,pnad_taxa_subutilizacao,2014-04-01,15.101366
+Brasil espelho,pnad_taxa_subutilizacao,2014-05-01,14.879642
+Brasil espelho,pnad_taxa_subutilizacao,2014-06-01,14.853911
+Brasil espelho,pnad_taxa_subutilizacao,2014-07-01,14.82901
+Brasil espelho,pnad_taxa_subutilizacao,2014-08-01,14.803278
+Brasil espelho,pnad_taxa_subutilizacao,2014-09-01,14.833912
+Brasil espelho,pnad_taxa_subutilizacao,2014-10-01,14.863558
+Brasil espelho,pnad_taxa_subutilizacao,2014-11-01,14.894192
+Brasil espelho,pnad_taxa_subutilizacao,2014-12-01,15.430184
+Brasil espelho,pnad_taxa_subutilizacao,2015-01-01,15.984043
+Brasil espelho,pnad_taxa_subutilizacao,2015-02-01,16.537902
+Brasil espelho,pnad_taxa_subutilizacao,2015-03-01,16.755105
+Brasil espelho,pnad_taxa_subutilizacao,2015-04-01,16.99558
+Brasil espelho,pnad_taxa_subutilizacao,2015-05-01,17.228298
+Brasil espelho,pnad_taxa_subutilizacao,2015-06-01,17.522331
+Brasil espelho,pnad_taxa_subutilizacao,2015-07-01,17.806879
+Brasil espelho,pnad_taxa_subutilizacao,2015-08-01,18.100912
+Brasil espelho,pnad_taxa_subutilizacao,2015-09-01,17.85385
+Brasil espelho,pnad_taxa_subutilizacao,2015-10-01,17.614758
+Brasil espelho,pnad_taxa_subutilizacao,2015-11-01,17.367697
+Brasil espelho,pnad_taxa_subutilizacao,2015-12-01,18.025351
+Brasil espelho,pnad_taxa_subutilizacao,2016-01-01,18.704927
+Brasil espelho,pnad_taxa_subutilizacao,2016-02-01,19.384503
+Brasil espelho,pnad_taxa_subutilizacao,2016-03-01,19.870725
+Brasil espelho,pnad_taxa_subutilizacao,2016-04-01,20.390479
+Brasil espelho,pnad_taxa_subutilizacao,2016-05-01,20.893467
+Brasil espelho,pnad_taxa_subutilizacao,2016-06-01,21.018416
+Brasil espelho,pnad_taxa_subutilizacao,2016-07-01,21.139335
+Brasil espelho,pnad_taxa_subutilizacao,2016-08-01,21.264285
+Brasil espelho,pnad_taxa_subutilizacao,2016-09-01,21.594272
+Brasil espelho,pnad_taxa_subutilizacao,2016-10-01,21.913614
+Brasil espelho,pnad_taxa_subutilizacao,2016-11-01,22.2436
+Brasil espelho,pnad_taxa_subutilizacao,2016-12-01,22.844424
+Brasil espelho,pnad_taxa_subutilizacao,2017-01-01,23.465274
+Brasil espelho,pnad_taxa_subutilizacao,2017-02-01,24.086125
+Brasil espelho,pnad_taxa_subutilizacao,2017-03-01,23.987059
+Brasil espelho,pnad_taxa_subutilizacao,2017-04-01,23.877378
+Brasil espelho,pnad_taxa_subutilizacao,2017-05-01,23.771235
+Brasil espelho,pnad_taxa_subutilizacao,2017-06-01,23.82274
+Brasil espelho,pnad_taxa_subutilizacao,2017-07-01,23.872584
+Brasil espelho,pnad_taxa_subutilizacao,2017-08-01,23.924089
+Brasil espelho,pnad_taxa_subutilizacao,2017-09-01,23.804474
+Brasil espelho,pnad_taxa_subutilizacao,2017-10-01,23.688719
+Brasil espelho,pnad_taxa_subutilizacao,2017-11-01,23.569104
+Brasil espelho,pnad_taxa_subutilizacao,2017-12-01,23.934475
+Brasil espelho,pnad_taxa_subutilizacao,2018-01-01,24.312025
+Brasil espelho,pnad_taxa_subutilizacao,2018-02-01,24.689575
+Brasil espelho,pnad_taxa_subutilizacao,2018-03-01,24.65814
+Brasil espelho,pnad_taxa_subutilizacao,2018-04-01,24.623337
+Brasil espelho,pnad_taxa_subutilizacao,2018-05-01,24.589656
+Brasil espelho,pnad_taxa_subutilizacao,2018-06-01,24.447598
+Brasil espelho,pnad_taxa_subutilizacao,2018-07-01,24.310123
+Brasil espelho,pnad_taxa_subutilizacao,2018-08-01,24.168065
+Brasil espelho,pnad_taxa_subutilizacao,2018-09-01,24.058138
+Brasil espelho,pnad_taxa_subutilizacao,2018-10-01,23.951756
+Brasil espelho,pnad_taxa_subutilizacao,2018-11-01,23.841829
+Brasil espelho,pnad_taxa_subutilizacao,2018-12-01,24.232082
+Brasil espelho,pnad_taxa_subutilizacao,2019-01-01,24.635343
+Brasil espelho,pnad_taxa_subutilizacao,2019-02-01,25.038604
+Brasil espelho,pnad_taxa_subutilizacao,2019-03-01,24.979167
+Brasil espelho,pnad_taxa_subutilizacao,2019-04-01,24.913361
+Brasil espelho,pnad_taxa_subutilizacao,2019-05-01,24.849678
+Brasil espelho,pnad_taxa_subutilizacao,2019-06-01,24.601206
+Brasil espelho,pnad_taxa_subutilizacao,2019-07-01,24.36075
+Brasil espelho,pnad_taxa_subutilizacao,2019-08-01,24.112278
+Brasil espelho,pnad_taxa_subutilizacao,2019-09-01,23.748083
+Brasil espelho,pnad_taxa_subutilizacao,2019-10-01,23.395636
+Brasil espelho,pnad_taxa_subutilizacao,2019-11-01,23.031441
+Brasil espelho,pnad_taxa_subutilizacao,2019-12-01,23.495564
+Brasil espelho,pnad_taxa_subutilizacao,2020-01-01,23.975158
+Brasil espelho,pnad_taxa_subutilizacao,2020-02-01,24.454751
+Brasil espelho,pnad_taxa_subutilizacao,2020-03-01,26.023062
+Brasil espelho,pnad_taxa_subutilizacao,2020-04-01,27.699533
+Brasil espelho,pnad_taxa_subutilizacao,2020-05-01,29.321924
+Brasil espelho,pnad_taxa_subutilizacao,2020-06-01,29.702468
+Brasil espelho,pnad_taxa_subutilizacao,2020-07-01,30.070737
+Brasil espelho,pnad_taxa_subutilizacao,2020-08-01,30.451282
+Brasil espelho,pnad_taxa_subutilizacao,2020-09-01,29.911588
+Brasil espelho,pnad_taxa_subutilizacao,2020-10-01,29.389303
+Brasil espelho,pnad_taxa_subutilizacao,2020-11-01,28.849609
+Brasil espelho,pnad_taxa_subutilizacao,2020-12-01,29.104005
+Brasil espelho,pnad_taxa_subutilizacao,2021-01-01,29.366881
+Brasil espelho,pnad_taxa_subutilizacao,2021-02-01,29.629756
+Brasil espelho,pnad_taxa_subutilizacao,2021-03-01,29.290364
+Brasil espelho,pnad_taxa_subutilizacao,2021-04-01,28.914608
+Brasil espelho,pnad_taxa_subutilizacao,2021-05-01,28.550973
+Brasil espelho,pnad_taxa_subutilizacao,2021-06-01,27.883258
+Brasil espelho,pnad_taxa_subutilizacao,2021-07-01,27.237084
+Brasil espelho,pnad_taxa_subutilizacao,2021-08-01,26.569369
+Brasil espelho,pnad_taxa_subutilizacao,2021-09-01,25.815554
+Brasil espelho,pnad_taxa_subutilizacao,2021-10-01,25.086055000000002
+Brasil espelho,pnad_taxa_subutilizacao,2021-11-01,24.33224
+Brasil espelho,pnad_taxa_subutilizacao,2021-12-01,23.96842
+Brasil espelho,pnad_taxa_subutilizacao,2022-01-01,23.592474
+Brasil espelho,pnad_taxa_subutilizacao,2022-02-01,23.216527
+Brasil espelho,pnad_taxa_subutilizacao,2022-03-01,22.599579
+Brasil espelho,pnad_taxa_subutilizacao,2022-04-01,21.916529
+Brasil espelho,pnad_taxa_subutilizacao,2022-05-01,21.255513
+Brasil espelho,pnad_taxa_subutilizacao,2022-06-01,20.874686
+Brasil espelho,pnad_taxa_subutilizacao,2022-07-01,20.506145
+Brasil espelho,pnad_taxa_subutilizacao,2022-08-01,20.125318
+Brasil espelho,pnad_taxa_subutilizacao,2022-09-01,19.577499
+Brasil espelho,pnad_taxa_subutilizacao,2022-10-01,19.047352
+Brasil espelho,pnad_taxa_subutilizacao,2022-11-01,18.499533
+Brasil espelho,pnad_taxa_subutilizacao,2022-12-01,18.628763
+Brasil espelho,pnad_taxa_subutilizacao,2023-01-01,18.7623
+Brasil espelho,pnad_taxa_subutilizacao,2023-02-01,18.895837
+Brasil espelho,pnad_taxa_subutilizacao,2023-03-01,18.564866
+Brasil espelho,pnad_taxa_subutilizacao,2023-04-01,18.198433
+Brasil espelho,pnad_taxa_subutilizacao,2023-05-01,17.843821
+Brasil espelho,pnad_taxa_subutilizacao,2023-06-01,17.760152
+Brasil espelho,pnad_taxa_subutilizacao,2023-07-01,17.679183
+Brasil espelho,pnad_taxa_subutilizacao,2023-08-01,17.595515
+Brasil espelho,pnad_taxa_subutilizacao,2023-09-01,17.491827
+Brasil espelho,pnad_taxa_subutilizacao,2023-10-01,17.391483
+Brasil espelho,pnad_taxa_subutilizacao,2023-11-01,17.287795
+Brasil espelho,pnad_taxa_subutilizacao,2023-12-01,17.497302
+Brasil espelho,pnad_taxa_subutilizacao,2024-01-01,17.713792
+Brasil espelho,pnad_taxa_subutilizacao,2024-02-01,17.930282
+Brasil espelho,pnad_taxa_subutilizacao,2024-03-01,17.445137
+Brasil espelho,pnad_taxa_subutilizacao,2024-04-01,16.926535
+Brasil espelho,pnad_taxa_subutilizacao,2024-05-01,16.424662
+Brasil espelho,pnad_taxa_subutilizacao,2024-06-01,16.167657
+Brasil espelho,pnad_taxa_subutilizacao,2024-07-01,15.918943
+Brasil espelho,pnad_taxa_subutilizacao,2024-08-01,15.661939
+Brasil espelho,pnad_taxa_subutilizacao,2024-09-01,15.516169
+Brasil espelho,pnad_taxa_subutilizacao,2024-10-01,15.3751
+Brasil espelho,pnad_taxa_subutilizacao,2024-11-01,15.22933
+Brasil espelho,pnad_taxa_subutilizacao,2024-12-01,15.440904
+Brasil espelho,pnad_taxa_subutilizacao,2025-01-01,15.659531
+Brasil espelho,pnad_taxa_subutilizacao,2025-02-01,15.878158
+Brasil espelho,pnad_taxa_subutilizacao,2025-03-01,15.415936
+Brasil espelho,pnad_taxa_subutilizacao,2025-04-01,14.904191
+Brasil espelho,pnad_taxa_subutilizacao,2025-05-01,14.408953
+Brasil espelho,pnad_taxa_subutilizacao,2025-06-01,14.235387
+Brasil espelho,pnad_taxa_subutilizacao,2025-07-01,14.06742
+Brasil espelho,pnad_taxa_subutilizacao,2025-08-01,13.893855
+Brasil espelho,pnad_taxa_subutilizacao,2025-09-01,13.741276
+Brasil espelho,pnad_taxa_subutilizacao,2025-10-01,13.593619
+Brasil espelho,pnad_taxa_subutilizacao,2025-11-01,13.44104
+Brasil espelho,pnad_taxa_subutilizacao,2025-12-01,13.726273
+Brasil espelho,pnad_taxa_subutilizacao,2026-01-01,14.021014
+Brasil espelho,pnad_taxa_subutilizacao,2026-02-01,14.315756
+Brasil espelho,pnad_taxa_subutilizacao,2026-03-01,13.870245
+Brasil espelho,pnad_taxa_subutilizacao,2026-04-01,13.377001
+Brasil espelho,pnad_taxa_subutilizacao,2026-05-01,12.899668
+Brasil espelho,pnad_taxa_subutilizacao,2026-06-01,12.937528
+Brasil espelho,pnad_taxa_subutilizacao,2026-07-01,12.974167
+Brasil espelho,pnad_taxa_subutilizacao,2026-08-01,13.012027
 Brasil espelho,proxy_alimentos_12m,2012-01-01,4.598432
 Brasil espelho,proxy_alimentos_12m,2012-02-01,4.943178
 Brasil espelho,proxy_alimentos_12m,2012-03-01,4.459721
@@ -17254,38 +17604,38 @@ Cerrado Central,internacoes_causas_evitaveis,2019-12-01,14210
 Cerrado Central,internacoes_causas_evitaveis,2020-01-01,14653
 Cerrado Central,internacoes_causas_evitaveis,2020-02-01,14349
 Cerrado Central,internacoes_causas_evitaveis,2020-03-01,14758
-Cerrado Central,internacoes_causas_evitaveis,2020-04-01,11500
-Cerrado Central,internacoes_causas_evitaveis,2020-05-01,10282
-Cerrado Central,internacoes_causas_evitaveis,2020-06-01,10085
-Cerrado Central,internacoes_causas_evitaveis,2020-07-01,9415
-Cerrado Central,internacoes_causas_evitaveis,2020-08-01,9341
-Cerrado Central,internacoes_causas_evitaveis,2020-09-01,9223
-Cerrado Central,internacoes_causas_evitaveis,2020-10-01,10103
-Cerrado Central,internacoes_causas_evitaveis,2020-11-01,9908
-Cerrado Central,internacoes_causas_evitaveis,2020-12-01,10278
-Cerrado Central,internacoes_causas_evitaveis,2021-01-01,10567
-Cerrado Central,internacoes_causas_evitaveis,2021-02-01,10373
-Cerrado Central,internacoes_causas_evitaveis,2021-03-01,9526
-Cerrado Central,internacoes_causas_evitaveis,2021-04-01,8862
-Cerrado Central,internacoes_causas_evitaveis,2021-05-01,9740
-Cerrado Central,internacoes_causas_evitaveis,2021-06-01,9890
-Cerrado Central,internacoes_causas_evitaveis,2021-07-01,10086
-Cerrado Central,internacoes_causas_evitaveis,2021-08-01,10340
-Cerrado Central,internacoes_causas_evitaveis,2021-09-01,11365
-Cerrado Central,internacoes_causas_evitaveis,2021-10-01,11715
-Cerrado Central,internacoes_causas_evitaveis,2021-11-01,12040
-Cerrado Central,internacoes_causas_evitaveis,2021-12-01,12681
-Cerrado Central,internacoes_causas_evitaveis,2022-01-01,13280
-Cerrado Central,internacoes_causas_evitaveis,2022-02-01,11452
-Cerrado Central,internacoes_causas_evitaveis,2022-03-01,13557
-Cerrado Central,internacoes_causas_evitaveis,2022-04-01,13678
-Cerrado Central,internacoes_causas_evitaveis,2022-05-01,14489
-Cerrado Central,internacoes_causas_evitaveis,2022-06-01,13848
-Cerrado Central,internacoes_causas_evitaveis,2022-07-01,14230
-Cerrado Central,internacoes_causas_evitaveis,2022-08-01,14319
-Cerrado Central,internacoes_causas_evitaveis,2022-09-01,13994
-Cerrado Central,internacoes_causas_evitaveis,2022-10-01,14066
-Cerrado Central,internacoes_causas_evitaveis,2022-11-01,13695
+Cerrado Central,internacoes_causas_evitaveis,2020-04-01,11569
+Cerrado Central,internacoes_causas_evitaveis,2020-05-01,10931
+Cerrado Central,internacoes_causas_evitaveis,2020-06-01,12790
+Cerrado Central,internacoes_causas_evitaveis,2020-07-01,15543
+Cerrado Central,internacoes_causas_evitaveis,2020-08-01,18258
+Cerrado Central,internacoes_causas_evitaveis,2020-09-01,16919
+Cerrado Central,internacoes_causas_evitaveis,2020-10-01,17408
+Cerrado Central,internacoes_causas_evitaveis,2020-11-01,14874
+Cerrado Central,internacoes_causas_evitaveis,2020-12-01,15150
+Cerrado Central,internacoes_causas_evitaveis,2021-01-01,16575
+Cerrado Central,internacoes_causas_evitaveis,2021-02-01,17522
+Cerrado Central,internacoes_causas_evitaveis,2021-03-01,23440
+Cerrado Central,internacoes_causas_evitaveis,2021-04-01,26599
+Cerrado Central,internacoes_causas_evitaveis,2021-05-01,24719
+Cerrado Central,internacoes_causas_evitaveis,2021-06-01,26130
+Cerrado Central,internacoes_causas_evitaveis,2021-07-01,25184
+Cerrado Central,internacoes_causas_evitaveis,2021-08-01,23306
+Cerrado Central,internacoes_causas_evitaveis,2021-09-01,20046
+Cerrado Central,internacoes_causas_evitaveis,2021-10-01,17554
+Cerrado Central,internacoes_causas_evitaveis,2021-11-01,15290
+Cerrado Central,internacoes_causas_evitaveis,2021-12-01,14859
+Cerrado Central,internacoes_causas_evitaveis,2022-01-01,16522
+Cerrado Central,internacoes_causas_evitaveis,2022-02-01,15507
+Cerrado Central,internacoes_causas_evitaveis,2022-03-01,15826
+Cerrado Central,internacoes_causas_evitaveis,2022-04-01,15014
+Cerrado Central,internacoes_causas_evitaveis,2022-05-01,15457
+Cerrado Central,internacoes_causas_evitaveis,2022-06-01,14184
+Cerrado Central,internacoes_causas_evitaveis,2022-07-01,14419
+Cerrado Central,internacoes_causas_evitaveis,2022-08-01,14420
+Cerrado Central,internacoes_causas_evitaveis,2022-09-01,14016
+Cerrado Central,internacoes_causas_evitaveis,2022-10-01,14087
+Cerrado Central,internacoes_causas_evitaveis,2022-11-01,13701
 Cerrado Central,internacoes_causas_evitaveis,2022-12-01,13028
 Cerrado Central,internacoes_causas_evitaveis,2023-01-01,13843
 Cerrado Central,internacoes_causas_evitaveis,2023-02-01,14417
@@ -18197,6 +18547,181 @@ Cerrado Central,pnad_taxa_informalidade,2026-05-01,33.594446
 Cerrado Central,pnad_taxa_informalidade,2026-06-01,33.608041
 Cerrado Central,pnad_taxa_informalidade,2026-07-01,33.621198
 Cerrado Central,pnad_taxa_informalidade,2026-08-01,33.634793
+Cerrado Central,pnad_taxa_subutilizacao,2012-02-01,17.410389
+Cerrado Central,pnad_taxa_subutilizacao,2012-03-01,16.551781
+Cerrado Central,pnad_taxa_subutilizacao,2012-04-01,15.63396
+Cerrado Central,pnad_taxa_subutilizacao,2012-05-01,14.745745
+Cerrado Central,pnad_taxa_subutilizacao,2012-06-01,14.074926
+Cerrado Central,pnad_taxa_subutilizacao,2012-07-01,13.425745
+Cerrado Central,pnad_taxa_subutilizacao,2012-08-01,12.754926
+Cerrado Central,pnad_taxa_subutilizacao,2012-09-01,12.91127
+Cerrado Central,pnad_taxa_subutilizacao,2012-10-01,13.062571
+Cerrado Central,pnad_taxa_subutilizacao,2012-11-01,13.218915
+Cerrado Central,pnad_taxa_subutilizacao,2012-12-01,13.592185
+Cerrado Central,pnad_taxa_subutilizacao,2013-01-01,13.977897
+Cerrado Central,pnad_taxa_subutilizacao,2013-02-01,14.363609
+Cerrado Central,pnad_taxa_subutilizacao,2013-03-01,13.958952
+Cerrado Central,pnad_taxa_subutilizacao,2013-04-01,13.510938
+Cerrado Central,pnad_taxa_subutilizacao,2013-05-01,13.077377
+Cerrado Central,pnad_taxa_subutilizacao,2013-06-01,12.71703
+Cerrado Central,pnad_taxa_subutilizacao,2013-07-01,12.368308
+Cerrado Central,pnad_taxa_subutilizacao,2013-08-01,12.007962
+Cerrado Central,pnad_taxa_subutilizacao,2013-09-01,11.622049
+Cerrado Central,pnad_taxa_subutilizacao,2013-10-01,11.248584
+Cerrado Central,pnad_taxa_subutilizacao,2013-11-01,10.862671
+Cerrado Central,pnad_taxa_subutilizacao,2013-12-01,11.210543
+Cerrado Central,pnad_taxa_subutilizacao,2014-01-01,11.57001
+Cerrado Central,pnad_taxa_subutilizacao,2014-02-01,11.929477
+Cerrado Central,pnad_taxa_subutilizacao,2014-03-01,11.703762
+Cerrado Central,pnad_taxa_subutilizacao,2014-04-01,11.453864
+Cerrado Central,pnad_taxa_subutilizacao,2014-05-01,11.212026
+Cerrado Central,pnad_taxa_subutilizacao,2014-06-01,11.269389
+Cerrado Central,pnad_taxa_subutilizacao,2014-07-01,11.324902
+Cerrado Central,pnad_taxa_subutilizacao,2014-08-01,11.382265
+Cerrado Central,pnad_taxa_subutilizacao,2014-09-01,11.426105
+Cerrado Central,pnad_taxa_subutilizacao,2014-10-01,11.468532
+Cerrado Central,pnad_taxa_subutilizacao,2014-11-01,11.512372
+Cerrado Central,pnad_taxa_subutilizacao,2014-12-01,12.25376
+Cerrado Central,pnad_taxa_subutilizacao,2015-01-01,13.019861
+Cerrado Central,pnad_taxa_subutilizacao,2015-02-01,13.785962
+Cerrado Central,pnad_taxa_subutilizacao,2015-03-01,13.574623
+Cerrado Central,pnad_taxa_subutilizacao,2015-04-01,13.34064
+Cerrado Central,pnad_taxa_subutilizacao,2015-05-01,13.114205
+Cerrado Central,pnad_taxa_subutilizacao,2015-06-01,13.338656
+Cerrado Central,pnad_taxa_subutilizacao,2015-07-01,13.555867
+Cerrado Central,pnad_taxa_subutilizacao,2015-08-01,13.780319
+Cerrado Central,pnad_taxa_subutilizacao,2015-09-01,13.66705
+Cerrado Central,pnad_taxa_subutilizacao,2015-10-01,13.557434
+Cerrado Central,pnad_taxa_subutilizacao,2015-11-01,13.444165
+Cerrado Central,pnad_taxa_subutilizacao,2015-12-01,13.953496
+Cerrado Central,pnad_taxa_subutilizacao,2016-01-01,14.479804
+Cerrado Central,pnad_taxa_subutilizacao,2016-02-01,15.006113
+Cerrado Central,pnad_taxa_subutilizacao,2016-03-01,15.443039
+Cerrado Central,pnad_taxa_subutilizacao,2016-04-01,15.910098
+Cerrado Central,pnad_taxa_subutilizacao,2016-05-01,16.36209
+Cerrado Central,pnad_taxa_subutilizacao,2016-06-01,16.268977
+Cerrado Central,pnad_taxa_subutilizacao,2016-07-01,16.178868
+Cerrado Central,pnad_taxa_subutilizacao,2016-08-01,16.085756
+Cerrado Central,pnad_taxa_subutilizacao,2016-09-01,16.60428
+Cerrado Central,pnad_taxa_subutilizacao,2016-10-01,17.106078
+Cerrado Central,pnad_taxa_subutilizacao,2016-11-01,17.624603
+Cerrado Central,pnad_taxa_subutilizacao,2016-12-01,17.959198
+Cerrado Central,pnad_taxa_subutilizacao,2017-01-01,18.304946
+Cerrado Central,pnad_taxa_subutilizacao,2017-02-01,18.650694
+Cerrado Central,pnad_taxa_subutilizacao,2017-03-01,18.377024
+Cerrado Central,pnad_taxa_subutilizacao,2017-04-01,18.074031
+Cerrado Central,pnad_taxa_subutilizacao,2017-05-01,17.780812
+Cerrado Central,pnad_taxa_subutilizacao,2017-06-01,17.74299
+Cerrado Central,pnad_taxa_subutilizacao,2017-07-01,17.706387
+Cerrado Central,pnad_taxa_subutilizacao,2017-08-01,17.668565
+Cerrado Central,pnad_taxa_subutilizacao,2017-09-01,17.664224
+Cerrado Central,pnad_taxa_subutilizacao,2017-10-01,17.660024
+Cerrado Central,pnad_taxa_subutilizacao,2017-11-01,17.655683
+Cerrado Central,pnad_taxa_subutilizacao,2017-12-01,17.998347
+Cerrado Central,pnad_taxa_subutilizacao,2018-01-01,18.352433
+Cerrado Central,pnad_taxa_subutilizacao,2018-02-01,18.706518
+Cerrado Central,pnad_taxa_subutilizacao,2018-03-01,18.678307
+Cerrado Central,pnad_taxa_subutilizacao,2018-04-01,18.647072
+Cerrado Central,pnad_taxa_subutilizacao,2018-05-01,18.616845
+Cerrado Central,pnad_taxa_subutilizacao,2018-06-01,18.289201
+Cerrado Central,pnad_taxa_subutilizacao,2018-07-01,17.972125
+Cerrado Central,pnad_taxa_subutilizacao,2018-08-01,17.644481
+Cerrado Central,pnad_taxa_subutilizacao,2018-09-01,17.457221
+Cerrado Central,pnad_taxa_subutilizacao,2018-10-01,17.276001
+Cerrado Central,pnad_taxa_subutilizacao,2018-11-01,17.088741
+Cerrado Central,pnad_taxa_subutilizacao,2018-12-01,17.868314
+Cerrado Central,pnad_taxa_subutilizacao,2019-01-01,18.673873
+Cerrado Central,pnad_taxa_subutilizacao,2019-02-01,19.479431
+Cerrado Central,pnad_taxa_subutilizacao,2019-03-01,19.464432
+Cerrado Central,pnad_taxa_subutilizacao,2019-04-01,19.447825
+Cerrado Central,pnad_taxa_subutilizacao,2019-05-01,19.431754
+Cerrado Central,pnad_taxa_subutilizacao,2019-06-01,19.08634
+Cerrado Central,pnad_taxa_subutilizacao,2019-07-01,18.752068
+Cerrado Central,pnad_taxa_subutilizacao,2019-08-01,18.406653
+Cerrado Central,pnad_taxa_subutilizacao,2019-09-01,18.023262
+Cerrado Central,pnad_taxa_subutilizacao,2019-10-01,17.652238
+Cerrado Central,pnad_taxa_subutilizacao,2019-11-01,17.268847
+Cerrado Central,pnad_taxa_subutilizacao,2019-12-01,18.005062
+Cerrado Central,pnad_taxa_subutilizacao,2020-01-01,18.765817
+Cerrado Central,pnad_taxa_subutilizacao,2020-02-01,19.526573
+Cerrado Central,pnad_taxa_subutilizacao,2020-03-01,20.975616
+Cerrado Central,pnad_taxa_subutilizacao,2020-04-01,22.524593
+Cerrado Central,pnad_taxa_subutilizacao,2020-05-01,24.023604
+Cerrado Central,pnad_taxa_subutilizacao,2020-06-01,23.830722
+Cerrado Central,pnad_taxa_subutilizacao,2020-07-01,23.644062
+Cerrado Central,pnad_taxa_subutilizacao,2020-08-01,23.45118
+Cerrado Central,pnad_taxa_subutilizacao,2020-09-01,22.843923
+Cerrado Central,pnad_taxa_subutilizacao,2020-10-01,22.256255
+Cerrado Central,pnad_taxa_subutilizacao,2020-11-01,21.648998
+Cerrado Central,pnad_taxa_subutilizacao,2020-12-01,21.966391
+Cerrado Central,pnad_taxa_subutilizacao,2021-01-01,22.294363
+Cerrado Central,pnad_taxa_subutilizacao,2021-02-01,22.622335
+Cerrado Central,pnad_taxa_subutilizacao,2021-03-01,22.324422
+Cerrado Central,pnad_taxa_subutilizacao,2021-04-01,21.994589
+Cerrado Central,pnad_taxa_subutilizacao,2021-05-01,21.675397
+Cerrado Central,pnad_taxa_subutilizacao,2021-06-01,20.955243
+Cerrado Central,pnad_taxa_subutilizacao,2021-07-01,20.25832
+Cerrado Central,pnad_taxa_subutilizacao,2021-08-01,19.538166
+Cerrado Central,pnad_taxa_subutilizacao,2021-09-01,19.032719
+Cerrado Central,pnad_taxa_subutilizacao,2021-10-01,18.543577
+Cerrado Central,pnad_taxa_subutilizacao,2021-11-01,18.03813
+Cerrado Central,pnad_taxa_subutilizacao,2021-12-01,17.521131
+Cerrado Central,pnad_taxa_subutilizacao,2022-01-01,16.986899
+Cerrado Central,pnad_taxa_subutilizacao,2022-02-01,16.452667
+Cerrado Central,pnad_taxa_subutilizacao,2022-03-01,16.015895
+Cerrado Central,pnad_taxa_subutilizacao,2022-04-01,15.532327
+Cerrado Central,pnad_taxa_subutilizacao,2022-05-01,15.064357
+Cerrado Central,pnad_taxa_subutilizacao,2022-06-01,14.854055
+Cerrado Central,pnad_taxa_subutilizacao,2022-07-01,14.650537
+Cerrado Central,pnad_taxa_subutilizacao,2022-08-01,14.440234
+Cerrado Central,pnad_taxa_subutilizacao,2022-09-01,14.020142
+Cerrado Central,pnad_taxa_subutilizacao,2022-10-01,13.613601
+Cerrado Central,pnad_taxa_subutilizacao,2022-11-01,13.193509
+Cerrado Central,pnad_taxa_subutilizacao,2022-12-01,13.361265
+Cerrado Central,pnad_taxa_subutilizacao,2023-01-01,13.534613
+Cerrado Central,pnad_taxa_subutilizacao,2023-02-01,13.707961
+Cerrado Central,pnad_taxa_subutilizacao,2023-03-01,13.09952
+Cerrado Central,pnad_taxa_subutilizacao,2023-04-01,12.425889
+Cerrado Central,pnad_taxa_subutilizacao,2023-05-01,11.773987
+Cerrado Central,pnad_taxa_subutilizacao,2023-06-01,11.860695
+Cerrado Central,pnad_taxa_subutilizacao,2023-07-01,11.944606
+Cerrado Central,pnad_taxa_subutilizacao,2023-08-01,12.031314
+Cerrado Central,pnad_taxa_subutilizacao,2023-09-01,12.054033
+Cerrado Central,pnad_taxa_subutilizacao,2023-10-01,12.07602
+Cerrado Central,pnad_taxa_subutilizacao,2023-11-01,12.098739
+Cerrado Central,pnad_taxa_subutilizacao,2023-12-01,12.523796
+Cerrado Central,pnad_taxa_subutilizacao,2024-01-01,12.963022
+Cerrado Central,pnad_taxa_subutilizacao,2024-02-01,13.402248
+Cerrado Central,pnad_taxa_subutilizacao,2024-03-01,12.953189
+Cerrado Central,pnad_taxa_subutilizacao,2024-04-01,12.473161
+Cerrado Central,pnad_taxa_subutilizacao,2024-05-01,12.008617
+Cerrado Central,pnad_taxa_subutilizacao,2024-06-01,11.834889
+Cerrado Central,pnad_taxa_subutilizacao,2024-07-01,11.666766
+Cerrado Central,pnad_taxa_subutilizacao,2024-08-01,11.493038
+Cerrado Central,pnad_taxa_subutilizacao,2024-09-01,11.500494
+Cerrado Central,pnad_taxa_subutilizacao,2024-10-01,11.50771
+Cerrado Central,pnad_taxa_subutilizacao,2024-11-01,11.515166
+Cerrado Central,pnad_taxa_subutilizacao,2024-12-01,11.626833
+Cerrado Central,pnad_taxa_subutilizacao,2025-01-01,11.742223
+Cerrado Central,pnad_taxa_subutilizacao,2025-02-01,11.857613
+Cerrado Central,pnad_taxa_subutilizacao,2025-03-01,11.248605
+Cerrado Central,pnad_taxa_subutilizacao,2025-04-01,10.574347
+Cerrado Central,pnad_taxa_subutilizacao,2025-05-01,9.921839
+Cerrado Central,pnad_taxa_subutilizacao,2025-06-01,9.748952
+Cerrado Central,pnad_taxa_subutilizacao,2025-07-01,9.581642
+Cerrado Central,pnad_taxa_subutilizacao,2025-08-01,9.408754
+Cerrado Central,pnad_taxa_subutilizacao,2025-09-01,9.254636
+Cerrado Central,pnad_taxa_subutilizacao,2025-10-01,9.10549
+Cerrado Central,pnad_taxa_subutilizacao,2025-11-01,8.951372
+Cerrado Central,pnad_taxa_subutilizacao,2025-12-01,9.223915
+Cerrado Central,pnad_taxa_subutilizacao,2026-01-01,9.505542
+Cerrado Central,pnad_taxa_subutilizacao,2026-02-01,9.78717
+Cerrado Central,pnad_taxa_subutilizacao,2026-03-01,9.400605
+Cerrado Central,pnad_taxa_subutilizacao,2026-04-01,8.972622
+Cerrado Central,pnad_taxa_subutilizacao,2026-05-01,8.558445
+Cerrado Central,pnad_taxa_subutilizacao,2026-06-01,8.565157
+Cerrado Central,pnad_taxa_subutilizacao,2026-07-01,8.571651
+Cerrado Central,pnad_taxa_subutilizacao,2026-08-01,8.578362
 Cerrado Central,proxy_alimentos_12m,2012-01-01,4.030294
 Cerrado Central,proxy_alimentos_12m,2012-02-01,3.78572
 Cerrado Central,proxy_alimentos_12m,2012-03-01,4.087621
@@ -23783,36 +24308,36 @@ Minas Gerais,internacoes_causas_evitaveis,2019-12-01,19901
 Minas Gerais,internacoes_causas_evitaveis,2020-01-01,21173
 Minas Gerais,internacoes_causas_evitaveis,2020-02-01,19832
 Minas Gerais,internacoes_causas_evitaveis,2020-03-01,19154
-Minas Gerais,internacoes_causas_evitaveis,2020-04-01,15607
-Minas Gerais,internacoes_causas_evitaveis,2020-05-01,15588
-Minas Gerais,internacoes_causas_evitaveis,2020-06-01,15014
-Minas Gerais,internacoes_causas_evitaveis,2020-07-01,15655
-Minas Gerais,internacoes_causas_evitaveis,2020-08-01,15456
-Minas Gerais,internacoes_causas_evitaveis,2020-09-01,15215
-Minas Gerais,internacoes_causas_evitaveis,2020-10-01,16007
-Minas Gerais,internacoes_causas_evitaveis,2020-11-01,16074
-Minas Gerais,internacoes_causas_evitaveis,2020-12-01,14852
-Minas Gerais,internacoes_causas_evitaveis,2021-01-01,14801
-Minas Gerais,internacoes_causas_evitaveis,2021-02-01,14372
-Minas Gerais,internacoes_causas_evitaveis,2021-03-01,14354
-Minas Gerais,internacoes_causas_evitaveis,2021-04-01,12652
-Minas Gerais,internacoes_causas_evitaveis,2021-05-01,13450
-Minas Gerais,internacoes_causas_evitaveis,2021-06-01,14194
-Minas Gerais,internacoes_causas_evitaveis,2021-07-01,15755
-Minas Gerais,internacoes_causas_evitaveis,2021-08-01,16803
-Minas Gerais,internacoes_causas_evitaveis,2021-09-01,17023
-Minas Gerais,internacoes_causas_evitaveis,2021-10-01,17160
-Minas Gerais,internacoes_causas_evitaveis,2021-11-01,18049
-Minas Gerais,internacoes_causas_evitaveis,2021-12-01,19799
-Minas Gerais,internacoes_causas_evitaveis,2022-01-01,19908
-Minas Gerais,internacoes_causas_evitaveis,2022-02-01,17129
-Minas Gerais,internacoes_causas_evitaveis,2022-03-01,18978
-Minas Gerais,internacoes_causas_evitaveis,2022-04-01,19191
-Minas Gerais,internacoes_causas_evitaveis,2022-05-01,20962
-Minas Gerais,internacoes_causas_evitaveis,2022-06-01,20617
-Minas Gerais,internacoes_causas_evitaveis,2022-07-01,20414
-Minas Gerais,internacoes_causas_evitaveis,2022-08-01,21525
-Minas Gerais,internacoes_causas_evitaveis,2022-09-01,20748
+Minas Gerais,internacoes_causas_evitaveis,2020-04-01,15704
+Minas Gerais,internacoes_causas_evitaveis,2020-05-01,16166
+Minas Gerais,internacoes_causas_evitaveis,2020-06-01,16910
+Minas Gerais,internacoes_causas_evitaveis,2020-07-01,20758
+Minas Gerais,internacoes_causas_evitaveis,2020-08-01,21709
+Minas Gerais,internacoes_causas_evitaveis,2020-09-01,21078
+Minas Gerais,internacoes_causas_evitaveis,2020-10-01,21042
+Minas Gerais,internacoes_causas_evitaveis,2020-11-01,20199
+Minas Gerais,internacoes_causas_evitaveis,2020-12-01,20906
+Minas Gerais,internacoes_causas_evitaveis,2021-01-01,22975
+Minas Gerais,internacoes_causas_evitaveis,2021-02-01,23034
+Minas Gerais,internacoes_causas_evitaveis,2021-03-01,28950
+Minas Gerais,internacoes_causas_evitaveis,2021-04-01,33383
+Minas Gerais,internacoes_causas_evitaveis,2021-05-01,34810
+Minas Gerais,internacoes_causas_evitaveis,2021-06-01,34734
+Minas Gerais,internacoes_causas_evitaveis,2021-07-01,31490
+Minas Gerais,internacoes_causas_evitaveis,2021-08-01,27544
+Minas Gerais,internacoes_causas_evitaveis,2021-09-01,23634
+Minas Gerais,internacoes_causas_evitaveis,2021-10-01,21520
+Minas Gerais,internacoes_causas_evitaveis,2021-11-01,20680
+Minas Gerais,internacoes_causas_evitaveis,2021-12-01,21246
+Minas Gerais,internacoes_causas_evitaveis,2022-01-01,23537
+Minas Gerais,internacoes_causas_evitaveis,2022-02-01,23504
+Minas Gerais,internacoes_causas_evitaveis,2022-03-01,22463
+Minas Gerais,internacoes_causas_evitaveis,2022-04-01,20813
+Minas Gerais,internacoes_causas_evitaveis,2022-05-01,21733
+Minas Gerais,internacoes_causas_evitaveis,2022-06-01,20888
+Minas Gerais,internacoes_causas_evitaveis,2022-07-01,20512
+Minas Gerais,internacoes_causas_evitaveis,2022-08-01,21568
+Minas Gerais,internacoes_causas_evitaveis,2022-09-01,20751
 Minas Gerais,internacoes_causas_evitaveis,2022-10-01,20658
 Minas Gerais,internacoes_causas_evitaveis,2022-11-01,20046
 Minas Gerais,internacoes_causas_evitaveis,2022-12-01,20248
@@ -24726,6 +25251,181 @@ Minas Gerais,pnad_taxa_informalidade,2026-05-01,36.5
 Minas Gerais,pnad_taxa_informalidade,2026-06-01,36.129348
 Minas Gerais,pnad_taxa_informalidade,2026-07-01,35.770652
 Minas Gerais,pnad_taxa_informalidade,2026-08-01,35.4
+Minas Gerais,pnad_taxa_subutilizacao,2012-02-01,20
+Minas Gerais,pnad_taxa_subutilizacao,2012-03-01,19.355556
+Minas Gerais,pnad_taxa_subutilizacao,2012-04-01,18.666667
+Minas Gerais,pnad_taxa_subutilizacao,2012-05-01,18
+Minas Gerais,pnad_taxa_subutilizacao,2012-06-01,17.258696
+Minas Gerais,pnad_taxa_subutilizacao,2012-07-01,16.541304
+Minas Gerais,pnad_taxa_subutilizacao,2012-08-01,15.8
+Minas Gerais,pnad_taxa_subutilizacao,2012-09-01,15.833696
+Minas Gerais,pnad_taxa_subutilizacao,2012-10-01,15.866304
+Minas Gerais,pnad_taxa_subutilizacao,2012-11-01,15.9
+Minas Gerais,pnad_taxa_subutilizacao,2012-12-01,16.454348
+Minas Gerais,pnad_taxa_subutilizacao,2013-01-01,17.027174
+Minas Gerais,pnad_taxa_subutilizacao,2013-02-01,17.6
+Minas Gerais,pnad_taxa_subutilizacao,2013-03-01,17.096629
+Minas Gerais,pnad_taxa_subutilizacao,2013-04-01,16.539326
+Minas Gerais,pnad_taxa_subutilizacao,2013-05-01,16
+Minas Gerais,pnad_taxa_subutilizacao,2013-06-01,15.696739000000001
+Minas Gerais,pnad_taxa_subutilizacao,2013-07-01,15.403261
+Minas Gerais,pnad_taxa_subutilizacao,2013-08-01,15.1
+Minas Gerais,pnad_taxa_subutilizacao,2013-09-01,14.965217
+Minas Gerais,pnad_taxa_subutilizacao,2013-10-01,14.834783
+Minas Gerais,pnad_taxa_subutilizacao,2013-11-01,14.7
+Minas Gerais,pnad_taxa_subutilizacao,2013-12-01,14.797826
+Minas Gerais,pnad_taxa_subutilizacao,2014-01-01,14.898913
+Minas Gerais,pnad_taxa_subutilizacao,2014-02-01,15
+Minas Gerais,pnad_taxa_subutilizacao,2014-03-01,14.937079
+Minas Gerais,pnad_taxa_subutilizacao,2014-04-01,14.867416
+Minas Gerais,pnad_taxa_subutilizacao,2014-05-01,14.8
+Minas Gerais,pnad_taxa_subutilizacao,2014-06-01,14.8
+Minas Gerais,pnad_taxa_subutilizacao,2014-07-01,14.8
+Minas Gerais,pnad_taxa_subutilizacao,2014-08-01,14.8
+Minas Gerais,pnad_taxa_subutilizacao,2014-09-01,15.002174
+Minas Gerais,pnad_taxa_subutilizacao,2014-10-01,15.197826
+Minas Gerais,pnad_taxa_subutilizacao,2014-11-01,15.4
+Minas Gerais,pnad_taxa_subutilizacao,2014-12-01,16.280435
+Minas Gerais,pnad_taxa_subutilizacao,2015-01-01,17.190217
+Minas Gerais,pnad_taxa_subutilizacao,2015-02-01,18.1
+Minas Gerais,pnad_taxa_subutilizacao,2015-03-01,18.194382
+Minas Gerais,pnad_taxa_subutilizacao,2015-04-01,18.298876
+Minas Gerais,pnad_taxa_subutilizacao,2015-05-01,18.4
+Minas Gerais,pnad_taxa_subutilizacao,2015-06-01,18.905435
+Minas Gerais,pnad_taxa_subutilizacao,2015-07-01,19.394565
+Minas Gerais,pnad_taxa_subutilizacao,2015-08-01,19.9
+Minas Gerais,pnad_taxa_subutilizacao,2015-09-01,19.461957
+Minas Gerais,pnad_taxa_subutilizacao,2015-10-01,19.038043
+Minas Gerais,pnad_taxa_subutilizacao,2015-11-01,18.6
+Minas Gerais,pnad_taxa_subutilizacao,2015-12-01,19.056522
+Minas Gerais,pnad_taxa_subutilizacao,2016-01-01,19.528261
+Minas Gerais,pnad_taxa_subutilizacao,2016-02-01,20
+Minas Gerais,pnad_taxa_subutilizacao,2016-03-01,20.386667
+Minas Gerais,pnad_taxa_subutilizacao,2016-04-01,20.8
+Minas Gerais,pnad_taxa_subutilizacao,2016-05-01,21.2
+Minas Gerais,pnad_taxa_subutilizacao,2016-06-01,21.031522
+Minas Gerais,pnad_taxa_subutilizacao,2016-07-01,20.868478
+Minas Gerais,pnad_taxa_subutilizacao,2016-08-01,20.7
+Minas Gerais,pnad_taxa_subutilizacao,2016-09-01,21.104348
+Minas Gerais,pnad_taxa_subutilizacao,2016-10-01,21.495652
+Minas Gerais,pnad_taxa_subutilizacao,2016-11-01,21.9
+Minas Gerais,pnad_taxa_subutilizacao,2016-12-01,22.715217
+Minas Gerais,pnad_taxa_subutilizacao,2017-01-01,23.557609
+Minas Gerais,pnad_taxa_subutilizacao,2017-02-01,24.4
+Minas Gerais,pnad_taxa_subutilizacao,2017-03-01,23.991011
+Minas Gerais,pnad_taxa_subutilizacao,2017-04-01,23.538202
+Minas Gerais,pnad_taxa_subutilizacao,2017-05-01,23.1
+Minas Gerais,pnad_taxa_subutilizacao,2017-06-01,23.133696
+Minas Gerais,pnad_taxa_subutilizacao,2017-07-01,23.166304
+Minas Gerais,pnad_taxa_subutilizacao,2017-08-01,23.2
+Minas Gerais,pnad_taxa_subutilizacao,2017-09-01,22.896739
+Minas Gerais,pnad_taxa_subutilizacao,2017-10-01,22.603261
+Minas Gerais,pnad_taxa_subutilizacao,2017-11-01,22.3
+Minas Gerais,pnad_taxa_subutilizacao,2017-12-01,22.984783
+Minas Gerais,pnad_taxa_subutilizacao,2018-01-01,23.692391
+Minas Gerais,pnad_taxa_subutilizacao,2018-02-01,24.4
+Minas Gerais,pnad_taxa_subutilizacao,2018-03-01,24.085393
+Minas Gerais,pnad_taxa_subutilizacao,2018-04-01,23.737079
+Minas Gerais,pnad_taxa_subutilizacao,2018-05-01,23.4
+Minas Gerais,pnad_taxa_subutilizacao,2018-06-01,23.265217
+Minas Gerais,pnad_taxa_subutilizacao,2018-07-01,23.134783
+Minas Gerais,pnad_taxa_subutilizacao,2018-08-01,23
+Minas Gerais,pnad_taxa_subutilizacao,2018-09-01,23
+Minas Gerais,pnad_taxa_subutilizacao,2018-10-01,23
+Minas Gerais,pnad_taxa_subutilizacao,2018-11-01,23
+Minas Gerais,pnad_taxa_subutilizacao,2018-12-01,23.48913
+Minas Gerais,pnad_taxa_subutilizacao,2019-01-01,23.994565
+Minas Gerais,pnad_taxa_subutilizacao,2019-02-01,24.5
+Minas Gerais,pnad_taxa_subutilizacao,2019-03-01,23.996629
+Minas Gerais,pnad_taxa_subutilizacao,2019-04-01,23.439326
+Minas Gerais,pnad_taxa_subutilizacao,2019-05-01,22.9
+Minas Gerais,pnad_taxa_subutilizacao,2019-06-01,22.731522
+Minas Gerais,pnad_taxa_subutilizacao,2019-07-01,22.568478
+Minas Gerais,pnad_taxa_subutilizacao,2019-08-01,22.4
+Minas Gerais,pnad_taxa_subutilizacao,2019-09-01,22.16413
+Minas Gerais,pnad_taxa_subutilizacao,2019-10-01,21.93587
+Minas Gerais,pnad_taxa_subutilizacao,2019-11-01,21.7
+Minas Gerais,pnad_taxa_subutilizacao,2019-12-01,22.319565
+Minas Gerais,pnad_taxa_subutilizacao,2020-01-01,22.959783
+Minas Gerais,pnad_taxa_subutilizacao,2020-02-01,23.6
+Minas Gerais,pnad_taxa_subutilizacao,2020-03-01,25.178889
+Minas Gerais,pnad_taxa_subutilizacao,2020-04-01,26.866667
+Minas Gerais,pnad_taxa_subutilizacao,2020-05-01,28.5
+Minas Gerais,pnad_taxa_subutilizacao,2020-06-01,28.5
+Minas Gerais,pnad_taxa_subutilizacao,2020-07-01,28.5
+Minas Gerais,pnad_taxa_subutilizacao,2020-08-01,28.5
+Minas Gerais,pnad_taxa_subutilizacao,2020-09-01,27.927174
+Minas Gerais,pnad_taxa_subutilizacao,2020-10-01,27.372826
+Minas Gerais,pnad_taxa_subutilizacao,2020-11-01,26.8
+Minas Gerais,pnad_taxa_subutilizacao,2020-12-01,27.093478
+Minas Gerais,pnad_taxa_subutilizacao,2021-01-01,27.396739
+Minas Gerais,pnad_taxa_subutilizacao,2021-02-01,27.7
+Minas Gerais,pnad_taxa_subutilizacao,2021-03-01,27.353933
+Minas Gerais,pnad_taxa_subutilizacao,2021-04-01,26.970787
+Minas Gerais,pnad_taxa_subutilizacao,2021-05-01,26.6
+Minas Gerais,pnad_taxa_subutilizacao,2021-06-01,25.656522
+Minas Gerais,pnad_taxa_subutilizacao,2021-07-01,24.743478
+Minas Gerais,pnad_taxa_subutilizacao,2021-08-01,23.8
+Minas Gerais,pnad_taxa_subutilizacao,2021-09-01,23.26087
+Minas Gerais,pnad_taxa_subutilizacao,2021-10-01,22.73913
+Minas Gerais,pnad_taxa_subutilizacao,2021-11-01,22.2
+Minas Gerais,pnad_taxa_subutilizacao,2021-12-01,21.841304
+Minas Gerais,pnad_taxa_subutilizacao,2022-01-01,21.470652
+Minas Gerais,pnad_taxa_subutilizacao,2022-02-01,21.1
+Minas Gerais,pnad_taxa_subutilizacao,2022-03-01,20.093258
+Minas Gerais,pnad_taxa_subutilizacao,2022-04-01,18.978652
+Minas Gerais,pnad_taxa_subutilizacao,2022-05-01,17.9
+Minas Gerais,pnad_taxa_subutilizacao,2022-06-01,17.226087
+Minas Gerais,pnad_taxa_subutilizacao,2022-07-01,16.573913
+Minas Gerais,pnad_taxa_subutilizacao,2022-08-01,15.9
+Minas Gerais,pnad_taxa_subutilizacao,2022-09-01,15.495652
+Minas Gerais,pnad_taxa_subutilizacao,2022-10-01,15.104348
+Minas Gerais,pnad_taxa_subutilizacao,2022-11-01,14.7
+Minas Gerais,pnad_taxa_subutilizacao,2022-12-01,14.797826
+Minas Gerais,pnad_taxa_subutilizacao,2023-01-01,14.898913
+Minas Gerais,pnad_taxa_subutilizacao,2023-02-01,15
+Minas Gerais,pnad_taxa_subutilizacao,2023-03-01,14.559551
+Minas Gerais,pnad_taxa_subutilizacao,2023-04-01,14.07191
+Minas Gerais,pnad_taxa_subutilizacao,2023-05-01,13.6
+Minas Gerais,pnad_taxa_subutilizacao,2023-06-01,13.667391
+Minas Gerais,pnad_taxa_subutilizacao,2023-07-01,13.732609
+Minas Gerais,pnad_taxa_subutilizacao,2023-08-01,13.8
+Minas Gerais,pnad_taxa_subutilizacao,2023-09-01,13.766304
+Minas Gerais,pnad_taxa_subutilizacao,2023-10-01,13.733696
+Minas Gerais,pnad_taxa_subutilizacao,2023-11-01,13.7
+Minas Gerais,pnad_taxa_subutilizacao,2023-12-01,13.96087
+Minas Gerais,pnad_taxa_subutilizacao,2024-01-01,14.230435
+Minas Gerais,pnad_taxa_subutilizacao,2024-02-01,14.5
+Minas Gerais,pnad_taxa_subutilizacao,2024-03-01,13.92
+Minas Gerais,pnad_taxa_subutilizacao,2024-04-01,13.3
+Minas Gerais,pnad_taxa_subutilizacao,2024-05-01,12.7
+Minas Gerais,pnad_taxa_subutilizacao,2024-06-01,12.632609
+Minas Gerais,pnad_taxa_subutilizacao,2024-07-01,12.567391
+Minas Gerais,pnad_taxa_subutilizacao,2024-08-01,12.5
+Minas Gerais,pnad_taxa_subutilizacao,2024-09-01,12.365217
+Minas Gerais,pnad_taxa_subutilizacao,2024-10-01,12.234783
+Minas Gerais,pnad_taxa_subutilizacao,2024-11-01,12.1
+Minas Gerais,pnad_taxa_subutilizacao,2024-12-01,12.393478
+Minas Gerais,pnad_taxa_subutilizacao,2025-01-01,12.696739000000001
+Minas Gerais,pnad_taxa_subutilizacao,2025-02-01,13
+Minas Gerais,pnad_taxa_subutilizacao,2025-03-01,12.182022
+Minas Gerais,pnad_taxa_subutilizacao,2025-04-01,11.276404
+Minas Gerais,pnad_taxa_subutilizacao,2025-05-01,10.4
+Minas Gerais,pnad_taxa_subutilizacao,2025-06-01,10.568478
+Minas Gerais,pnad_taxa_subutilizacao,2025-07-01,10.731522
+Minas Gerais,pnad_taxa_subutilizacao,2025-08-01,10.9
+Minas Gerais,pnad_taxa_subutilizacao,2025-09-01,10.9
+Minas Gerais,pnad_taxa_subutilizacao,2025-10-01,10.9
+Minas Gerais,pnad_taxa_subutilizacao,2025-11-01,10.9
+Minas Gerais,pnad_taxa_subutilizacao,2025-12-01,11.258696
+Minas Gerais,pnad_taxa_subutilizacao,2026-01-01,11.629348
+Minas Gerais,pnad_taxa_subutilizacao,2026-02-01,12
+Minas Gerais,pnad_taxa_subutilizacao,2026-03-01,11.52809
+Minas Gerais,pnad_taxa_subutilizacao,2026-04-01,11.005618
+Minas Gerais,pnad_taxa_subutilizacao,2026-05-01,10.5
+Minas Gerais,pnad_taxa_subutilizacao,2026-06-01,10.567391
+Minas Gerais,pnad_taxa_subutilizacao,2026-07-01,10.632609
+Minas Gerais,pnad_taxa_subutilizacao,2026-08-01,10.7
 Minas Gerais,proxy_alimentos_12m,2012-01-01,5.61461
 Minas Gerais,proxy_alimentos_12m,2012-02-01,6.10146
 Minas Gerais,proxy_alimentos_12m,2012-03-01,5.13652
@@ -30238,36 +30938,36 @@ Nordeste Meridional,internacoes_causas_evitaveis,2019-12-01,13760
 Nordeste Meridional,internacoes_causas_evitaveis,2020-01-01,14448
 Nordeste Meridional,internacoes_causas_evitaveis,2020-02-01,14339
 Nordeste Meridional,internacoes_causas_evitaveis,2020-03-01,14190
-Nordeste Meridional,internacoes_causas_evitaveis,2020-04-01,10785
-Nordeste Meridional,internacoes_causas_evitaveis,2020-05-01,9723
-Nordeste Meridional,internacoes_causas_evitaveis,2020-06-01,9234
-Nordeste Meridional,internacoes_causas_evitaveis,2020-07-01,9326
-Nordeste Meridional,internacoes_causas_evitaveis,2020-08-01,9071
-Nordeste Meridional,internacoes_causas_evitaveis,2020-09-01,9628
-Nordeste Meridional,internacoes_causas_evitaveis,2020-10-01,10458
-Nordeste Meridional,internacoes_causas_evitaveis,2020-11-01,10262
-Nordeste Meridional,internacoes_causas_evitaveis,2020-12-01,9883
-Nordeste Meridional,internacoes_causas_evitaveis,2021-01-01,9502
-Nordeste Meridional,internacoes_causas_evitaveis,2021-02-01,9207
-Nordeste Meridional,internacoes_causas_evitaveis,2021-03-01,9517
-Nordeste Meridional,internacoes_causas_evitaveis,2021-04-01,9425
-Nordeste Meridional,internacoes_causas_evitaveis,2021-05-01,9509
-Nordeste Meridional,internacoes_causas_evitaveis,2021-06-01,9420
-Nordeste Meridional,internacoes_causas_evitaveis,2021-07-01,10519
-Nordeste Meridional,internacoes_causas_evitaveis,2021-08-01,11097
-Nordeste Meridional,internacoes_causas_evitaveis,2021-09-01,11282
-Nordeste Meridional,internacoes_causas_evitaveis,2021-10-01,11078
-Nordeste Meridional,internacoes_causas_evitaveis,2021-11-01,11569
-Nordeste Meridional,internacoes_causas_evitaveis,2021-12-01,11543
-Nordeste Meridional,internacoes_causas_evitaveis,2022-01-01,12369
-Nordeste Meridional,internacoes_causas_evitaveis,2022-02-01,10922
-Nordeste Meridional,internacoes_causas_evitaveis,2022-03-01,12047
-Nordeste Meridional,internacoes_causas_evitaveis,2022-04-01,12069
-Nordeste Meridional,internacoes_causas_evitaveis,2022-05-01,11831
-Nordeste Meridional,internacoes_causas_evitaveis,2022-06-01,12814
-Nordeste Meridional,internacoes_causas_evitaveis,2022-07-01,13105
-Nordeste Meridional,internacoes_causas_evitaveis,2022-08-01,13785
-Nordeste Meridional,internacoes_causas_evitaveis,2022-09-01,13238
+Nordeste Meridional,internacoes_causas_evitaveis,2020-04-01,10904
+Nordeste Meridional,internacoes_causas_evitaveis,2020-05-01,10608
+Nordeste Meridional,internacoes_causas_evitaveis,2020-06-01,11528
+Nordeste Meridional,internacoes_causas_evitaveis,2020-07-01,13133
+Nordeste Meridional,internacoes_causas_evitaveis,2020-08-01,13229
+Nordeste Meridional,internacoes_causas_evitaveis,2020-09-01,13457
+Nordeste Meridional,internacoes_causas_evitaveis,2020-10-01,13138
+Nordeste Meridional,internacoes_causas_evitaveis,2020-11-01,12654
+Nordeste Meridional,internacoes_causas_evitaveis,2020-12-01,13195
+Nordeste Meridional,internacoes_causas_evitaveis,2021-01-01,12741
+Nordeste Meridional,internacoes_causas_evitaveis,2021-02-01,13422
+Nordeste Meridional,internacoes_causas_evitaveis,2021-03-01,15915
+Nordeste Meridional,internacoes_causas_evitaveis,2021-04-01,17920
+Nordeste Meridional,internacoes_causas_evitaveis,2021-05-01,18852
+Nordeste Meridional,internacoes_causas_evitaveis,2021-06-01,21022
+Nordeste Meridional,internacoes_causas_evitaveis,2021-07-01,19398
+Nordeste Meridional,internacoes_causas_evitaveis,2021-08-01,15781
+Nordeste Meridional,internacoes_causas_evitaveis,2021-09-01,13559
+Nordeste Meridional,internacoes_causas_evitaveis,2021-10-01,12353
+Nordeste Meridional,internacoes_causas_evitaveis,2021-11-01,12501
+Nordeste Meridional,internacoes_causas_evitaveis,2021-12-01,12927
+Nordeste Meridional,internacoes_causas_evitaveis,2022-01-01,14410
+Nordeste Meridional,internacoes_causas_evitaveis,2022-02-01,14216
+Nordeste Meridional,internacoes_causas_evitaveis,2022-03-01,13549
+Nordeste Meridional,internacoes_causas_evitaveis,2022-04-01,12701
+Nordeste Meridional,internacoes_causas_evitaveis,2022-05-01,12101
+Nordeste Meridional,internacoes_causas_evitaveis,2022-06-01,12886
+Nordeste Meridional,internacoes_causas_evitaveis,2022-07-01,13117
+Nordeste Meridional,internacoes_causas_evitaveis,2022-08-01,13787
+Nordeste Meridional,internacoes_causas_evitaveis,2022-09-01,13239
 Nordeste Meridional,internacoes_causas_evitaveis,2022-10-01,12752
 Nordeste Meridional,internacoes_causas_evitaveis,2022-11-01,12459
 Nordeste Meridional,internacoes_causas_evitaveis,2022-12-01,12148
@@ -31181,6 +31881,181 @@ Nordeste Meridional,pnad_taxa_informalidade,2026-05-01,50.260271
 Nordeste Meridional,pnad_taxa_informalidade,2026-06-01,50.425071
 Nordeste Meridional,pnad_taxa_informalidade,2026-07-01,50.584554
 Nordeste Meridional,pnad_taxa_informalidade,2026-08-01,50.749354
+Nordeste Meridional,pnad_taxa_subutilizacao,2012-02-01,33.140445
+Nordeste Meridional,pnad_taxa_subutilizacao,2012-03-01,32.600761
+Nordeste Meridional,pnad_taxa_subutilizacao,2012-04-01,32.023858
+Nordeste Meridional,pnad_taxa_subutilizacao,2012-05-01,31.465565
+Nordeste Meridional,pnad_taxa_subutilizacao,2012-06-01,31.069089
+Nordeste Meridional,pnad_taxa_subutilizacao,2012-07-01,30.685404
+Nordeste Meridional,pnad_taxa_subutilizacao,2012-08-01,30.288929
+Nordeste Meridional,pnad_taxa_subutilizacao,2012-09-01,30.368165
+Nordeste Meridional,pnad_taxa_subutilizacao,2012-10-01,30.444845
+Nordeste Meridional,pnad_taxa_subutilizacao,2012-11-01,30.524081
+Nordeste Meridional,pnad_taxa_subutilizacao,2012-12-01,31.129271
+Nordeste Meridional,pnad_taxa_subutilizacao,2013-01-01,31.754634
+Nordeste Meridional,pnad_taxa_subutilizacao,2013-02-01,32.379997
+Nordeste Meridional,pnad_taxa_subutilizacao,2013-03-01,31.833548
+Nordeste Meridional,pnad_taxa_subutilizacao,2013-04-01,31.228551
+Nordeste Meridional,pnad_taxa_subutilizacao,2013-05-01,30.643069
+Nordeste Meridional,pnad_taxa_subutilizacao,2013-06-01,30.048142
+Nordeste Meridional,pnad_taxa_subutilizacao,2013-07-01,29.472406
+Nordeste Meridional,pnad_taxa_subutilizacao,2013-08-01,28.877478
+Nordeste Meridional,pnad_taxa_subutilizacao,2013-09-01,28.333871
+Nordeste Meridional,pnad_taxa_subutilizacao,2013-10-01,27.807799
+Nordeste Meridional,pnad_taxa_subutilizacao,2013-11-01,27.264192
+Nordeste Meridional,pnad_taxa_subutilizacao,2013-12-01,27.821632
+Nordeste Meridional,pnad_taxa_subutilizacao,2014-01-01,28.397653
+Nordeste Meridional,pnad_taxa_subutilizacao,2014-02-01,28.973674
+Nordeste Meridional,pnad_taxa_subutilizacao,2014-03-01,28.203925
+Nordeste Meridional,pnad_taxa_subutilizacao,2014-04-01,27.351703
+Nordeste Meridional,pnad_taxa_subutilizacao,2014-05-01,26.526973
+Nordeste Meridional,pnad_taxa_subutilizacao,2014-06-01,26.55158
+Nordeste Meridional,pnad_taxa_subutilizacao,2014-07-01,26.575393
+Nordeste Meridional,pnad_taxa_subutilizacao,2014-08-01,26.6
+Nordeste Meridional,pnad_taxa_subutilizacao,2014-09-01,26.831598
+Nordeste Meridional,pnad_taxa_subutilizacao,2014-10-01,27.055726
+Nordeste Meridional,pnad_taxa_subutilizacao,2014-11-01,27.287325
+Nordeste Meridional,pnad_taxa_subutilizacao,2014-12-01,28.039774
+Nordeste Meridional,pnad_taxa_subutilizacao,2015-01-01,28.817304
+Nordeste Meridional,pnad_taxa_subutilizacao,2015-02-01,29.594835
+Nordeste Meridional,pnad_taxa_subutilizacao,2015-03-01,29.872463
+Nordeste Meridional,pnad_taxa_subutilizacao,2015-04-01,30.179837
+Nordeste Meridional,pnad_taxa_subutilizacao,2015-05-01,30.477296
+Nordeste Meridional,pnad_taxa_subutilizacao,2015-06-01,30.245409
+Nordeste Meridional,pnad_taxa_subutilizacao,2015-07-01,30.021002
+Nordeste Meridional,pnad_taxa_subutilizacao,2015-08-01,29.789116
+Nordeste Meridional,pnad_taxa_subutilizacao,2015-09-01,29.429861
+Nordeste Meridional,pnad_taxa_subutilizacao,2015-10-01,29.082195
+Nordeste Meridional,pnad_taxa_subutilizacao,2015-11-01,28.72294
+Nordeste Meridional,pnad_taxa_subutilizacao,2015-12-01,29.626396
+Nordeste Meridional,pnad_taxa_subutilizacao,2016-01-01,30.559968
+Nordeste Meridional,pnad_taxa_subutilizacao,2016-02-01,31.49354
+Nordeste Meridional,pnad_taxa_subutilizacao,2016-03-01,31.990072
+Nordeste Meridional,pnad_taxa_subutilizacao,2016-04-01,32.520847
+Nordeste Meridional,pnad_taxa_subutilizacao,2016-05-01,33.034501
+Nordeste Meridional,pnad_taxa_subutilizacao,2016-06-01,33.366573
+Nordeste Meridional,pnad_taxa_subutilizacao,2016-07-01,33.687932000000004
+Nordeste Meridional,pnad_taxa_subutilizacao,2016-08-01,34.020003
+Nordeste Meridional,pnad_taxa_subutilizacao,2016-09-01,34.65822
+Nordeste Meridional,pnad_taxa_subutilizacao,2016-10-01,35.275848
+Nordeste Meridional,pnad_taxa_subutilizacao,2016-11-01,35.914064
+Nordeste Meridional,pnad_taxa_subutilizacao,2016-12-01,36.700776
+Nordeste Meridional,pnad_taxa_subutilizacao,2017-01-01,37.513712
+Nordeste Meridional,pnad_taxa_subutilizacao,2017-02-01,38.326648
+Nordeste Meridional,pnad_taxa_subutilizacao,2017-03-01,38.017753
+Nordeste Meridional,pnad_taxa_subutilizacao,2017-04-01,37.675762
+Nordeste Meridional,pnad_taxa_subutilizacao,2017-05-01,37.344802
+Nordeste Meridional,pnad_taxa_subutilizacao,2017-06-01,38.036016
+Nordeste Meridional,pnad_taxa_subutilizacao,2017-07-01,38.704932
+Nordeste Meridional,pnad_taxa_subutilizacao,2017-08-01,39.396145
+Nordeste Meridional,pnad_taxa_subutilizacao,2017-09-01,38.660596
+Nordeste Meridional,pnad_taxa_subutilizacao,2017-10-01,37.948774
+Nordeste Meridional,pnad_taxa_subutilizacao,2017-11-01,37.213225
+Nordeste Meridional,pnad_taxa_subutilizacao,2017-12-01,38.224569
+Nordeste Meridional,pnad_taxa_subutilizacao,2018-01-01,39.269623
+Nordeste Meridional,pnad_taxa_subutilizacao,2018-02-01,40.314678
+Nordeste Meridional,pnad_taxa_subutilizacao,2018-03-01,40.161472
+Nordeste Meridional,pnad_taxa_subutilizacao,2018-04-01,39.99185
+Nordeste Meridional,pnad_taxa_subutilizacao,2018-05-01,39.8277
+Nordeste Meridional,pnad_taxa_subutilizacao,2018-06-01,39.456873
+Nordeste Meridional,pnad_taxa_subutilizacao,2018-07-01,39.098007
+Nordeste Meridional,pnad_taxa_subutilizacao,2018-08-01,38.72718
+Nordeste Meridional,pnad_taxa_subutilizacao,2018-09-01,39.01102
+Nordeste Meridional,pnad_taxa_subutilizacao,2018-10-01,39.285704
+Nordeste Meridional,pnad_taxa_subutilizacao,2018-11-01,39.569544
+Nordeste Meridional,pnad_taxa_subutilizacao,2018-12-01,39.786357
+Nordeste Meridional,pnad_taxa_subutilizacao,2019-01-01,40.010396
+Nordeste Meridional,pnad_taxa_subutilizacao,2019-02-01,40.234436
+Nordeste Meridional,pnad_taxa_subutilizacao,2019-03-01,40.222312
+Nordeste Meridional,pnad_taxa_subutilizacao,2019-04-01,40.208889
+Nordeste Meridional,pnad_taxa_subutilizacao,2019-05-01,40.195898
+Nordeste Meridional,pnad_taxa_subutilizacao,2019-06-01,39.799672
+Nordeste Meridional,pnad_taxa_subutilizacao,2019-07-01,39.416228
+Nordeste Meridional,pnad_taxa_subutilizacao,2019-08-01,39.020001
+Nordeste Meridional,pnad_taxa_subutilizacao,2019-09-01,38.883559
+Nordeste Meridional,pnad_taxa_subutilizacao,2019-10-01,38.751517
+Nordeste Meridional,pnad_taxa_subutilizacao,2019-11-01,38.615074
+Nordeste Meridional,pnad_taxa_subutilizacao,2019-12-01,39.02708
+Nordeste Meridional,pnad_taxa_subutilizacao,2020-01-01,39.452819
+Nordeste Meridional,pnad_taxa_subutilizacao,2020-02-01,39.878558
+Nordeste Meridional,pnad_taxa_subutilizacao,2020-03-01,41.694271
+Nordeste Meridional,pnad_taxa_subutilizacao,2020-04-01,43.635206
+Nordeste Meridional,pnad_taxa_subutilizacao,2020-05-01,45.51353
+Nordeste Meridional,pnad_taxa_subutilizacao,2020-06-01,45.834829
+Nordeste Meridional,pnad_taxa_subutilizacao,2020-07-01,46.145764
+Nordeste Meridional,pnad_taxa_subutilizacao,2020-08-01,46.467064
+Nordeste Meridional,pnad_taxa_subutilizacao,2020-09-01,45.983396
+Nordeste Meridional,pnad_taxa_subutilizacao,2020-10-01,45.51533
+Nordeste Meridional,pnad_taxa_subutilizacao,2020-11-01,45.031662
+Nordeste Meridional,pnad_taxa_subutilizacao,2020-12-01,45.011648
+Nordeste Meridional,pnad_taxa_subutilizacao,2021-01-01,44.990967
+Nordeste Meridional,pnad_taxa_subutilizacao,2021-02-01,44.970286
+Nordeste Meridional,pnad_taxa_subutilizacao,2021-03-01,44.541579
+Nordeste Meridional,pnad_taxa_subutilizacao,2021-04-01,44.066939
+Nordeste Meridional,pnad_taxa_subutilizacao,2021-05-01,43.60761
+Nordeste Meridional,pnad_taxa_subutilizacao,2021-06-01,42.87067
+Nordeste Meridional,pnad_taxa_subutilizacao,2021-07-01,42.157502
+Nordeste Meridional,pnad_taxa_subutilizacao,2021-08-01,41.420561
+Nordeste Meridional,pnad_taxa_subutilizacao,2021-09-01,40.675644
+Nordeste Meridional,pnad_taxa_subutilizacao,2021-10-01,39.954757
+Nordeste Meridional,pnad_taxa_subutilizacao,2021-11-01,39.209839
+Nordeste Meridional,pnad_taxa_subutilizacao,2021-12-01,38.803718
+Nordeste Meridional,pnad_taxa_subutilizacao,2022-01-01,38.384059
+Nordeste Meridional,pnad_taxa_subutilizacao,2022-02-01,37.9644
+Nordeste Meridional,pnad_taxa_subutilizacao,2022-03-01,37.150229
+Nordeste Meridional,pnad_taxa_subutilizacao,2022-04-01,36.248825
+Nordeste Meridional,pnad_taxa_subutilizacao,2022-05-01,35.376498
+Nordeste Meridional,pnad_taxa_subutilizacao,2022-06-01,34.991181
+Nordeste Meridional,pnad_taxa_subutilizacao,2022-07-01,34.618293
+Nordeste Meridional,pnad_taxa_subutilizacao,2022-08-01,34.232975
+Nordeste Meridional,pnad_taxa_subutilizacao,2022-09-01,33.609175
+Nordeste Meridional,pnad_taxa_subutilizacao,2022-10-01,33.005497
+Nordeste Meridional,pnad_taxa_subutilizacao,2022-11-01,32.381697
+Nordeste Meridional,pnad_taxa_subutilizacao,2022-12-01,32.665705
+Nordeste Meridional,pnad_taxa_subutilizacao,2023-01-01,32.959179
+Nordeste Meridional,pnad_taxa_subutilizacao,2023-02-01,33.252653
+Nordeste Meridional,pnad_taxa_subutilizacao,2023-03-01,32.610978
+Nordeste Meridional,pnad_taxa_subutilizacao,2023-04-01,31.900551
+Nordeste Meridional,pnad_taxa_subutilizacao,2023-05-01,31.213041
+Nordeste Meridional,pnad_taxa_subutilizacao,2023-06-01,31.766732
+Nordeste Meridional,pnad_taxa_subutilizacao,2023-07-01,32.302562
+Nordeste Meridional,pnad_taxa_subutilizacao,2023-08-01,32.856253
+Nordeste Meridional,pnad_taxa_subutilizacao,2023-09-01,32.90095
+Nordeste Meridional,pnad_taxa_subutilizacao,2023-10-01,32.944204
+Nordeste Meridional,pnad_taxa_subutilizacao,2023-11-01,32.988901
+Nordeste Meridional,pnad_taxa_subutilizacao,2023-12-01,32.687999
+Nordeste Meridional,pnad_taxa_subutilizacao,2024-01-01,32.377066
+Nordeste Meridional,pnad_taxa_subutilizacao,2024-02-01,32.066134
+Nordeste Meridional,pnad_taxa_subutilizacao,2024-03-01,31.148389
+Nordeste Meridional,pnad_taxa_subutilizacao,2024-04-01,30.167351
+Nordeste Meridional,pnad_taxa_subutilizacao,2024-05-01,29.21796
+Nordeste Meridional,pnad_taxa_subutilizacao,2024-06-01,28.996514
+Nordeste Meridional,pnad_taxa_subutilizacao,2024-07-01,28.78221
+Nordeste Meridional,pnad_taxa_subutilizacao,2024-08-01,28.560764
+Nordeste Meridional,pnad_taxa_subutilizacao,2024-09-01,28.631955
+Nordeste Meridional,pnad_taxa_subutilizacao,2024-10-01,28.70085
+Nordeste Meridional,pnad_taxa_subutilizacao,2024-11-01,28.772042
+Nordeste Meridional,pnad_taxa_subutilizacao,2024-12-01,28.445487
+Nordeste Meridional,pnad_taxa_subutilizacao,2025-01-01,28.108047
+Nordeste Meridional,pnad_taxa_subutilizacao,2025-02-01,27.770607
+Nordeste Meridional,pnad_taxa_subutilizacao,2025-03-01,27.487983
+Nordeste Meridional,pnad_taxa_subutilizacao,2025-04-01,27.175079
+Nordeste Meridional,pnad_taxa_subutilizacao,2025-05-01,26.872268
+Nordeste Meridional,pnad_taxa_subutilizacao,2025-06-01,26.658281
+Nordeste Meridional,pnad_taxa_subutilizacao,2025-07-01,26.451197
+Nordeste Meridional,pnad_taxa_subutilizacao,2025-08-01,26.237211
+Nordeste Meridional,pnad_taxa_subutilizacao,2025-09-01,25.908506
+Nordeste Meridional,pnad_taxa_subutilizacao,2025-10-01,25.590404
+Nordeste Meridional,pnad_taxa_subutilizacao,2025-11-01,25.261699
+Nordeste Meridional,pnad_taxa_subutilizacao,2025-12-01,25.537634
+Nordeste Meridional,pnad_taxa_subutilizacao,2026-01-01,25.822767
+Nordeste Meridional,pnad_taxa_subutilizacao,2026-02-01,26.1079
+Nordeste Meridional,pnad_taxa_subutilizacao,2026-03-01,25.321927
+Nordeste Meridional,pnad_taxa_subutilizacao,2026-04-01,24.451742
+Nordeste Meridional,pnad_taxa_subutilizacao,2026-05-01,23.609628
+Nordeste Meridional,pnad_taxa_subutilizacao,2026-06-01,23.520495
+Nordeste Meridional,pnad_taxa_subutilizacao,2026-07-01,23.434237
+Nordeste Meridional,pnad_taxa_subutilizacao,2026-08-01,23.345104
 Nordeste Meridional,proxy_alimentos_12m,2012-01-01,2.876344
 Nordeste Meridional,proxy_alimentos_12m,2012-02-01,4.427819
 Nordeste Meridional,proxy_alimentos_12m,2012-03-01,3.378972
@@ -36723,37 +37598,37 @@ Nordeste Oriental,internacoes_causas_evitaveis,2019-12-01,13978
 Nordeste Oriental,internacoes_causas_evitaveis,2020-01-01,13826
 Nordeste Oriental,internacoes_causas_evitaveis,2020-02-01,13099
 Nordeste Oriental,internacoes_causas_evitaveis,2020-03-01,13236
-Nordeste Oriental,internacoes_causas_evitaveis,2020-04-01,9361
-Nordeste Oriental,internacoes_causas_evitaveis,2020-05-01,8046
-Nordeste Oriental,internacoes_causas_evitaveis,2020-06-01,8061
-Nordeste Oriental,internacoes_causas_evitaveis,2020-07-01,9281
-Nordeste Oriental,internacoes_causas_evitaveis,2020-08-01,9627
-Nordeste Oriental,internacoes_causas_evitaveis,2020-09-01,10444
-Nordeste Oriental,internacoes_causas_evitaveis,2020-10-01,10484
-Nordeste Oriental,internacoes_causas_evitaveis,2020-11-01,9905
-Nordeste Oriental,internacoes_causas_evitaveis,2020-12-01,9421
-Nordeste Oriental,internacoes_causas_evitaveis,2021-01-01,9833
-Nordeste Oriental,internacoes_causas_evitaveis,2021-02-01,9845
-Nordeste Oriental,internacoes_causas_evitaveis,2021-03-01,10033
-Nordeste Oriental,internacoes_causas_evitaveis,2021-04-01,10044
-Nordeste Oriental,internacoes_causas_evitaveis,2021-05-01,10565
-Nordeste Oriental,internacoes_causas_evitaveis,2021-06-01,10260
-Nordeste Oriental,internacoes_causas_evitaveis,2021-07-01,11889
-Nordeste Oriental,internacoes_causas_evitaveis,2021-08-01,12241
-Nordeste Oriental,internacoes_causas_evitaveis,2021-09-01,12317
-Nordeste Oriental,internacoes_causas_evitaveis,2021-10-01,12891
-Nordeste Oriental,internacoes_causas_evitaveis,2021-11-01,12879
-Nordeste Oriental,internacoes_causas_evitaveis,2021-12-01,12965
-Nordeste Oriental,internacoes_causas_evitaveis,2022-01-01,12807
-Nordeste Oriental,internacoes_causas_evitaveis,2022-02-01,11198
-Nordeste Oriental,internacoes_causas_evitaveis,2022-03-01,13183
-Nordeste Oriental,internacoes_causas_evitaveis,2022-04-01,13089
-Nordeste Oriental,internacoes_causas_evitaveis,2022-05-01,14717
-Nordeste Oriental,internacoes_causas_evitaveis,2022-06-01,13863
-Nordeste Oriental,internacoes_causas_evitaveis,2022-07-01,14230
-Nordeste Oriental,internacoes_causas_evitaveis,2022-08-01,15747
-Nordeste Oriental,internacoes_causas_evitaveis,2022-09-01,14521
-Nordeste Oriental,internacoes_causas_evitaveis,2022-10-01,14044
+Nordeste Oriental,internacoes_causas_evitaveis,2020-04-01,9843
+Nordeste Oriental,internacoes_causas_evitaveis,2020-05-01,12188
+Nordeste Oriental,internacoes_causas_evitaveis,2020-06-01,15320
+Nordeste Oriental,internacoes_causas_evitaveis,2020-07-01,18864
+Nordeste Oriental,internacoes_causas_evitaveis,2020-08-01,17430
+Nordeste Oriental,internacoes_causas_evitaveis,2020-09-01,15918
+Nordeste Oriental,internacoes_causas_evitaveis,2020-10-01,13889
+Nordeste Oriental,internacoes_causas_evitaveis,2020-11-01,14935
+Nordeste Oriental,internacoes_causas_evitaveis,2020-12-01,14544
+Nordeste Oriental,internacoes_causas_evitaveis,2021-01-01,16374
+Nordeste Oriental,internacoes_causas_evitaveis,2021-02-01,16265
+Nordeste Oriental,internacoes_causas_evitaveis,2021-03-01,20866
+Nordeste Oriental,internacoes_causas_evitaveis,2021-04-01,23937
+Nordeste Oriental,internacoes_causas_evitaveis,2021-05-01,27920
+Nordeste Oriental,internacoes_causas_evitaveis,2021-06-01,27283
+Nordeste Oriental,internacoes_causas_evitaveis,2021-07-01,22917
+Nordeste Oriental,internacoes_causas_evitaveis,2021-08-01,18767
+Nordeste Oriental,internacoes_causas_evitaveis,2021-09-01,16058
+Nordeste Oriental,internacoes_causas_evitaveis,2021-10-01,15582
+Nordeste Oriental,internacoes_causas_evitaveis,2021-11-01,15166
+Nordeste Oriental,internacoes_causas_evitaveis,2021-12-01,15205
+Nordeste Oriental,internacoes_causas_evitaveis,2022-01-01,16776
+Nordeste Oriental,internacoes_causas_evitaveis,2022-02-01,16349
+Nordeste Oriental,internacoes_causas_evitaveis,2022-03-01,15684
+Nordeste Oriental,internacoes_causas_evitaveis,2022-04-01,15001
+Nordeste Oriental,internacoes_causas_evitaveis,2022-05-01,15738
+Nordeste Oriental,internacoes_causas_evitaveis,2022-06-01,14010
+Nordeste Oriental,internacoes_causas_evitaveis,2022-07-01,14266
+Nordeste Oriental,internacoes_causas_evitaveis,2022-08-01,15754
+Nordeste Oriental,internacoes_causas_evitaveis,2022-09-01,14524
+Nordeste Oriental,internacoes_causas_evitaveis,2022-10-01,14047
 Nordeste Oriental,internacoes_causas_evitaveis,2022-11-01,13287
 Nordeste Oriental,internacoes_causas_evitaveis,2022-12-01,13577
 Nordeste Oriental,internacoes_causas_evitaveis,2023-01-01,13683
@@ -37666,6 +38541,181 @@ Nordeste Oriental,pnad_taxa_informalidade,2026-05-01,44.474475
 Nordeste Oriental,pnad_taxa_informalidade,2026-06-01,44.448568
 Nordeste Oriental,pnad_taxa_informalidade,2026-07-01,44.423496
 Nordeste Oriental,pnad_taxa_informalidade,2026-08-01,44.397588
+Nordeste Oriental,pnad_taxa_subutilizacao,2012-02-01,27.233048
+Nordeste Oriental,pnad_taxa_subutilizacao,2012-03-01,26.976207
+Nordeste Oriental,pnad_taxa_subutilizacao,2012-04-01,26.701653
+Nordeste Oriental,pnad_taxa_subutilizacao,2012-05-01,26.435955
+Nordeste Oriental,pnad_taxa_subutilizacao,2012-06-01,26.026672
+Nordeste Oriental,pnad_taxa_subutilizacao,2012-07-01,25.630592
+Nordeste Oriental,pnad_taxa_subutilizacao,2012-08-01,25.221309
+Nordeste Oriental,pnad_taxa_subutilizacao,2012-09-01,25.248424
+Nordeste Oriental,pnad_taxa_subutilizacao,2012-10-01,25.274664
+Nordeste Oriental,pnad_taxa_subutilizacao,2012-11-01,25.301779
+Nordeste Oriental,pnad_taxa_subutilizacao,2012-12-01,25.728276
+Nordeste Oriental,pnad_taxa_subutilizacao,2013-01-01,26.168988
+Nordeste Oriental,pnad_taxa_subutilizacao,2013-02-01,26.609701
+Nordeste Oriental,pnad_taxa_subutilizacao,2013-03-01,26.043573
+Nordeste Oriental,pnad_taxa_subutilizacao,2013-04-01,25.416788
+Nordeste Oriental,pnad_taxa_subutilizacao,2013-05-01,24.810221
+Nordeste Oriental,pnad_taxa_subutilizacao,2013-06-01,24.575708
+Nordeste Oriental,pnad_taxa_subutilizacao,2013-07-01,24.348761
+Nordeste Oriental,pnad_taxa_subutilizacao,2013-08-01,24.114248
+Nordeste Oriental,pnad_taxa_subutilizacao,2013-09-01,23.896247
+Nordeste Oriental,pnad_taxa_subutilizacao,2013-10-01,23.685278
+Nordeste Oriental,pnad_taxa_subutilizacao,2013-11-01,23.467276
+Nordeste Oriental,pnad_taxa_subutilizacao,2013-12-01,23.341294
+Nordeste Oriental,pnad_taxa_subutilizacao,2014-01-01,23.211113
+Nordeste Oriental,pnad_taxa_subutilizacao,2014-02-01,23.080931
+Nordeste Oriental,pnad_taxa_subutilizacao,2014-03-01,22.670234
+Nordeste Oriental,pnad_taxa_subutilizacao,2014-04-01,22.215533
+Nordeste Oriental,pnad_taxa_subutilizacao,2014-05-01,21.7755
+Nordeste Oriental,pnad_taxa_subutilizacao,2014-06-01,21.646187
+Nordeste Oriental,pnad_taxa_subutilizacao,2014-07-01,21.521044
+Nordeste Oriental,pnad_taxa_subutilizacao,2014-08-01,21.39173
+Nordeste Oriental,pnad_taxa_subutilizacao,2014-09-01,21.294337
+Nordeste Oriental,pnad_taxa_subutilizacao,2014-10-01,21.200085
+Nordeste Oriental,pnad_taxa_subutilizacao,2014-11-01,21.102691
+Nordeste Oriental,pnad_taxa_subutilizacao,2014-12-01,21.377207
+Nordeste Oriental,pnad_taxa_subutilizacao,2015-01-01,21.660873
+Nordeste Oriental,pnad_taxa_subutilizacao,2015-02-01,21.94454
+Nordeste Oriental,pnad_taxa_subutilizacao,2015-03-01,22.365502
+Nordeste Oriental,pnad_taxa_subutilizacao,2015-04-01,22.831567
+Nordeste Oriental,pnad_taxa_subutilizacao,2015-05-01,23.282597
+Nordeste Oriental,pnad_taxa_subutilizacao,2015-06-01,23.845771
+Nordeste Oriental,pnad_taxa_subutilizacao,2015-07-01,24.390778
+Nordeste Oriental,pnad_taxa_subutilizacao,2015-08-01,24.953952
+Nordeste Oriental,pnad_taxa_subutilizacao,2015-09-01,24.639294
+Nordeste Oriental,pnad_taxa_subutilizacao,2015-10-01,24.334787
+Nordeste Oriental,pnad_taxa_subutilizacao,2015-11-01,24.02013
+Nordeste Oriental,pnad_taxa_subutilizacao,2015-12-01,24.543478
+Nordeste Oriental,pnad_taxa_subutilizacao,2016-01-01,25.084271
+Nordeste Oriental,pnad_taxa_subutilizacao,2016-02-01,25.625065
+Nordeste Oriental,pnad_taxa_subutilizacao,2016-03-01,26.205849
+Nordeste Oriental,pnad_taxa_subutilizacao,2016-04-01,26.826688
+Nordeste Oriental,pnad_taxa_subutilizacao,2016-05-01,27.4275
+Nordeste Oriental,pnad_taxa_subutilizacao,2016-06-01,28.140859
+Nordeste Oriental,pnad_taxa_subutilizacao,2016-07-01,28.831206
+Nordeste Oriental,pnad_taxa_subutilizacao,2016-08-01,29.544565
+Nordeste Oriental,pnad_taxa_subutilizacao,2016-09-01,30.124584
+Nordeste Oriental,pnad_taxa_subutilizacao,2016-10-01,30.685892
+Nordeste Oriental,pnad_taxa_subutilizacao,2016-11-01,31.265911
+Nordeste Oriental,pnad_taxa_subutilizacao,2016-12-01,31.891827
+Nordeste Oriental,pnad_taxa_subutilizacao,2017-01-01,32.538606
+Nordeste Oriental,pnad_taxa_subutilizacao,2017-02-01,33.185386
+Nordeste Oriental,pnad_taxa_subutilizacao,2017-03-01,33.026178
+Nordeste Oriental,pnad_taxa_subutilizacao,2017-04-01,32.849913
+Nordeste Oriental,pnad_taxa_subutilizacao,2017-05-01,32.679333
+Nordeste Oriental,pnad_taxa_subutilizacao,2017-06-01,32.832929
+Nordeste Oriental,pnad_taxa_subutilizacao,2017-07-01,32.98157
+Nordeste Oriental,pnad_taxa_subutilizacao,2017-08-01,33.135165
+Nordeste Oriental,pnad_taxa_subutilizacao,2017-09-01,33.238765
+Nordeste Oriental,pnad_taxa_subutilizacao,2017-10-01,33.339023
+Nordeste Oriental,pnad_taxa_subutilizacao,2017-11-01,33.442623
+Nordeste Oriental,pnad_taxa_subutilizacao,2017-12-01,33.853672
+Nordeste Oriental,pnad_taxa_subutilizacao,2018-01-01,34.278424
+Nordeste Oriental,pnad_taxa_subutilizacao,2018-02-01,34.703175
+Nordeste Oriental,pnad_taxa_subutilizacao,2018-03-01,34.552535
+Nordeste Oriental,pnad_taxa_subutilizacao,2018-04-01,34.385754
+Nordeste Oriental,pnad_taxa_subutilizacao,2018-05-01,34.224354
+Nordeste Oriental,pnad_taxa_subutilizacao,2018-06-01,34.200798
+Nordeste Oriental,pnad_taxa_subutilizacao,2018-07-01,34.178003
+Nordeste Oriental,pnad_taxa_subutilizacao,2018-08-01,34.154447
+Nordeste Oriental,pnad_taxa_subutilizacao,2018-09-01,33.995318
+Nordeste Oriental,pnad_taxa_subutilizacao,2018-10-01,33.841323
+Nordeste Oriental,pnad_taxa_subutilizacao,2018-11-01,33.682194
+Nordeste Oriental,pnad_taxa_subutilizacao,2018-12-01,33.806252
+Nordeste Oriental,pnad_taxa_subutilizacao,2019-01-01,33.934446
+Nordeste Oriental,pnad_taxa_subutilizacao,2019-02-01,34.062639
+Nordeste Oriental,pnad_taxa_subutilizacao,2019-03-01,33.971787
+Nordeste Oriental,pnad_taxa_subutilizacao,2019-04-01,33.871201
+Nordeste Oriental,pnad_taxa_subutilizacao,2019-05-01,33.773859
+Nordeste Oriental,pnad_taxa_subutilizacao,2019-06-01,33.493183
+Nordeste Oriental,pnad_taxa_subutilizacao,2019-07-01,33.221561
+Nordeste Oriental,pnad_taxa_subutilizacao,2019-08-01,32.940885
+Nordeste Oriental,pnad_taxa_subutilizacao,2019-09-01,32.717372
+Nordeste Oriental,pnad_taxa_subutilizacao,2019-10-01,32.50107
+Nordeste Oriental,pnad_taxa_subutilizacao,2019-11-01,32.277557
+Nordeste Oriental,pnad_taxa_subutilizacao,2019-12-01,32.698609
+Nordeste Oriental,pnad_taxa_subutilizacao,2020-01-01,33.133696
+Nordeste Oriental,pnad_taxa_subutilizacao,2020-02-01,33.568782
+Nordeste Oriental,pnad_taxa_subutilizacao,2020-03-01,35.620937
+Nordeste Oriental,pnad_taxa_subutilizacao,2020-04-01,37.814621
+Nordeste Oriental,pnad_taxa_subutilizacao,2020-05-01,39.93754
+Nordeste Oriental,pnad_taxa_subutilizacao,2020-06-01,40.684647
+Nordeste Oriental,pnad_taxa_subutilizacao,2020-07-01,41.407654
+Nordeste Oriental,pnad_taxa_subutilizacao,2020-08-01,42.154761
+Nordeste Oriental,pnad_taxa_subutilizacao,2020-09-01,41.332262
+Nordeste Oriental,pnad_taxa_subutilizacao,2020-10-01,40.536295
+Nordeste Oriental,pnad_taxa_subutilizacao,2020-11-01,39.713796
+Nordeste Oriental,pnad_taxa_subutilizacao,2020-12-01,39.713546
+Nordeste Oriental,pnad_taxa_subutilizacao,2021-01-01,39.713288
+Nordeste Oriental,pnad_taxa_subutilizacao,2021-02-01,39.71303
+Nordeste Oriental,pnad_taxa_subutilizacao,2021-03-01,39.548265
+Nordeste Oriental,pnad_taxa_subutilizacao,2021-04-01,39.365846
+Nordeste Oriental,pnad_taxa_subutilizacao,2021-05-01,39.189312
+Nordeste Oriental,pnad_taxa_subutilizacao,2021-06-01,38.623772
+Nordeste Oriental,pnad_taxa_subutilizacao,2021-07-01,38.076475
+Nordeste Oriental,pnad_taxa_subutilizacao,2021-08-01,37.510936
+Nordeste Oriental,pnad_taxa_subutilizacao,2021-09-01,36.562444
+Nordeste Oriental,pnad_taxa_subutilizacao,2021-10-01,35.644548
+Nordeste Oriental,pnad_taxa_subutilizacao,2021-11-01,34.696056
+Nordeste Oriental,pnad_taxa_subutilizacao,2021-12-01,34.44985
+Nordeste Oriental,pnad_taxa_subutilizacao,2022-01-01,34.195438
+Nordeste Oriental,pnad_taxa_subutilizacao,2022-02-01,33.941026
+Nordeste Oriental,pnad_taxa_subutilizacao,2022-03-01,32.908402
+Nordeste Oriental,pnad_taxa_subutilizacao,2022-04-01,31.765141
+Nordeste Oriental,pnad_taxa_subutilizacao,2022-05-01,30.658758
+Nordeste Oriental,pnad_taxa_subutilizacao,2022-06-01,30.465137
+Nordeste Oriental,pnad_taxa_subutilizacao,2022-07-01,30.277761
+Nordeste Oriental,pnad_taxa_subutilizacao,2022-08-01,30.08414
+Nordeste Oriental,pnad_taxa_subutilizacao,2022-09-01,29.214851
+Nordeste Oriental,pnad_taxa_subutilizacao,2022-10-01,28.373603
+Nordeste Oriental,pnad_taxa_subutilizacao,2022-11-01,27.504314
+Nordeste Oriental,pnad_taxa_subutilizacao,2022-12-01,27.733287
+Nordeste Oriental,pnad_taxa_subutilizacao,2023-01-01,27.969892
+Nordeste Oriental,pnad_taxa_subutilizacao,2023-02-01,28.206497
+Nordeste Oriental,pnad_taxa_subutilizacao,2023-03-01,27.857519
+Nordeste Oriental,pnad_taxa_subutilizacao,2023-04-01,27.471151
+Nordeste Oriental,pnad_taxa_subutilizacao,2023-05-01,27.097247
+Nordeste Oriental,pnad_taxa_subutilizacao,2023-06-01,26.879832
+Nordeste Oriental,pnad_taxa_subutilizacao,2023-07-01,26.66943
+Nordeste Oriental,pnad_taxa_subutilizacao,2023-08-01,26.452016
+Nordeste Oriental,pnad_taxa_subutilizacao,2023-09-01,26.389873
+Nordeste Oriental,pnad_taxa_subutilizacao,2023-10-01,26.329735
+Nordeste Oriental,pnad_taxa_subutilizacao,2023-11-01,26.267592
+Nordeste Oriental,pnad_taxa_subutilizacao,2023-12-01,26.456454
+Nordeste Oriental,pnad_taxa_subutilizacao,2024-01-01,26.651612
+Nordeste Oriental,pnad_taxa_subutilizacao,2024-02-01,26.846769
+Nordeste Oriental,pnad_taxa_subutilizacao,2024-03-01,26.31415
+Nordeste Oriental,pnad_taxa_subutilizacao,2024-04-01,25.744799
+Nordeste Oriental,pnad_taxa_subutilizacao,2024-05-01,25.193814
+Nordeste Oriental,pnad_taxa_subutilizacao,2024-06-01,24.975943
+Nordeste Oriental,pnad_taxa_subutilizacao,2024-07-01,24.7651
+Nordeste Oriental,pnad_taxa_subutilizacao,2024-08-01,24.547229
+Nordeste Oriental,pnad_taxa_subutilizacao,2024-09-01,24.448851
+Nordeste Oriental,pnad_taxa_subutilizacao,2024-10-01,24.353647
+Nordeste Oriental,pnad_taxa_subutilizacao,2024-11-01,24.255269
+Nordeste Oriental,pnad_taxa_subutilizacao,2024-12-01,24.598548
+Nordeste Oriental,pnad_taxa_subutilizacao,2025-01-01,24.95327
+Nordeste Oriental,pnad_taxa_subutilizacao,2025-02-01,25.307992
+Nordeste Oriental,pnad_taxa_subutilizacao,2025-03-01,24.733608
+Nordeste Oriental,pnad_taxa_subutilizacao,2025-04-01,24.097683
+Nordeste Oriental,pnad_taxa_subutilizacao,2025-05-01,23.482271
+Nordeste Oriental,pnad_taxa_subutilizacao,2025-06-01,23.217358
+Nordeste Oriental,pnad_taxa_subutilizacao,2025-07-01,22.96099
+Nordeste Oriental,pnad_taxa_subutilizacao,2025-08-01,22.696077
+Nordeste Oriental,pnad_taxa_subutilizacao,2025-09-01,22.254536
+Nordeste Oriental,pnad_taxa_subutilizacao,2025-10-01,21.827238
+Nordeste Oriental,pnad_taxa_subutilizacao,2025-11-01,21.385696
+Nordeste Oriental,pnad_taxa_subutilizacao,2025-12-01,21.412899
+Nordeste Oriental,pnad_taxa_subutilizacao,2026-01-01,21.441009
+Nordeste Oriental,pnad_taxa_subutilizacao,2026-02-01,21.469119
+Nordeste Oriental,pnad_taxa_subutilizacao,2026-03-01,20.935539
+Nordeste Oriental,pnad_taxa_subutilizacao,2026-04-01,20.34479
+Nordeste Oriental,pnad_taxa_subutilizacao,2026-05-01,19.773098
+Nordeste Oriental,pnad_taxa_subutilizacao,2026-06-01,19.520395
+Nordeste Oriental,pnad_taxa_subutilizacao,2026-07-01,19.275843
+Nordeste Oriental,pnad_taxa_subutilizacao,2026-08-01,19.02314
 Nordeste Oriental,proxy_alimentos_12m,2012-01-01,4.036026
 Nordeste Oriental,proxy_alimentos_12m,2012-02-01,4.222731
 Nordeste Oriental,proxy_alimentos_12m,2012-03-01,3.49109
@@ -43222,35 +44272,35 @@ Nordeste Setentrional,internacoes_causas_evitaveis,2019-12-01,20977
 Nordeste Setentrional,internacoes_causas_evitaveis,2020-01-01,21846
 Nordeste Setentrional,internacoes_causas_evitaveis,2020-02-01,22222
 Nordeste Setentrional,internacoes_causas_evitaveis,2020-03-01,21038
-Nordeste Setentrional,internacoes_causas_evitaveis,2020-04-01,14883
-Nordeste Setentrional,internacoes_causas_evitaveis,2020-05-01,12862
-Nordeste Setentrional,internacoes_causas_evitaveis,2020-06-01,12153
-Nordeste Setentrional,internacoes_causas_evitaveis,2020-07-01,12402
-Nordeste Setentrional,internacoes_causas_evitaveis,2020-08-01,12971
-Nordeste Setentrional,internacoes_causas_evitaveis,2020-09-01,13319
-Nordeste Setentrional,internacoes_causas_evitaveis,2020-10-01,14733
-Nordeste Setentrional,internacoes_causas_evitaveis,2020-11-01,14506
-Nordeste Setentrional,internacoes_causas_evitaveis,2020-12-01,13733
-Nordeste Setentrional,internacoes_causas_evitaveis,2021-01-01,15767
-Nordeste Setentrional,internacoes_causas_evitaveis,2021-02-01,15591
-Nordeste Setentrional,internacoes_causas_evitaveis,2021-03-01,14526
-Nordeste Setentrional,internacoes_causas_evitaveis,2021-04-01,13443
-Nordeste Setentrional,internacoes_causas_evitaveis,2021-05-01,14471
-Nordeste Setentrional,internacoes_causas_evitaveis,2021-06-01,15671
-Nordeste Setentrional,internacoes_causas_evitaveis,2021-07-01,15831
-Nordeste Setentrional,internacoes_causas_evitaveis,2021-08-01,17223
-Nordeste Setentrional,internacoes_causas_evitaveis,2021-09-01,17820
-Nordeste Setentrional,internacoes_causas_evitaveis,2021-10-01,17753
-Nordeste Setentrional,internacoes_causas_evitaveis,2021-11-01,18699
-Nordeste Setentrional,internacoes_causas_evitaveis,2021-12-01,18092
-Nordeste Setentrional,internacoes_causas_evitaveis,2022-01-01,18231
-Nordeste Setentrional,internacoes_causas_evitaveis,2022-02-01,17595
-Nordeste Setentrional,internacoes_causas_evitaveis,2022-03-01,20225
-Nordeste Setentrional,internacoes_causas_evitaveis,2022-04-01,21368
-Nordeste Setentrional,internacoes_causas_evitaveis,2022-05-01,22234
-Nordeste Setentrional,internacoes_causas_evitaveis,2022-06-01,20978
-Nordeste Setentrional,internacoes_causas_evitaveis,2022-07-01,20351
-Nordeste Setentrional,internacoes_causas_evitaveis,2022-08-01,20321
+Nordeste Setentrional,internacoes_causas_evitaveis,2020-04-01,15267
+Nordeste Setentrional,internacoes_causas_evitaveis,2020-05-01,18175
+Nordeste Setentrional,internacoes_causas_evitaveis,2020-06-01,22435
+Nordeste Setentrional,internacoes_causas_evitaveis,2020-07-01,21832
+Nordeste Setentrional,internacoes_causas_evitaveis,2020-08-01,22034
+Nordeste Setentrional,internacoes_causas_evitaveis,2020-09-01,19080
+Nordeste Setentrional,internacoes_causas_evitaveis,2020-10-01,19713
+Nordeste Setentrional,internacoes_causas_evitaveis,2020-11-01,18490
+Nordeste Setentrional,internacoes_causas_evitaveis,2020-12-01,17218
+Nordeste Setentrional,internacoes_causas_evitaveis,2021-01-01,20076
+Nordeste Setentrional,internacoes_causas_evitaveis,2021-02-01,20990
+Nordeste Setentrional,internacoes_causas_evitaveis,2021-03-01,28051
+Nordeste Setentrional,internacoes_causas_evitaveis,2021-04-01,32125
+Nordeste Setentrional,internacoes_causas_evitaveis,2021-05-01,35037
+Nordeste Setentrional,internacoes_causas_evitaveis,2021-06-01,34150
+Nordeste Setentrional,internacoes_causas_evitaveis,2021-07-01,27767
+Nordeste Setentrional,internacoes_causas_evitaveis,2021-08-01,24294
+Nordeste Setentrional,internacoes_causas_evitaveis,2021-09-01,21815
+Nordeste Setentrional,internacoes_causas_evitaveis,2021-10-01,19545
+Nordeste Setentrional,internacoes_causas_evitaveis,2021-11-01,20273
+Nordeste Setentrional,internacoes_causas_evitaveis,2021-12-01,19843
+Nordeste Setentrional,internacoes_causas_evitaveis,2022-01-01,22084
+Nordeste Setentrional,internacoes_causas_evitaveis,2022-02-01,22083
+Nordeste Setentrional,internacoes_causas_evitaveis,2022-03-01,22153
+Nordeste Setentrional,internacoes_causas_evitaveis,2022-04-01,22247
+Nordeste Setentrional,internacoes_causas_evitaveis,2022-05-01,22769
+Nordeste Setentrional,internacoes_causas_evitaveis,2022-06-01,21172
+Nordeste Setentrional,internacoes_causas_evitaveis,2022-07-01,20381
+Nordeste Setentrional,internacoes_causas_evitaveis,2022-08-01,20325
 Nordeste Setentrional,internacoes_causas_evitaveis,2022-09-01,20185
 Nordeste Setentrional,internacoes_causas_evitaveis,2022-10-01,19332
 Nordeste Setentrional,internacoes_causas_evitaveis,2022-11-01,19413
@@ -44165,6 +45215,181 @@ Nordeste Setentrional,pnad_taxa_informalidade,2026-05-01,51.739258
 Nordeste Setentrional,pnad_taxa_informalidade,2026-06-01,52.03055
 Nordeste Setentrional,pnad_taxa_informalidade,2026-07-01,52.312445
 Nordeste Setentrional,pnad_taxa_informalidade,2026-08-01,52.603737
+Nordeste Setentrional,pnad_taxa_subutilizacao,2012-02-01,28.810147
+Nordeste Setentrional,pnad_taxa_subutilizacao,2012-03-01,28.435203
+Nordeste Setentrional,pnad_taxa_subutilizacao,2012-04-01,28.034401
+Nordeste Setentrional,pnad_taxa_subutilizacao,2012-05-01,27.646527
+Nordeste Setentrional,pnad_taxa_subutilizacao,2012-06-01,26.72236
+Nordeste Setentrional,pnad_taxa_subutilizacao,2012-07-01,25.828004
+Nordeste Setentrional,pnad_taxa_subutilizacao,2012-08-01,24.903837
+Nordeste Setentrional,pnad_taxa_subutilizacao,2012-09-01,25.004569
+Nordeste Setentrional,pnad_taxa_subutilizacao,2012-10-01,25.102052
+Nordeste Setentrional,pnad_taxa_subutilizacao,2012-11-01,25.202784
+Nordeste Setentrional,pnad_taxa_subutilizacao,2012-12-01,25.714968
+Nordeste Setentrional,pnad_taxa_subutilizacao,2013-01-01,26.244226
+Nordeste Setentrional,pnad_taxa_subutilizacao,2013-02-01,26.773483
+Nordeste Setentrional,pnad_taxa_subutilizacao,2013-03-01,26.549189
+Nordeste Setentrional,pnad_taxa_subutilizacao,2013-04-01,26.300863
+Nordeste Setentrional,pnad_taxa_subutilizacao,2013-05-01,26.060548
+Nordeste Setentrional,pnad_taxa_subutilizacao,2013-06-01,25.609675
+Nordeste Setentrional,pnad_taxa_subutilizacao,2013-07-01,25.173345
+Nordeste Setentrional,pnad_taxa_subutilizacao,2013-08-01,24.722472
+Nordeste Setentrional,pnad_taxa_subutilizacao,2013-09-01,24.292046
+Nordeste Setentrional,pnad_taxa_subutilizacao,2013-10-01,23.875504
+Nordeste Setentrional,pnad_taxa_subutilizacao,2013-11-01,23.445078
+Nordeste Setentrional,pnad_taxa_subutilizacao,2013-12-01,23.789648
+Nordeste Setentrional,pnad_taxa_subutilizacao,2014-01-01,24.145705
+Nordeste Setentrional,pnad_taxa_subutilizacao,2014-02-01,24.501761
+Nordeste Setentrional,pnad_taxa_subutilizacao,2014-03-01,24.578168
+Nordeste Setentrional,pnad_taxa_subutilizacao,2014-04-01,24.662762
+Nordeste Setentrional,pnad_taxa_subutilizacao,2014-05-01,24.744627
+Nordeste Setentrional,pnad_taxa_subutilizacao,2014-06-01,24.451241
+Nordeste Setentrional,pnad_taxa_subutilizacao,2014-07-01,24.167319
+Nordeste Setentrional,pnad_taxa_subutilizacao,2014-08-01,23.873932
+Nordeste Setentrional,pnad_taxa_subutilizacao,2014-09-01,23.883271
+Nordeste Setentrional,pnad_taxa_subutilizacao,2014-10-01,23.892308
+Nordeste Setentrional,pnad_taxa_subutilizacao,2014-11-01,23.901646
+Nordeste Setentrional,pnad_taxa_subutilizacao,2014-12-01,24.286438
+Nordeste Setentrional,pnad_taxa_subutilizacao,2015-01-01,24.684057
+Nordeste Setentrional,pnad_taxa_subutilizacao,2015-02-01,25.081675
+Nordeste Setentrional,pnad_taxa_subutilizacao,2015-03-01,25.282346
+Nordeste Setentrional,pnad_taxa_subutilizacao,2015-04-01,25.504517
+Nordeste Setentrional,pnad_taxa_subutilizacao,2015-05-01,25.719521
+Nordeste Setentrional,pnad_taxa_subutilizacao,2015-06-01,25.953321
+Nordeste Setentrional,pnad_taxa_subutilizacao,2015-07-01,26.179579
+Nordeste Setentrional,pnad_taxa_subutilizacao,2015-08-01,26.413379
+Nordeste Setentrional,pnad_taxa_subutilizacao,2015-09-01,25.784634
+Nordeste Setentrional,pnad_taxa_subutilizacao,2015-10-01,25.176171
+Nordeste Setentrional,pnad_taxa_subutilizacao,2015-11-01,24.547425
+Nordeste Setentrional,pnad_taxa_subutilizacao,2015-12-01,25.293733
+Nordeste Setentrional,pnad_taxa_subutilizacao,2016-01-01,26.064919
+Nordeste Setentrional,pnad_taxa_subutilizacao,2016-02-01,26.836104
+Nordeste Setentrional,pnad_taxa_subutilizacao,2016-03-01,28.002378
+Nordeste Setentrional,pnad_taxa_subutilizacao,2016-04-01,29.249086
+Nordeste Setentrional,pnad_taxa_subutilizacao,2016-05-01,30.455576
+Nordeste Setentrional,pnad_taxa_subutilizacao,2016-06-01,30.764701
+Nordeste Setentrional,pnad_taxa_subutilizacao,2016-07-01,31.063853
+Nordeste Setentrional,pnad_taxa_subutilizacao,2016-08-01,31.372977
+Nordeste Setentrional,pnad_taxa_subutilizacao,2016-09-01,31.811486
+Nordeste Setentrional,pnad_taxa_subutilizacao,2016-10-01,32.235848
+Nordeste Setentrional,pnad_taxa_subutilizacao,2016-11-01,32.674357
+Nordeste Setentrional,pnad_taxa_subutilizacao,2016-12-01,33.215579
+Nordeste Setentrional,pnad_taxa_subutilizacao,2017-01-01,33.774843
+Nordeste Setentrional,pnad_taxa_subutilizacao,2017-02-01,34.334106
+Nordeste Setentrional,pnad_taxa_subutilizacao,2017-03-01,34.557909
+Nordeste Setentrional,pnad_taxa_subutilizacao,2017-04-01,34.805691
+Nordeste Setentrional,pnad_taxa_subutilizacao,2017-05-01,35.045479
+Nordeste Setentrional,pnad_taxa_subutilizacao,2017-06-01,34.912406
+Nordeste Setentrional,pnad_taxa_subutilizacao,2017-07-01,34.783625
+Nordeste Setentrional,pnad_taxa_subutilizacao,2017-08-01,34.650552
+Nordeste Setentrional,pnad_taxa_subutilizacao,2017-09-01,34.370909
+Nordeste Setentrional,pnad_taxa_subutilizacao,2017-10-01,34.100287
+Nordeste Setentrional,pnad_taxa_subutilizacao,2017-11-01,33.820644
+Nordeste Setentrional,pnad_taxa_subutilizacao,2017-12-01,34.116156
+Nordeste Setentrional,pnad_taxa_subutilizacao,2018-01-01,34.421517
+Nordeste Setentrional,pnad_taxa_subutilizacao,2018-02-01,34.726879
+Nordeste Setentrional,pnad_taxa_subutilizacao,2018-03-01,34.844972
+Nordeste Setentrional,pnad_taxa_subutilizacao,2018-04-01,34.975718
+Nordeste Setentrional,pnad_taxa_subutilizacao,2018-05-01,35.102245
+Nordeste Setentrional,pnad_taxa_subutilizacao,2018-06-01,35.014949
+Nordeste Setentrional,pnad_taxa_subutilizacao,2018-07-01,34.930469
+Nordeste Setentrional,pnad_taxa_subutilizacao,2018-08-01,34.843173
+Nordeste Setentrional,pnad_taxa_subutilizacao,2018-09-01,34.84928
+Nordeste Setentrional,pnad_taxa_subutilizacao,2018-10-01,34.855191
+Nordeste Setentrional,pnad_taxa_subutilizacao,2018-11-01,34.861299
+Nordeste Setentrional,pnad_taxa_subutilizacao,2018-12-01,35.577078
+Nordeste Setentrional,pnad_taxa_subutilizacao,2019-01-01,36.316717
+Nordeste Setentrional,pnad_taxa_subutilizacao,2019-02-01,37.056355
+Nordeste Setentrional,pnad_taxa_subutilizacao,2019-03-01,36.831471
+Nordeste Setentrional,pnad_taxa_subutilizacao,2019-04-01,36.582491
+Nordeste Setentrional,pnad_taxa_subutilizacao,2019-05-01,36.341543
+Nordeste Setentrional,pnad_taxa_subutilizacao,2019-06-01,36.329651
+Nordeste Setentrional,pnad_taxa_subutilizacao,2019-07-01,36.318142
+Nordeste Setentrional,pnad_taxa_subutilizacao,2019-08-01,36.306249
+Nordeste Setentrional,pnad_taxa_subutilizacao,2019-09-01,35.654046
+Nordeste Setentrional,pnad_taxa_subutilizacao,2019-10-01,35.022881
+Nordeste Setentrional,pnad_taxa_subutilizacao,2019-11-01,34.370678
+Nordeste Setentrional,pnad_taxa_subutilizacao,2019-12-01,35.322196
+Nordeste Setentrional,pnad_taxa_subutilizacao,2020-01-01,36.305432
+Nordeste Setentrional,pnad_taxa_subutilizacao,2020-02-01,37.288667
+Nordeste Setentrional,pnad_taxa_subutilizacao,2020-03-01,38.802586
+Nordeste Setentrional,pnad_taxa_subutilizacao,2020-04-01,40.420913
+Nordeste Setentrional,pnad_taxa_subutilizacao,2020-05-01,41.987036
+Nordeste Setentrional,pnad_taxa_subutilizacao,2020-06-01,42.462387
+Nordeste Setentrional,pnad_taxa_subutilizacao,2020-07-01,42.922403
+Nordeste Setentrional,pnad_taxa_subutilizacao,2020-08-01,43.397753
+Nordeste Setentrional,pnad_taxa_subutilizacao,2020-09-01,43.005916
+Nordeste Setentrional,pnad_taxa_subutilizacao,2020-10-01,42.626719
+Nordeste Setentrional,pnad_taxa_subutilizacao,2020-11-01,42.234882
+Nordeste Setentrional,pnad_taxa_subutilizacao,2020-12-01,42.865193
+Nordeste Setentrional,pnad_taxa_subutilizacao,2021-01-01,43.516514
+Nordeste Setentrional,pnad_taxa_subutilizacao,2021-02-01,44.167836
+Nordeste Setentrional,pnad_taxa_subutilizacao,2021-03-01,43.821016
+Nordeste Setentrional,pnad_taxa_subutilizacao,2021-04-01,43.437037
+Nordeste Setentrional,pnad_taxa_subutilizacao,2021-05-01,43.065445
+Nordeste Setentrional,pnad_taxa_subutilizacao,2021-06-01,41.704639
+Nordeste Setentrional,pnad_taxa_subutilizacao,2021-07-01,40.38773
+Nordeste Setentrional,pnad_taxa_subutilizacao,2021-08-01,39.026924
+Nordeste Setentrional,pnad_taxa_subutilizacao,2021-09-01,38.281281
+Nordeste Setentrional,pnad_taxa_subutilizacao,2021-10-01,37.559691
+Nordeste Setentrional,pnad_taxa_subutilizacao,2021-11-01,36.814047
+Nordeste Setentrional,pnad_taxa_subutilizacao,2021-12-01,36.421893
+Nordeste Setentrional,pnad_taxa_subutilizacao,2022-01-01,36.016666
+Nordeste Setentrional,pnad_taxa_subutilizacao,2022-02-01,35.61144
+Nordeste Setentrional,pnad_taxa_subutilizacao,2022-03-01,34.869791
+Nordeste Setentrional,pnad_taxa_subutilizacao,2022-04-01,34.048679
+Nordeste Setentrional,pnad_taxa_subutilizacao,2022-05-01,33.254053999999996
+Nordeste Setentrional,pnad_taxa_subutilizacao,2022-06-01,32.725776
+Nordeste Setentrional,pnad_taxa_subutilizacao,2022-07-01,32.21454
+Nordeste Setentrional,pnad_taxa_subutilizacao,2022-08-01,31.686262
+Nordeste Setentrional,pnad_taxa_subutilizacao,2022-09-01,30.916197
+Nordeste Setentrional,pnad_taxa_subutilizacao,2022-10-01,30.170973
+Nordeste Setentrional,pnad_taxa_subutilizacao,2022-11-01,29.400908
+Nordeste Setentrional,pnad_taxa_subutilizacao,2022-12-01,29.631181
+Nordeste Setentrional,pnad_taxa_subutilizacao,2023-01-01,29.869129
+Nordeste Setentrional,pnad_taxa_subutilizacao,2023-02-01,30.107077
+Nordeste Setentrional,pnad_taxa_subutilizacao,2023-03-01,29.667403
+Nordeste Setentrional,pnad_taxa_subutilizacao,2023-04-01,29.180622
+Nordeste Setentrional,pnad_taxa_subutilizacao,2023-05-01,28.709544
+Nordeste Setentrional,pnad_taxa_subutilizacao,2023-06-01,28.48968
+Nordeste Setentrional,pnad_taxa_subutilizacao,2023-07-01,28.276908
+Nordeste Setentrional,pnad_taxa_subutilizacao,2023-08-01,28.057044
+Nordeste Setentrional,pnad_taxa_subutilizacao,2023-09-01,27.802931
+Nordeste Setentrional,pnad_taxa_subutilizacao,2023-10-01,27.557014
+Nordeste Setentrional,pnad_taxa_subutilizacao,2023-11-01,27.302901
+Nordeste Setentrional,pnad_taxa_subutilizacao,2023-12-01,27.42593
+Nordeste Setentrional,pnad_taxa_subutilizacao,2024-01-01,27.55306
+Nordeste Setentrional,pnad_taxa_subutilizacao,2024-02-01,27.680191
+Nordeste Setentrional,pnad_taxa_subutilizacao,2024-03-01,27.08922
+Nordeste Setentrional,pnad_taxa_subutilizacao,2024-04-01,26.457493
+Nordeste Setentrional,pnad_taxa_subutilizacao,2024-05-01,25.846144
+Nordeste Setentrional,pnad_taxa_subutilizacao,2024-06-01,25.553652
+Nordeste Setentrional,pnad_taxa_subutilizacao,2024-07-01,25.270596
+Nordeste Setentrional,pnad_taxa_subutilizacao,2024-08-01,24.978104
+Nordeste Setentrional,pnad_taxa_subutilizacao,2024-09-01,24.658528
+Nordeste Setentrional,pnad_taxa_subutilizacao,2024-10-01,24.349261
+Nordeste Setentrional,pnad_taxa_subutilizacao,2024-11-01,24.029685
+Nordeste Setentrional,pnad_taxa_subutilizacao,2024-12-01,24.749065
+Nordeste Setentrional,pnad_taxa_subutilizacao,2025-01-01,25.492424
+Nordeste Setentrional,pnad_taxa_subutilizacao,2025-02-01,26.235784
+Nordeste Setentrional,pnad_taxa_subutilizacao,2025-03-01,25.53045
+Nordeste Setentrional,pnad_taxa_subutilizacao,2025-04-01,24.749544
+Nordeste Setentrional,pnad_taxa_subutilizacao,2025-05-01,23.993829
+Nordeste Setentrional,pnad_taxa_subutilizacao,2025-06-01,23.295351
+Nordeste Setentrional,pnad_taxa_subutilizacao,2025-07-01,22.619405
+Nordeste Setentrional,pnad_taxa_subutilizacao,2025-08-01,21.920927
+Nordeste Setentrional,pnad_taxa_subutilizacao,2025-09-01,21.676439
+Nordeste Setentrional,pnad_taxa_subutilizacao,2025-10-01,21.439838
+Nordeste Setentrional,pnad_taxa_subutilizacao,2025-11-01,21.195351
+Nordeste Setentrional,pnad_taxa_subutilizacao,2025-12-01,21.971029
+Nordeste Setentrional,pnad_taxa_subutilizacao,2026-01-01,22.772562
+Nordeste Setentrional,pnad_taxa_subutilizacao,2026-02-01,23.574096
+Nordeste Setentrional,pnad_taxa_subutilizacao,2026-03-01,22.72212
+Nordeste Setentrional,pnad_taxa_subutilizacao,2026-04-01,21.778861
+Nordeste Setentrional,pnad_taxa_subutilizacao,2026-05-01,20.86603
+Nordeste Setentrional,pnad_taxa_subutilizacao,2026-06-01,20.474864
+Nordeste Setentrional,pnad_taxa_subutilizacao,2026-07-01,20.096316
+Nordeste Setentrional,pnad_taxa_subutilizacao,2026-08-01,19.705149
 Nordeste Setentrional,proxy_alimentos_12m,2012-01-01,2.503791
 Nordeste Setentrional,proxy_alimentos_12m,2012-02-01,3.409811
 Nordeste Setentrional,proxy_alimentos_12m,2012-03-01,3.399573
@@ -49751,35 +50976,35 @@ Sudeste Atlântico,internacoes_causas_evitaveis,2019-12-01,12608
 Sudeste Atlântico,internacoes_causas_evitaveis,2020-01-01,13288
 Sudeste Atlântico,internacoes_causas_evitaveis,2020-02-01,12092
 Sudeste Atlântico,internacoes_causas_evitaveis,2020-03-01,11926
-Sudeste Atlântico,internacoes_causas_evitaveis,2020-04-01,9981
-Sudeste Atlântico,internacoes_causas_evitaveis,2020-05-01,9882
-Sudeste Atlântico,internacoes_causas_evitaveis,2020-06-01,9299
-Sudeste Atlântico,internacoes_causas_evitaveis,2020-07-01,9686
-Sudeste Atlântico,internacoes_causas_evitaveis,2020-08-01,10232
-Sudeste Atlântico,internacoes_causas_evitaveis,2020-09-01,10257
-Sudeste Atlântico,internacoes_causas_evitaveis,2020-10-01,10461
-Sudeste Atlântico,internacoes_causas_evitaveis,2020-11-01,10506
-Sudeste Atlântico,internacoes_causas_evitaveis,2020-12-01,9938
-Sudeste Atlântico,internacoes_causas_evitaveis,2021-01-01,10454
-Sudeste Atlântico,internacoes_causas_evitaveis,2021-02-01,10321
-Sudeste Atlântico,internacoes_causas_evitaveis,2021-03-01,10702
-Sudeste Atlântico,internacoes_causas_evitaveis,2021-04-01,9549
-Sudeste Atlântico,internacoes_causas_evitaveis,2021-05-01,10177
-Sudeste Atlântico,internacoes_causas_evitaveis,2021-06-01,10297
-Sudeste Atlântico,internacoes_causas_evitaveis,2021-07-01,11391
-Sudeste Atlântico,internacoes_causas_evitaveis,2021-08-01,12296
-Sudeste Atlântico,internacoes_causas_evitaveis,2021-09-01,12148
-Sudeste Atlântico,internacoes_causas_evitaveis,2021-10-01,12158
-Sudeste Atlântico,internacoes_causas_evitaveis,2021-11-01,12665
-Sudeste Atlântico,internacoes_causas_evitaveis,2021-12-01,13040
-Sudeste Atlântico,internacoes_causas_evitaveis,2022-01-01,12868
-Sudeste Atlântico,internacoes_causas_evitaveis,2022-02-01,12077
-Sudeste Atlântico,internacoes_causas_evitaveis,2022-03-01,13797
-Sudeste Atlântico,internacoes_causas_evitaveis,2022-04-01,14533
-Sudeste Atlântico,internacoes_causas_evitaveis,2022-05-01,15448
-Sudeste Atlântico,internacoes_causas_evitaveis,2022-06-01,15144
-Sudeste Atlântico,internacoes_causas_evitaveis,2022-07-01,15089
-Sudeste Atlântico,internacoes_causas_evitaveis,2022-08-01,15789
+Sudeste Atlântico,internacoes_causas_evitaveis,2020-04-01,10856
+Sudeste Atlântico,internacoes_causas_evitaveis,2020-05-01,15085
+Sudeste Atlântico,internacoes_causas_evitaveis,2020-06-01,16082
+Sudeste Atlântico,internacoes_causas_evitaveis,2020-07-01,17439
+Sudeste Atlântico,internacoes_causas_evitaveis,2020-08-01,16481
+Sudeste Atlântico,internacoes_causas_evitaveis,2020-09-01,15674
+Sudeste Atlântico,internacoes_causas_evitaveis,2020-10-01,14919
+Sudeste Atlântico,internacoes_causas_evitaveis,2020-11-01,16387
+Sudeste Atlântico,internacoes_causas_evitaveis,2020-12-01,17706
+Sudeste Atlântico,internacoes_causas_evitaveis,2021-01-01,18565
+Sudeste Atlântico,internacoes_causas_evitaveis,2021-02-01,17401
+Sudeste Atlântico,internacoes_causas_evitaveis,2021-03-01,20618
+Sudeste Atlântico,internacoes_causas_evitaveis,2021-04-01,23748
+Sudeste Atlântico,internacoes_causas_evitaveis,2021-05-01,24758
+Sudeste Atlântico,internacoes_causas_evitaveis,2021-06-01,21651
+Sudeste Atlântico,internacoes_causas_evitaveis,2021-07-01,21082
+Sudeste Atlântico,internacoes_causas_evitaveis,2021-08-01,20137
+Sudeste Atlântico,internacoes_causas_evitaveis,2021-09-01,18604
+Sudeste Atlântico,internacoes_causas_evitaveis,2021-10-01,16641
+Sudeste Atlântico,internacoes_causas_evitaveis,2021-11-01,15530
+Sudeste Atlântico,internacoes_causas_evitaveis,2021-12-01,14940
+Sudeste Atlântico,internacoes_causas_evitaveis,2022-01-01,15732
+Sudeste Atlântico,internacoes_causas_evitaveis,2022-02-01,15466
+Sudeste Atlântico,internacoes_causas_evitaveis,2022-03-01,15755
+Sudeste Atlântico,internacoes_causas_evitaveis,2022-04-01,15937
+Sudeste Atlântico,internacoes_causas_evitaveis,2022-05-01,16206
+Sudeste Atlântico,internacoes_causas_evitaveis,2022-06-01,15291
+Sudeste Atlântico,internacoes_causas_evitaveis,2022-07-01,15107
+Sudeste Atlântico,internacoes_causas_evitaveis,2022-08-01,15799
 Sudeste Atlântico,internacoes_causas_evitaveis,2022-09-01,15392
 Sudeste Atlântico,internacoes_causas_evitaveis,2022-10-01,15156
 Sudeste Atlântico,internacoes_causas_evitaveis,2022-11-01,14200
@@ -50694,6 +51919,181 @@ Sudeste Atlântico,pnad_taxa_informalidade,2026-05-01,37.683253
 Sudeste Atlântico,pnad_taxa_informalidade,2026-06-01,37.629234
 Sudeste Atlântico,pnad_taxa_informalidade,2026-07-01,37.576958
 Sudeste Atlântico,pnad_taxa_informalidade,2026-08-01,37.52294
+Sudeste Atlântico,pnad_taxa_subutilizacao,2012-02-01,16.632374
+Sudeste Atlântico,pnad_taxa_subutilizacao,2012-03-01,15.76418
+Sudeste Atlântico,pnad_taxa_subutilizacao,2012-04-01,14.836111
+Sudeste Atlântico,pnad_taxa_subutilizacao,2012-05-01,13.93798
+Sudeste Atlântico,pnad_taxa_subutilizacao,2012-06-01,13.507871
+Sudeste Atlântico,pnad_taxa_subutilizacao,2012-07-01,13.091636
+Sudeste Atlântico,pnad_taxa_subutilizacao,2012-08-01,12.661527
+Sudeste Atlântico,pnad_taxa_subutilizacao,2012-09-01,12.253857
+Sudeste Atlântico,pnad_taxa_subutilizacao,2012-10-01,11.859337
+Sudeste Atlântico,pnad_taxa_subutilizacao,2012-11-01,11.451667
+Sudeste Atlântico,pnad_taxa_subutilizacao,2012-12-01,11.620552
+Sudeste Atlântico,pnad_taxa_subutilizacao,2013-01-01,11.795066
+Sudeste Atlântico,pnad_taxa_subutilizacao,2013-02-01,11.969581
+Sudeste Atlântico,pnad_taxa_subutilizacao,2013-03-01,11.692187
+Sudeste Atlântico,pnad_taxa_subutilizacao,2013-04-01,11.385073
+Sudeste Atlântico,pnad_taxa_subutilizacao,2013-05-01,11.087865
+Sudeste Atlântico,pnad_taxa_subutilizacao,2013-06-01,10.820554
+Sudeste Atlântico,pnad_taxa_subutilizacao,2013-07-01,10.561866
+Sudeste Atlântico,pnad_taxa_subutilizacao,2013-08-01,10.294555
+Sudeste Atlântico,pnad_taxa_subutilizacao,2013-09-01,9.990974
+Sudeste Atlântico,pnad_taxa_subutilizacao,2013-10-01,9.697186
+Sudeste Atlântico,pnad_taxa_subutilizacao,2013-11-01,9.393605
+Sudeste Atlântico,pnad_taxa_subutilizacao,2013-12-01,9.469894
+Sudeste Atlântico,pnad_taxa_subutilizacao,2014-01-01,9.548725
+Sudeste Atlântico,pnad_taxa_subutilizacao,2014-02-01,9.627556
+Sudeste Atlântico,pnad_taxa_subutilizacao,2014-03-01,9.446122
+Sudeste Atlântico,pnad_taxa_subutilizacao,2014-04-01,9.245249
+Sudeste Atlântico,pnad_taxa_subutilizacao,2014-05-01,9.050856
+Sudeste Atlântico,pnad_taxa_subutilizacao,2014-06-01,8.91711
+Sudeste Atlântico,pnad_taxa_subutilizacao,2014-07-01,8.787678
+Sudeste Atlântico,pnad_taxa_subutilizacao,2014-08-01,8.653932
+Sudeste Atlântico,pnad_taxa_subutilizacao,2014-09-01,8.531518
+Sudeste Atlântico,pnad_taxa_subutilizacao,2014-10-01,8.413053
+Sudeste Atlântico,pnad_taxa_subutilizacao,2014-11-01,8.290638
+Sudeste Atlântico,pnad_taxa_subutilizacao,2014-12-01,8.615711
+Sudeste Atlântico,pnad_taxa_subutilizacao,2015-01-01,8.951619
+Sudeste Atlântico,pnad_taxa_subutilizacao,2015-02-01,9.287527
+Sudeste Atlântico,pnad_taxa_subutilizacao,2015-03-01,9.574597
+Sudeste Atlântico,pnad_taxa_subutilizacao,2015-04-01,9.892425
+Sudeste Atlântico,pnad_taxa_subutilizacao,2015-05-01,10.2
+Sudeste Atlântico,pnad_taxa_subutilizacao,2015-06-01,10.538494
+Sudeste Atlântico,pnad_taxa_subutilizacao,2015-07-01,10.866069
+Sudeste Atlântico,pnad_taxa_subutilizacao,2015-08-01,11.204562
+Sudeste Atlântico,pnad_taxa_subutilizacao,2015-09-01,11.305624
+Sudeste Atlântico,pnad_taxa_subutilizacao,2015-10-01,11.403425
+Sudeste Atlântico,pnad_taxa_subutilizacao,2015-11-01,11.504486
+Sudeste Atlântico,pnad_taxa_subutilizacao,2015-12-01,12.068595
+Sudeste Atlântico,pnad_taxa_subutilizacao,2016-01-01,12.651508
+Sudeste Atlântico,pnad_taxa_subutilizacao,2016-02-01,13.234421
+Sudeste Atlântico,pnad_taxa_subutilizacao,2016-03-01,13.861338
+Sudeste Atlântico,pnad_taxa_subutilizacao,2016-04-01,14.531491
+Sudeste Atlântico,pnad_taxa_subutilizacao,2016-05-01,15.180027
+Sudeste Atlântico,pnad_taxa_subutilizacao,2016-06-01,15.236441
+Sudeste Atlântico,pnad_taxa_subutilizacao,2016-07-01,15.291035
+Sudeste Atlântico,pnad_taxa_subutilizacao,2016-08-01,15.347449
+Sudeste Atlântico,pnad_taxa_subutilizacao,2016-09-01,15.949287
+Sudeste Atlântico,pnad_taxa_subutilizacao,2016-10-01,16.531711
+Sudeste Atlântico,pnad_taxa_subutilizacao,2016-11-01,17.133549
+Sudeste Atlântico,pnad_taxa_subutilizacao,2016-12-01,17.576794
+Sudeste Atlântico,pnad_taxa_subutilizacao,2017-01-01,18.034815
+Sudeste Atlântico,pnad_taxa_subutilizacao,2017-02-01,18.492835
+Sudeste Atlântico,pnad_taxa_subutilizacao,2017-03-01,18.86533
+Sudeste Atlântico,pnad_taxa_subutilizacao,2017-04-01,19.277735
+Sudeste Atlântico,pnad_taxa_subutilizacao,2017-05-01,19.676836
+Sudeste Atlântico,pnad_taxa_subutilizacao,2017-06-01,19.493167
+Sudeste Atlântico,pnad_taxa_subutilizacao,2017-07-01,19.315422
+Sudeste Atlântico,pnad_taxa_subutilizacao,2017-08-01,19.131753
+Sudeste Atlântico,pnad_taxa_subutilizacao,2017-09-01,19.283104
+Sudeste Atlântico,pnad_taxa_subutilizacao,2017-10-01,19.429573
+Sudeste Atlântico,pnad_taxa_subutilizacao,2017-11-01,19.580925
+Sudeste Atlântico,pnad_taxa_subutilizacao,2017-12-01,19.493094
+Sudeste Atlântico,pnad_taxa_subutilizacao,2018-01-01,19.402336
+Sudeste Atlântico,pnad_taxa_subutilizacao,2018-02-01,19.311578
+Sudeste Atlântico,pnad_taxa_subutilizacao,2018-03-01,19.522103
+Sudeste Atlântico,pnad_taxa_subutilizacao,2018-04-01,19.755185
+Sudeste Atlântico,pnad_taxa_subutilizacao,2018-05-01,19.980748
+Sudeste Atlântico,pnad_taxa_subutilizacao,2018-06-01,19.846784
+Sudeste Atlântico,pnad_taxa_subutilizacao,2018-07-01,19.717142
+Sudeste Atlântico,pnad_taxa_subutilizacao,2018-08-01,19.583178
+Sudeste Atlântico,pnad_taxa_subutilizacao,2018-09-01,19.484773
+Sudeste Atlântico,pnad_taxa_subutilizacao,2018-10-01,19.389543
+Sudeste Atlântico,pnad_taxa_subutilizacao,2018-11-01,19.291138
+Sudeste Atlântico,pnad_taxa_subutilizacao,2018-12-01,19.645558
+Sudeste Atlântico,pnad_taxa_subutilizacao,2019-01-01,20.011793
+Sudeste Atlântico,pnad_taxa_subutilizacao,2019-02-01,20.378028
+Sudeste Atlântico,pnad_taxa_subutilizacao,2019-03-01,20.355046
+Sudeste Atlântico,pnad_taxa_subutilizacao,2019-04-01,20.329602
+Sudeste Atlântico,pnad_taxa_subutilizacao,2019-05-01,20.304979
+Sudeste Atlântico,pnad_taxa_subutilizacao,2019-06-01,20.353359
+Sudeste Atlântico,pnad_taxa_subutilizacao,2019-07-01,20.400179
+Sudeste Atlântico,pnad_taxa_subutilizacao,2019-08-01,20.448559
+Sudeste Atlântico,pnad_taxa_subutilizacao,2019-09-01,20.232601
+Sudeste Atlântico,pnad_taxa_subutilizacao,2019-10-01,20.023609
+Sudeste Atlântico,pnad_taxa_subutilizacao,2019-11-01,19.80765
+Sudeste Atlântico,pnad_taxa_subutilizacao,2019-12-01,20.095811
+Sudeste Atlântico,pnad_taxa_subutilizacao,2020-01-01,20.393577
+Sudeste Atlântico,pnad_taxa_subutilizacao,2020-02-01,20.691343
+Sudeste Atlântico,pnad_taxa_subutilizacao,2020-03-01,22.573064
+Sudeste Atlântico,pnad_taxa_subutilizacao,2020-04-01,24.584559
+Sudeste Atlântico,pnad_taxa_subutilizacao,2020-05-01,26.531167
+Sudeste Atlântico,pnad_taxa_subutilizacao,2020-06-01,27.306488
+Sudeste Atlântico,pnad_taxa_subutilizacao,2020-07-01,28.056798
+Sudeste Atlântico,pnad_taxa_subutilizacao,2020-08-01,28.832119
+Sudeste Atlântico,pnad_taxa_subutilizacao,2020-09-01,28.376882
+Sudeste Atlântico,pnad_taxa_subutilizacao,2020-10-01,27.936329
+Sudeste Atlântico,pnad_taxa_subutilizacao,2020-11-01,27.481092
+Sudeste Atlântico,pnad_taxa_subutilizacao,2020-12-01,27.706008
+Sudeste Atlântico,pnad_taxa_subutilizacao,2021-01-01,27.938422
+Sudeste Atlântico,pnad_taxa_subutilizacao,2021-02-01,28.170836
+Sudeste Atlântico,pnad_taxa_subutilizacao,2021-03-01,27.424174
+Sudeste Atlântico,pnad_taxa_subutilizacao,2021-04-01,26.597512
+Sudeste Atlântico,pnad_taxa_subutilizacao,2021-05-01,25.797516
+Sudeste Atlântico,pnad_taxa_subutilizacao,2021-06-01,25.06356
+Sudeste Atlântico,pnad_taxa_subutilizacao,2021-07-01,24.353279
+Sudeste Atlântico,pnad_taxa_subutilizacao,2021-08-01,23.619323
+Sudeste Atlântico,pnad_taxa_subutilizacao,2021-09-01,23.031141
+Sudeste Atlântico,pnad_taxa_subutilizacao,2021-10-01,22.461933
+Sudeste Atlântico,pnad_taxa_subutilizacao,2021-11-01,21.873751
+Sudeste Atlântico,pnad_taxa_subutilizacao,2021-12-01,21.759274
+Sudeste Atlântico,pnad_taxa_subutilizacao,2022-01-01,21.64098
+Sudeste Atlântico,pnad_taxa_subutilizacao,2022-02-01,21.522687
+Sudeste Atlântico,pnad_taxa_subutilizacao,2022-03-01,20.846042
+Sudeste Atlântico,pnad_taxa_subutilizacao,2022-04-01,20.0969
+Sudeste Atlântico,pnad_taxa_subutilizacao,2022-05-01,19.371923
+Sudeste Atlântico,pnad_taxa_subutilizacao,2022-06-01,19.314899
+Sudeste Atlântico,pnad_taxa_subutilizacao,2022-07-01,19.259713
+Sudeste Atlântico,pnad_taxa_subutilizacao,2022-08-01,19.202689
+Sudeste Atlântico,pnad_taxa_subutilizacao,2022-09-01,18.711886
+Sudeste Atlântico,pnad_taxa_subutilizacao,2022-10-01,18.236915
+Sudeste Atlântico,pnad_taxa_subutilizacao,2022-11-01,17.746112
+Sudeste Atlântico,pnad_taxa_subutilizacao,2022-12-01,17.624686
+Sudeste Atlântico,pnad_taxa_subutilizacao,2023-01-01,17.499211
+Sudeste Atlântico,pnad_taxa_subutilizacao,2023-02-01,17.373737
+Sudeste Atlântico,pnad_taxa_subutilizacao,2023-03-01,17.258732
+Sudeste Atlântico,pnad_taxa_subutilizacao,2023-04-01,17.131406
+Sudeste Atlântico,pnad_taxa_subutilizacao,2023-05-01,17.008186
+Sudeste Atlântico,pnad_taxa_subutilizacao,2023-06-01,16.764425
+Sudeste Atlântico,pnad_taxa_subutilizacao,2023-07-01,16.528528
+Sudeste Atlântico,pnad_taxa_subutilizacao,2023-08-01,16.284767
+Sudeste Atlântico,pnad_taxa_subutilizacao,2023-09-01,16.030886
+Sudeste Atlântico,pnad_taxa_subutilizacao,2023-10-01,15.785194
+Sudeste Atlântico,pnad_taxa_subutilizacao,2023-11-01,15.531313
+Sudeste Atlântico,pnad_taxa_subutilizacao,2023-12-01,15.619441
+Sudeste Atlântico,pnad_taxa_subutilizacao,2024-01-01,15.710507
+Sudeste Atlântico,pnad_taxa_subutilizacao,2024-02-01,15.801572
+Sudeste Atlântico,pnad_taxa_subutilizacao,2024-03-01,15.519781
+Sudeste Atlântico,pnad_taxa_subutilizacao,2024-04-01,15.218556
+Sudeste Atlântico,pnad_taxa_subutilizacao,2024-05-01,14.927047
+Sudeste Atlântico,pnad_taxa_subutilizacao,2024-06-01,14.662755
+Sudeste Atlântico,pnad_taxa_subutilizacao,2024-07-01,14.406989
+Sudeste Atlântico,pnad_taxa_subutilizacao,2024-08-01,14.142697
+Sudeste Atlântico,pnad_taxa_subutilizacao,2024-09-01,14.017421
+Sudeste Atlântico,pnad_taxa_subutilizacao,2024-10-01,13.896185
+Sudeste Atlântico,pnad_taxa_subutilizacao,2024-11-01,13.770909
+Sudeste Atlântico,pnad_taxa_subutilizacao,2024-12-01,13.838947
+Sudeste Atlântico,pnad_taxa_subutilizacao,2025-01-01,13.909253
+Sudeste Atlântico,pnad_taxa_subutilizacao,2025-02-01,13.979559
+Sudeste Atlântico,pnad_taxa_subutilizacao,2025-03-01,13.628038
+Sudeste Atlântico,pnad_taxa_subutilizacao,2025-04-01,13.238854
+Sudeste Atlântico,pnad_taxa_subutilizacao,2025-05-01,12.862225
+Sudeste Atlântico,pnad_taxa_subutilizacao,2025-06-01,12.740985
+Sudeste Atlântico,pnad_taxa_subutilizacao,2025-07-01,12.623656
+Sudeste Atlântico,pnad_taxa_subutilizacao,2025-08-01,12.502415
+Sudeste Atlântico,pnad_taxa_subutilizacao,2025-09-01,12.216672
+Sudeste Atlântico,pnad_taxa_subutilizacao,2025-10-01,11.940146
+Sudeste Atlântico,pnad_taxa_subutilizacao,2025-11-01,11.654403
+Sudeste Atlântico,pnad_taxa_subutilizacao,2025-12-01,11.775431
+Sudeste Atlântico,pnad_taxa_subutilizacao,2026-01-01,11.900493
+Sudeste Atlântico,pnad_taxa_subutilizacao,2026-02-01,12.025555
+Sudeste Atlântico,pnad_taxa_subutilizacao,2026-03-01,11.919678
+Sudeste Atlântico,pnad_taxa_subutilizacao,2026-04-01,11.802456
+Sudeste Atlântico,pnad_taxa_subutilizacao,2026-05-01,11.689016
+Sudeste Atlântico,pnad_taxa_subutilizacao,2026-06-01,11.736675
+Sudeste Atlântico,pnad_taxa_subutilizacao,2026-07-01,11.782796
+Sudeste Atlântico,pnad_taxa_subutilizacao,2026-08-01,11.830455
 Sudeste Atlântico,proxy_alimentos_12m,2012-01-01,5.405347
 Sudeste Atlântico,proxy_alimentos_12m,2012-02-01,5.415957
 Sudeste Atlântico,proxy_alimentos_12m,2012-03-01,4.537926
@@ -56280,38 +57680,38 @@ Sul,internacoes_causas_evitaveis,2019-12-01,31029
 Sul,internacoes_causas_evitaveis,2020-01-01,30404
 Sul,internacoes_causas_evitaveis,2020-02-01,29925
 Sul,internacoes_causas_evitaveis,2020-03-01,28690
-Sul,internacoes_causas_evitaveis,2020-04-01,22148
-Sul,internacoes_causas_evitaveis,2020-05-01,22489
-Sul,internacoes_causas_evitaveis,2020-06-01,21554
-Sul,internacoes_causas_evitaveis,2020-07-01,21870
-Sul,internacoes_causas_evitaveis,2020-08-01,22703
-Sul,internacoes_causas_evitaveis,2020-09-01,22160
-Sul,internacoes_causas_evitaveis,2020-10-01,24309
-Sul,internacoes_causas_evitaveis,2020-11-01,23286
-Sul,internacoes_causas_evitaveis,2020-12-01,20705
-Sul,internacoes_causas_evitaveis,2021-01-01,21127
-Sul,internacoes_causas_evitaveis,2021-02-01,21222
-Sul,internacoes_causas_evitaveis,2021-03-01,18128
-Sul,internacoes_causas_evitaveis,2021-04-01,17933
-Sul,internacoes_causas_evitaveis,2021-05-01,18937
-Sul,internacoes_causas_evitaveis,2021-06-01,20222
-Sul,internacoes_causas_evitaveis,2021-07-01,21531
-Sul,internacoes_causas_evitaveis,2021-08-01,24120
-Sul,internacoes_causas_evitaveis,2021-09-01,24822
-Sul,internacoes_causas_evitaveis,2021-10-01,25526
-Sul,internacoes_causas_evitaveis,2021-11-01,26224
-Sul,internacoes_causas_evitaveis,2021-12-01,26129
-Sul,internacoes_causas_evitaveis,2022-01-01,26170
-Sul,internacoes_causas_evitaveis,2022-02-01,23946
-Sul,internacoes_causas_evitaveis,2022-03-01,26000
-Sul,internacoes_causas_evitaveis,2022-04-01,27599
-Sul,internacoes_causas_evitaveis,2022-05-01,28935
-Sul,internacoes_causas_evitaveis,2022-06-01,30093
-Sul,internacoes_causas_evitaveis,2022-07-01,31050
-Sul,internacoes_causas_evitaveis,2022-08-01,31145
-Sul,internacoes_causas_evitaveis,2022-09-01,29575
-Sul,internacoes_causas_evitaveis,2022-10-01,31101
-Sul,internacoes_causas_evitaveis,2022-11-01,29317
+Sul,internacoes_causas_evitaveis,2020-04-01,22469
+Sul,internacoes_causas_evitaveis,2020-05-01,24001
+Sul,internacoes_causas_evitaveis,2020-06-01,24454
+Sul,internacoes_causas_evitaveis,2020-07-01,29211
+Sul,internacoes_causas_evitaveis,2020-08-01,33047
+Sul,internacoes_causas_evitaveis,2020-09-01,32003
+Sul,internacoes_causas_evitaveis,2020-10-01,33056
+Sul,internacoes_causas_evitaveis,2020-11-01,32029
+Sul,internacoes_causas_evitaveis,2020-12-01,33579
+Sul,internacoes_causas_evitaveis,2021-01-01,34290
+Sul,internacoes_causas_evitaveis,2021-02-01,35468
+Sul,internacoes_causas_evitaveis,2021-03-01,45997
+Sul,internacoes_causas_evitaveis,2021-04-01,47789
+Sul,internacoes_causas_evitaveis,2021-05-01,47258
+Sul,internacoes_causas_evitaveis,2021-06-01,50959
+Sul,internacoes_causas_evitaveis,2021-07-01,45452
+Sul,internacoes_causas_evitaveis,2021-08-01,41021
+Sul,internacoes_causas_evitaveis,2021-09-01,36224
+Sul,internacoes_causas_evitaveis,2021-10-01,34047
+Sul,internacoes_causas_evitaveis,2021-11-01,32544
+Sul,internacoes_causas_evitaveis,2021-12-01,30095
+Sul,internacoes_causas_evitaveis,2022-01-01,30796
+Sul,internacoes_causas_evitaveis,2022-02-01,31972
+Sul,internacoes_causas_evitaveis,2022-03-01,31193
+Sul,internacoes_causas_evitaveis,2022-04-01,30514
+Sul,internacoes_causas_evitaveis,2022-05-01,31214
+Sul,internacoes_causas_evitaveis,2022-06-01,31144
+Sul,internacoes_causas_evitaveis,2022-07-01,31358
+Sul,internacoes_causas_evitaveis,2022-08-01,31300
+Sul,internacoes_causas_evitaveis,2022-09-01,29586
+Sul,internacoes_causas_evitaveis,2022-10-01,31103
+Sul,internacoes_causas_evitaveis,2022-11-01,29318
 Sul,internacoes_causas_evitaveis,2022-12-01,29174
 Sul,internacoes_causas_evitaveis,2023-01-01,28084
 Sul,internacoes_causas_evitaveis,2023-02-01,27288
@@ -57223,6 +58623,181 @@ Sul,pnad_taxa_informalidade,2026-05-01,28.796182
 Sul,pnad_taxa_informalidade,2026-06-01,28.799809
 Sul,pnad_taxa_informalidade,2026-07-01,28.803319
 Sul,pnad_taxa_informalidade,2026-08-01,28.806945
+Sul,pnad_taxa_subutilizacao,2012-02-01,14.306155
+Sul,pnad_taxa_subutilizacao,2012-03-01,13.918417
+Sul,pnad_taxa_subutilizacao,2012-04-01,13.503939
+Sul,pnad_taxa_subutilizacao,2012-05-01,13.10283
+Sul,pnad_taxa_subutilizacao,2012-06-01,12.373289
+Sul,pnad_taxa_subutilizacao,2012-07-01,11.667282
+Sul,pnad_taxa_subutilizacao,2012-08-01,10.937741
+Sul,pnad_taxa_subutilizacao,2012-09-01,10.830425
+Sul,pnad_taxa_subutilizacao,2012-10-01,10.726571
+Sul,pnad_taxa_subutilizacao,2012-11-01,10.619255
+Sul,pnad_taxa_subutilizacao,2012-12-01,10.675587
+Sul,pnad_taxa_subutilizacao,2013-01-01,10.733798
+Sul,pnad_taxa_subutilizacao,2013-02-01,10.792008
+Sul,pnad_taxa_subutilizacao,2013-03-01,10.667546
+Sul,pnad_taxa_subutilizacao,2013-04-01,10.529748
+Sul,pnad_taxa_subutilizacao,2013-05-01,10.396396
+Sul,pnad_taxa_subutilizacao,2013-06-01,10.184454
+Sul,pnad_taxa_subutilizacao,2013-07-01,9.979349
+Sul,pnad_taxa_subutilizacao,2013-08-01,9.767407
+Sul,pnad_taxa_subutilizacao,2013-09-01,9.483736
+Sul,pnad_taxa_subutilizacao,2013-10-01,9.209215
+Sul,pnad_taxa_subutilizacao,2013-11-01,8.925544
+Sul,pnad_taxa_subutilizacao,2013-12-01,9.043333
+Sul,pnad_taxa_subutilizacao,2014-01-01,9.165049
+Sul,pnad_taxa_subutilizacao,2014-02-01,9.286764
+Sul,pnad_taxa_subutilizacao,2014-03-01,9.164944
+Sul,pnad_taxa_subutilizacao,2014-04-01,9.030071
+Sul,pnad_taxa_subutilizacao,2014-05-01,8.899549
+Sul,pnad_taxa_subutilizacao,2014-06-01,8.972737
+Sul,pnad_taxa_subutilizacao,2014-07-01,9.043564
+Sul,pnad_taxa_subutilizacao,2014-08-01,9.116752
+Sul,pnad_taxa_subutilizacao,2014-09-01,8.933406
+Sul,pnad_taxa_subutilizacao,2014-10-01,8.755975
+Sul,pnad_taxa_subutilizacao,2014-11-01,8.572629
+Sul,pnad_taxa_subutilizacao,2014-12-01,9.11621
+Sul,pnad_taxa_subutilizacao,2015-01-01,9.67791
+Sul,pnad_taxa_subutilizacao,2015-02-01,10.23961
+Sul,pnad_taxa_subutilizacao,2015-03-01,10.489994
+Sul,pnad_taxa_subutilizacao,2015-04-01,10.767205
+Sul,pnad_taxa_subutilizacao,2015-05-01,11.035473
+Sul,pnad_taxa_subutilizacao,2015-06-01,11.336366
+Sul,pnad_taxa_subutilizacao,2015-07-01,11.627552
+Sul,pnad_taxa_subutilizacao,2015-08-01,11.928444
+Sul,pnad_taxa_subutilizacao,2015-09-01,11.604753
+Sul,pnad_taxa_subutilizacao,2015-10-01,11.291504
+Sul,pnad_taxa_subutilizacao,2015-11-01,10.967813
+Sul,pnad_taxa_subutilizacao,2015-12-01,11.542937
+Sul,pnad_taxa_subutilizacao,2016-01-01,12.137233
+Sul,pnad_taxa_subutilizacao,2016-02-01,12.731528
+Sul,pnad_taxa_subutilizacao,2016-03-01,13.084801
+Sul,pnad_taxa_subutilizacao,2016-04-01,13.462438
+Sul,pnad_taxa_subutilizacao,2016-05-01,13.827893
+Sul,pnad_taxa_subutilizacao,2016-06-01,13.640321
+Sul,pnad_taxa_subutilizacao,2016-07-01,13.4588
+Sul,pnad_taxa_subutilizacao,2016-08-01,13.271228
+Sul,pnad_taxa_subutilizacao,2016-09-01,13.337045
+Sul,pnad_taxa_subutilizacao,2016-10-01,13.400739
+Sul,pnad_taxa_subutilizacao,2016-11-01,13.466556
+Sul,pnad_taxa_subutilizacao,2016-12-01,14.075944
+Sul,pnad_taxa_subutilizacao,2017-01-01,14.705645
+Sul,pnad_taxa_subutilizacao,2017-02-01,15.335346
+Sul,pnad_taxa_subutilizacao,2017-03-01,15.130374
+Sul,pnad_taxa_subutilizacao,2017-04-01,14.90344
+Sul,pnad_taxa_subutilizacao,2017-05-01,14.683826
+Sul,pnad_taxa_subutilizacao,2017-06-01,14.733116
+Sul,pnad_taxa_subutilizacao,2017-07-01,14.780816
+Sul,pnad_taxa_subutilizacao,2017-08-01,14.830106
+Sul,pnad_taxa_subutilizacao,2017-09-01,14.717975
+Sul,pnad_taxa_subutilizacao,2017-10-01,14.60946
+Sul,pnad_taxa_subutilizacao,2017-11-01,14.497328
+Sul,pnad_taxa_subutilizacao,2017-12-01,14.71984
+Sul,pnad_taxa_subutilizacao,2018-01-01,14.949769
+Sul,pnad_taxa_subutilizacao,2018-02-01,15.179698
+Sul,pnad_taxa_subutilizacao,2018-03-01,15.067591
+Sul,pnad_taxa_subutilizacao,2018-04-01,14.943472
+Sul,pnad_taxa_subutilizacao,2018-05-01,14.823357
+Sul,pnad_taxa_subutilizacao,2018-06-01,14.833052
+Sul,pnad_taxa_subutilizacao,2018-07-01,14.842434
+Sul,pnad_taxa_subutilizacao,2018-08-01,14.852128
+Sul,pnad_taxa_subutilizacao,2018-09-01,14.573578
+Sul,pnad_taxa_subutilizacao,2018-10-01,14.304013
+Sul,pnad_taxa_subutilizacao,2018-11-01,14.025463
+Sul,pnad_taxa_subutilizacao,2018-12-01,14.517556
+Sul,pnad_taxa_subutilizacao,2019-01-01,15.026052
+Sul,pnad_taxa_subutilizacao,2019-02-01,15.534549
+Sul,pnad_taxa_subutilizacao,2019-03-01,15.531198
+Sul,pnad_taxa_subutilizacao,2019-04-01,15.527488
+Sul,pnad_taxa_subutilizacao,2019-05-01,15.523897
+Sul,pnad_taxa_subutilizacao,2019-06-01,15.474416
+Sul,pnad_taxa_subutilizacao,2019-07-01,15.426531
+Sul,pnad_taxa_subutilizacao,2019-08-01,15.377049
+Sul,pnad_taxa_subutilizacao,2019-09-01,14.933584
+Sul,pnad_taxa_subutilizacao,2019-10-01,14.504424
+Sul,pnad_taxa_subutilizacao,2019-11-01,14.060959
+Sul,pnad_taxa_subutilizacao,2019-12-01,14.235319
+Sul,pnad_taxa_subutilizacao,2020-01-01,14.415492
+Sul,pnad_taxa_subutilizacao,2020-02-01,14.595664
+Sul,pnad_taxa_subutilizacao,2020-03-01,15.767107
+Sul,pnad_taxa_subutilizacao,2020-04-01,17.01934
+Sul,pnad_taxa_subutilizacao,2020-05-01,18.231178
+Sul,pnad_taxa_subutilizacao,2020-06-01,18.498817
+Sul,pnad_taxa_subutilizacao,2020-07-01,18.757822
+Sul,pnad_taxa_subutilizacao,2020-08-01,19.025461
+Sul,pnad_taxa_subutilizacao,2020-09-01,18.360147
+Sul,pnad_taxa_subutilizacao,2020-10-01,17.716295
+Sul,pnad_taxa_subutilizacao,2020-11-01,17.050981
+Sul,pnad_taxa_subutilizacao,2020-12-01,17.061812
+Sul,pnad_taxa_subutilizacao,2021-01-01,17.073004
+Sul,pnad_taxa_subutilizacao,2021-02-01,17.084195
+Sul,pnad_taxa_subutilizacao,2021-03-01,16.83364
+Sul,pnad_taxa_subutilizacao,2021-04-01,16.556239
+Sul,pnad_taxa_subutilizacao,2021-05-01,16.287786
+Sul,pnad_taxa_subutilizacao,2021-06-01,16.037762
+Sul,pnad_taxa_subutilizacao,2021-07-01,15.795804
+Sul,pnad_taxa_subutilizacao,2021-08-01,15.54578
+Sul,pnad_taxa_subutilizacao,2021-09-01,15.091004
+Sul,pnad_taxa_subutilizacao,2021-10-01,14.650899
+Sul,pnad_taxa_subutilizacao,2021-11-01,14.196123
+Sul,pnad_taxa_subutilizacao,2021-12-01,13.929244
+Sul,pnad_taxa_subutilizacao,2022-01-01,13.653469
+Sul,pnad_taxa_subutilizacao,2022-02-01,13.377694
+Sul,pnad_taxa_subutilizacao,2022-03-01,13.086787
+Sul,pnad_taxa_subutilizacao,2022-04-01,12.764712
+Sul,pnad_taxa_subutilizacao,2022-05-01,12.453026
+Sul,pnad_taxa_subutilizacao,2022-06-01,12.062532
+Sul,pnad_taxa_subutilizacao,2022-07-01,11.684636
+Sul,pnad_taxa_subutilizacao,2022-08-01,11.294142
+Sul,pnad_taxa_subutilizacao,2022-09-01,10.888393
+Sul,pnad_taxa_subutilizacao,2022-10-01,10.495731
+Sul,pnad_taxa_subutilizacao,2022-11-01,10.089981
+Sul,pnad_taxa_subutilizacao,2022-12-01,10.195566
+Sul,pnad_taxa_subutilizacao,2023-01-01,10.30467
+Sul,pnad_taxa_subutilizacao,2023-02-01,10.413775
+Sul,pnad_taxa_subutilizacao,2023-03-01,10.248781
+Sul,pnad_taxa_subutilizacao,2023-04-01,10.06611
+Sul,pnad_taxa_subutilizacao,2023-05-01,9.889332
+Sul,pnad_taxa_subutilizacao,2023-06-01,9.852446
+Sul,pnad_taxa_subutilizacao,2023-07-01,9.81675
+Sul,pnad_taxa_subutilizacao,2023-08-01,9.779864
+Sul,pnad_taxa_subutilizacao,2023-09-01,9.694582
+Sul,pnad_taxa_subutilizacao,2023-10-01,9.612051
+Sul,pnad_taxa_subutilizacao,2023-11-01,9.52677
+Sul,pnad_taxa_subutilizacao,2023-12-01,9.878361
+Sul,pnad_taxa_subutilizacao,2024-01-01,10.241673
+Sul,pnad_taxa_subutilizacao,2024-02-01,10.604984
+Sul,pnad_taxa_subutilizacao,2024-03-01,10.329826
+Sul,pnad_taxa_subutilizacao,2024-04-01,10.035692
+Sul,pnad_taxa_subutilizacao,2024-05-01,9.751046
+Sul,pnad_taxa_subutilizacao,2024-06-01,9.469978
+Sul,pnad_taxa_subutilizacao,2024-07-01,9.197978
+Sul,pnad_taxa_subutilizacao,2024-08-01,8.916911
+Sul,pnad_taxa_subutilizacao,2024-09-01,8.508018
+Sul,pnad_taxa_subutilizacao,2024-10-01,8.112315
+Sul,pnad_taxa_subutilizacao,2024-11-01,7.703422
+Sul,pnad_taxa_subutilizacao,2024-12-01,8.02002
+Sul,pnad_taxa_subutilizacao,2025-01-01,8.347172
+Sul,pnad_taxa_subutilizacao,2025-02-01,8.674325
+Sul,pnad_taxa_subutilizacao,2025-03-01,8.57283
+Sul,pnad_taxa_subutilizacao,2025-04-01,8.460461
+Sul,pnad_taxa_subutilizacao,2025-05-01,8.351718
+Sul,pnad_taxa_subutilizacao,2025-06-01,8.087577
+Sul,pnad_taxa_subutilizacao,2025-07-01,7.831956
+Sul,pnad_taxa_subutilizacao,2025-08-01,7.567815
+Sul,pnad_taxa_subutilizacao,2025-09-01,7.457582
+Sul,pnad_taxa_subutilizacao,2025-10-01,7.350905
+Sul,pnad_taxa_subutilizacao,2025-11-01,7.240672
+Sul,pnad_taxa_subutilizacao,2025-12-01,7.372602
+Sul,pnad_taxa_subutilizacao,2026-01-01,7.508929
+Sul,pnad_taxa_subutilizacao,2026-02-01,7.645256
+Sul,pnad_taxa_subutilizacao,2026-03-01,7.451882
+Sul,pnad_taxa_subutilizacao,2026-04-01,7.23779
+Sul,pnad_taxa_subutilizacao,2026-05-01,7.030605
+Sul,pnad_taxa_subutilizacao,2026-06-01,7.242914
+Sul,pnad_taxa_subutilizacao,2026-07-01,7.448373
+Sul,pnad_taxa_subutilizacao,2026-08-01,7.660682
 Sul,proxy_alimentos_12m,2012-01-01,4.552217
 Sul,proxy_alimentos_12m,2012-02-01,4.897758
 Sul,proxy_alimentos_12m,2012-03-01,4.026373
@@ -62809,37 +64384,37 @@ São Paulo,internacoes_causas_evitaveis,2019-12-01,30075
 São Paulo,internacoes_causas_evitaveis,2020-01-01,30201
 São Paulo,internacoes_causas_evitaveis,2020-02-01,29317
 São Paulo,internacoes_causas_evitaveis,2020-03-01,30693
-São Paulo,internacoes_causas_evitaveis,2020-04-01,22081
-São Paulo,internacoes_causas_evitaveis,2020-05-01,21207
-São Paulo,internacoes_causas_evitaveis,2020-06-01,21691
-São Paulo,internacoes_causas_evitaveis,2020-07-01,23290
-São Paulo,internacoes_causas_evitaveis,2020-08-01,23546
-São Paulo,internacoes_causas_evitaveis,2020-09-01,24024
-São Paulo,internacoes_causas_evitaveis,2020-10-01,25136
-São Paulo,internacoes_causas_evitaveis,2020-11-01,25187
-São Paulo,internacoes_causas_evitaveis,2020-12-01,23164
-São Paulo,internacoes_causas_evitaveis,2021-01-01,24085
-São Paulo,internacoes_causas_evitaveis,2021-02-01,23569
-São Paulo,internacoes_causas_evitaveis,2021-03-01,22791
-São Paulo,internacoes_causas_evitaveis,2021-04-01,20425
-São Paulo,internacoes_causas_evitaveis,2021-05-01,22217
-São Paulo,internacoes_causas_evitaveis,2021-06-01,22450
-São Paulo,internacoes_causas_evitaveis,2021-07-01,24866
-São Paulo,internacoes_causas_evitaveis,2021-08-01,26991
-São Paulo,internacoes_causas_evitaveis,2021-09-01,27483
-São Paulo,internacoes_causas_evitaveis,2021-10-01,27723
-São Paulo,internacoes_causas_evitaveis,2021-11-01,29594
-São Paulo,internacoes_causas_evitaveis,2021-12-01,30858
-São Paulo,internacoes_causas_evitaveis,2022-01-01,28972
-São Paulo,internacoes_causas_evitaveis,2022-02-01,25140
-São Paulo,internacoes_causas_evitaveis,2022-03-01,30218
-São Paulo,internacoes_causas_evitaveis,2022-04-01,30237
-São Paulo,internacoes_causas_evitaveis,2022-05-01,31345
-São Paulo,internacoes_causas_evitaveis,2022-06-01,29993
-São Paulo,internacoes_causas_evitaveis,2022-07-01,31447
-São Paulo,internacoes_causas_evitaveis,2022-08-01,31221
-São Paulo,internacoes_causas_evitaveis,2022-09-01,31483
-São Paulo,internacoes_causas_evitaveis,2022-10-01,32199
+São Paulo,internacoes_causas_evitaveis,2020-04-01,23486
+São Paulo,internacoes_causas_evitaveis,2020-05-01,31166
+São Paulo,internacoes_causas_evitaveis,2020-06-01,36654
+São Paulo,internacoes_causas_evitaveis,2020-07-01,46222
+São Paulo,internacoes_causas_evitaveis,2020-08-01,41398
+São Paulo,internacoes_causas_evitaveis,2020-09-01,37499
+São Paulo,internacoes_causas_evitaveis,2020-10-01,36650
+São Paulo,internacoes_causas_evitaveis,2020-11-01,34443
+São Paulo,internacoes_causas_evitaveis,2020-12-01,34837
+São Paulo,internacoes_causas_evitaveis,2021-01-01,40565
+São Paulo,internacoes_causas_evitaveis,2021-02-01,40712
+São Paulo,internacoes_causas_evitaveis,2021-03-01,53574
+São Paulo,internacoes_causas_evitaveis,2021-04-01,61003
+São Paulo,internacoes_causas_evitaveis,2021-05-01,60659
+São Paulo,internacoes_causas_evitaveis,2021-06-01,62337
+São Paulo,internacoes_causas_evitaveis,2021-07-01,55274
+São Paulo,internacoes_causas_evitaveis,2021-08-01,45469
+São Paulo,internacoes_causas_evitaveis,2021-09-01,36736
+São Paulo,internacoes_causas_evitaveis,2021-10-01,33621
+São Paulo,internacoes_causas_evitaveis,2021-11-01,33322
+São Paulo,internacoes_causas_evitaveis,2021-12-01,33758
+São Paulo,internacoes_causas_evitaveis,2022-01-01,36437
+São Paulo,internacoes_causas_evitaveis,2022-02-01,35642
+São Paulo,internacoes_causas_evitaveis,2022-03-01,35121
+São Paulo,internacoes_causas_evitaveis,2022-04-01,32417
+São Paulo,internacoes_causas_evitaveis,2022-05-01,32867
+São Paulo,internacoes_causas_evitaveis,2022-06-01,30373
+São Paulo,internacoes_causas_evitaveis,2022-07-01,31567
+São Paulo,internacoes_causas_evitaveis,2022-08-01,31269
+São Paulo,internacoes_causas_evitaveis,2022-09-01,31512
+São Paulo,internacoes_causas_evitaveis,2022-10-01,32200
 São Paulo,internacoes_causas_evitaveis,2022-11-01,30848
 São Paulo,internacoes_causas_evitaveis,2022-12-01,30136
 São Paulo,internacoes_causas_evitaveis,2023-01-01,29461
@@ -63752,6 +65327,181 @@ São Paulo,pnad_taxa_informalidade,2026-05-01,30.1
 São Paulo,pnad_taxa_informalidade,2026-06-01,30.032609
 São Paulo,pnad_taxa_informalidade,2026-07-01,29.967391
 São Paulo,pnad_taxa_informalidade,2026-08-01,29.9
+São Paulo,pnad_taxa_subutilizacao,2012-02-01,16.6
+São Paulo,pnad_taxa_subutilizacao,2012-03-01,15.955556
+São Paulo,pnad_taxa_subutilizacao,2012-04-01,15.266667
+São Paulo,pnad_taxa_subutilizacao,2012-05-01,14.6
+São Paulo,pnad_taxa_subutilizacao,2012-06-01,13.993478
+São Paulo,pnad_taxa_subutilizacao,2012-07-01,13.406522
+São Paulo,pnad_taxa_subutilizacao,2012-08-01,12.8
+São Paulo,pnad_taxa_subutilizacao,2012-09-01,12.395652
+São Paulo,pnad_taxa_subutilizacao,2012-10-01,12.004348
+São Paulo,pnad_taxa_subutilizacao,2012-11-01,11.6
+São Paulo,pnad_taxa_subutilizacao,2012-12-01,12.186957
+São Paulo,pnad_taxa_subutilizacao,2013-01-01,12.793478
+São Paulo,pnad_taxa_subutilizacao,2013-02-01,13.4
+São Paulo,pnad_taxa_subutilizacao,2013-03-01,13.148315
+São Paulo,pnad_taxa_subutilizacao,2013-04-01,12.869663
+São Paulo,pnad_taxa_subutilizacao,2013-05-01,12.6
+São Paulo,pnad_taxa_subutilizacao,2013-06-01,12.465217
+São Paulo,pnad_taxa_subutilizacao,2013-07-01,12.334783
+São Paulo,pnad_taxa_subutilizacao,2013-08-01,12.2
+São Paulo,pnad_taxa_subutilizacao,2013-09-01,11.728261
+São Paulo,pnad_taxa_subutilizacao,2013-10-01,11.271739
+São Paulo,pnad_taxa_subutilizacao,2013-11-01,10.8
+São Paulo,pnad_taxa_subutilizacao,2013-12-01,11.093478
+São Paulo,pnad_taxa_subutilizacao,2014-01-01,11.396739
+São Paulo,pnad_taxa_subutilizacao,2014-02-01,11.7
+São Paulo,pnad_taxa_subutilizacao,2014-03-01,11.574157
+São Paulo,pnad_taxa_subutilizacao,2014-04-01,11.434831
+São Paulo,pnad_taxa_subutilizacao,2014-05-01,11.3
+São Paulo,pnad_taxa_subutilizacao,2014-06-01,11.468478
+São Paulo,pnad_taxa_subutilizacao,2014-07-01,11.631522
+São Paulo,pnad_taxa_subutilizacao,2014-08-01,11.8
+São Paulo,pnad_taxa_subutilizacao,2014-09-01,11.833696
+São Paulo,pnad_taxa_subutilizacao,2014-10-01,11.866304
+São Paulo,pnad_taxa_subutilizacao,2014-11-01,11.9
+São Paulo,pnad_taxa_subutilizacao,2014-12-01,12.258696
+São Paulo,pnad_taxa_subutilizacao,2015-01-01,12.629348
+São Paulo,pnad_taxa_subutilizacao,2015-02-01,13
+São Paulo,pnad_taxa_subutilizacao,2015-03-01,13.283146
+São Paulo,pnad_taxa_subutilizacao,2015-04-01,13.596629
+São Paulo,pnad_taxa_subutilizacao,2015-05-01,13.9
+São Paulo,pnad_taxa_subutilizacao,2015-06-01,14.236957
+São Paulo,pnad_taxa_subutilizacao,2015-07-01,14.563043
+São Paulo,pnad_taxa_subutilizacao,2015-08-01,14.9
+São Paulo,pnad_taxa_subutilizacao,2015-09-01,14.967391
+São Paulo,pnad_taxa_subutilizacao,2015-10-01,15.032609
+São Paulo,pnad_taxa_subutilizacao,2015-11-01,15.1
+São Paulo,pnad_taxa_subutilizacao,2015-12-01,15.947826
+São Paulo,pnad_taxa_subutilizacao,2016-01-01,16.823913
+São Paulo,pnad_taxa_subutilizacao,2016-02-01,17.7
+São Paulo,pnad_taxa_subutilizacao,2016-03-01,17.796667
+São Paulo,pnad_taxa_subutilizacao,2016-04-01,17.9
+São Paulo,pnad_taxa_subutilizacao,2016-05-01,18
+São Paulo,pnad_taxa_subutilizacao,2016-06-01,18.269565
+São Paulo,pnad_taxa_subutilizacao,2016-07-01,18.530435
+São Paulo,pnad_taxa_subutilizacao,2016-08-01,18.8
+São Paulo,pnad_taxa_subutilizacao,2016-09-01,18.833696
+São Paulo,pnad_taxa_subutilizacao,2016-10-01,18.866304
+São Paulo,pnad_taxa_subutilizacao,2016-11-01,18.9
+São Paulo,pnad_taxa_subutilizacao,2016-12-01,19.454348
+São Paulo,pnad_taxa_subutilizacao,2017-01-01,20.027174
+São Paulo,pnad_taxa_subutilizacao,2017-02-01,20.6
+São Paulo,pnad_taxa_subutilizacao,2017-03-01,20.6
+São Paulo,pnad_taxa_subutilizacao,2017-04-01,20.6
+São Paulo,pnad_taxa_subutilizacao,2017-05-01,20.6
+São Paulo,pnad_taxa_subutilizacao,2017-06-01,20.566304
+São Paulo,pnad_taxa_subutilizacao,2017-07-01,20.533696
+São Paulo,pnad_taxa_subutilizacao,2017-08-01,20.5
+São Paulo,pnad_taxa_subutilizacao,2017-09-01,20.5
+São Paulo,pnad_taxa_subutilizacao,2017-10-01,20.5
+São Paulo,pnad_taxa_subutilizacao,2017-11-01,20.5
+São Paulo,pnad_taxa_subutilizacao,2017-12-01,20.695652
+São Paulo,pnad_taxa_subutilizacao,2018-01-01,20.897826
+São Paulo,pnad_taxa_subutilizacao,2018-02-01,21.1
+São Paulo,pnad_taxa_subutilizacao,2018-03-01,21.288764
+São Paulo,pnad_taxa_subutilizacao,2018-04-01,21.497753
+São Paulo,pnad_taxa_subutilizacao,2018-05-01,21.7
+São Paulo,pnad_taxa_subutilizacao,2018-06-01,21.46413
+São Paulo,pnad_taxa_subutilizacao,2018-07-01,21.23587
+São Paulo,pnad_taxa_subutilizacao,2018-08-01,21
+São Paulo,pnad_taxa_subutilizacao,2018-09-01,20.831522
+São Paulo,pnad_taxa_subutilizacao,2018-10-01,20.668478
+São Paulo,pnad_taxa_subutilizacao,2018-11-01,20.5
+São Paulo,pnad_taxa_subutilizacao,2018-12-01,20.663043
+São Paulo,pnad_taxa_subutilizacao,2019-01-01,20.831522
+São Paulo,pnad_taxa_subutilizacao,2019-02-01,21
+São Paulo,pnad_taxa_subutilizacao,2019-03-01,21.188764
+São Paulo,pnad_taxa_subutilizacao,2019-04-01,21.397753
+São Paulo,pnad_taxa_subutilizacao,2019-05-01,21.6
+São Paulo,pnad_taxa_subutilizacao,2019-06-01,21.229348
+São Paulo,pnad_taxa_subutilizacao,2019-07-01,20.870652
+São Paulo,pnad_taxa_subutilizacao,2019-08-01,20.5
+São Paulo,pnad_taxa_subutilizacao,2019-09-01,20.028261
+São Paulo,pnad_taxa_subutilizacao,2019-10-01,19.571739
+São Paulo,pnad_taxa_subutilizacao,2019-11-01,19.1
+São Paulo,pnad_taxa_subutilizacao,2019-12-01,19.458696
+São Paulo,pnad_taxa_subutilizacao,2020-01-01,19.829348
+São Paulo,pnad_taxa_subutilizacao,2020-02-01,20.2
+São Paulo,pnad_taxa_subutilizacao,2020-03-01,21.972222
+São Paulo,pnad_taxa_subutilizacao,2020-04-01,23.866667
+São Paulo,pnad_taxa_subutilizacao,2020-05-01,25.7
+São Paulo,pnad_taxa_subutilizacao,2020-06-01,26.104348
+São Paulo,pnad_taxa_subutilizacao,2020-07-01,26.495652
+São Paulo,pnad_taxa_subutilizacao,2020-08-01,26.9
+São Paulo,pnad_taxa_subutilizacao,2020-09-01,26.327174
+São Paulo,pnad_taxa_subutilizacao,2020-10-01,25.772826
+São Paulo,pnad_taxa_subutilizacao,2020-11-01,25.2
+São Paulo,pnad_taxa_subutilizacao,2020-12-01,25.363043
+São Paulo,pnad_taxa_subutilizacao,2021-01-01,25.531522
+São Paulo,pnad_taxa_subutilizacao,2021-02-01,25.7
+São Paulo,pnad_taxa_subutilizacao,2021-03-01,25.448315
+São Paulo,pnad_taxa_subutilizacao,2021-04-01,25.169663
+São Paulo,pnad_taxa_subutilizacao,2021-05-01,24.9
+São Paulo,pnad_taxa_subutilizacao,2021-06-01,24.596739
+São Paulo,pnad_taxa_subutilizacao,2021-07-01,24.303261
+São Paulo,pnad_taxa_subutilizacao,2021-08-01,24
+São Paulo,pnad_taxa_subutilizacao,2021-09-01,22.921739
+São Paulo,pnad_taxa_subutilizacao,2021-10-01,21.878261
+São Paulo,pnad_taxa_subutilizacao,2021-11-01,20.8
+São Paulo,pnad_taxa_subutilizacao,2021-12-01,20.245652
+São Paulo,pnad_taxa_subutilizacao,2022-01-01,19.672826
+São Paulo,pnad_taxa_subutilizacao,2022-02-01,19.1
+São Paulo,pnad_taxa_subutilizacao,2022-03-01,18.753933
+São Paulo,pnad_taxa_subutilizacao,2022-04-01,18.370787
+São Paulo,pnad_taxa_subutilizacao,2022-05-01,18
+São Paulo,pnad_taxa_subutilizacao,2022-06-01,17.629348
+São Paulo,pnad_taxa_subutilizacao,2022-07-01,17.270652
+São Paulo,pnad_taxa_subutilizacao,2022-08-01,16.9
+São Paulo,pnad_taxa_subutilizacao,2022-09-01,16.394565
+São Paulo,pnad_taxa_subutilizacao,2022-10-01,15.905435
+São Paulo,pnad_taxa_subutilizacao,2022-11-01,15.4
+São Paulo,pnad_taxa_subutilizacao,2022-12-01,15.432609
+São Paulo,pnad_taxa_subutilizacao,2023-01-01,15.466304
+São Paulo,pnad_taxa_subutilizacao,2023-02-01,15.5
+São Paulo,pnad_taxa_subutilizacao,2023-03-01,15.311236
+São Paulo,pnad_taxa_subutilizacao,2023-04-01,15.102247
+São Paulo,pnad_taxa_subutilizacao,2023-05-01,14.9
+São Paulo,pnad_taxa_subutilizacao,2023-06-01,14.563043
+São Paulo,pnad_taxa_subutilizacao,2023-07-01,14.236957
+São Paulo,pnad_taxa_subutilizacao,2023-08-01,13.9
+São Paulo,pnad_taxa_subutilizacao,2023-09-01,13.866304
+São Paulo,pnad_taxa_subutilizacao,2023-10-01,13.833696
+São Paulo,pnad_taxa_subutilizacao,2023-11-01,13.8
+São Paulo,pnad_taxa_subutilizacao,2023-12-01,13.995652
+São Paulo,pnad_taxa_subutilizacao,2024-01-01,14.197826
+São Paulo,pnad_taxa_subutilizacao,2024-02-01,14.4
+São Paulo,pnad_taxa_subutilizacao,2024-03-01,14.013333
+São Paulo,pnad_taxa_subutilizacao,2024-04-01,13.6
+São Paulo,pnad_taxa_subutilizacao,2024-05-01,13.2
+São Paulo,pnad_taxa_subutilizacao,2024-06-01,12.896739
+São Paulo,pnad_taxa_subutilizacao,2024-07-01,12.603261
+São Paulo,pnad_taxa_subutilizacao,2024-08-01,12.3
+São Paulo,pnad_taxa_subutilizacao,2024-09-01,12.131522
+São Paulo,pnad_taxa_subutilizacao,2024-10-01,11.968478
+São Paulo,pnad_taxa_subutilizacao,2024-11-01,11.8
+São Paulo,pnad_taxa_subutilizacao,2024-12-01,11.930435
+São Paulo,pnad_taxa_subutilizacao,2025-01-01,12.065217
+São Paulo,pnad_taxa_subutilizacao,2025-02-01,12.2
+São Paulo,pnad_taxa_subutilizacao,2025-03-01,11.759551
+São Paulo,pnad_taxa_subutilizacao,2025-04-01,11.27191
+São Paulo,pnad_taxa_subutilizacao,2025-05-01,10.8
+São Paulo,pnad_taxa_subutilizacao,2025-06-01,10.766304
+São Paulo,pnad_taxa_subutilizacao,2025-07-01,10.733696
+São Paulo,pnad_taxa_subutilizacao,2025-08-01,10.7
+São Paulo,pnad_taxa_subutilizacao,2025-09-01,10.733696
+São Paulo,pnad_taxa_subutilizacao,2025-10-01,10.766304
+São Paulo,pnad_taxa_subutilizacao,2025-11-01,10.8
+São Paulo,pnad_taxa_subutilizacao,2025-12-01,11.028261
+São Paulo,pnad_taxa_subutilizacao,2026-01-01,11.26413
+São Paulo,pnad_taxa_subutilizacao,2026-02-01,11.5
+São Paulo,pnad_taxa_subutilizacao,2026-03-01,11.122472
+São Paulo,pnad_taxa_subutilizacao,2026-04-01,10.704494
+São Paulo,pnad_taxa_subutilizacao,2026-05-01,10.3
+São Paulo,pnad_taxa_subutilizacao,2026-06-01,10.53587
+São Paulo,pnad_taxa_subutilizacao,2026-07-01,10.76413
+São Paulo,pnad_taxa_subutilizacao,2026-08-01,11
 São Paulo,proxy_alimentos_12m,2012-01-01,5.141184
 São Paulo,proxy_alimentos_12m,2012-02-01,5.120093
 São Paulo,proxy_alimentos_12m,2012-03-01,5.088541
