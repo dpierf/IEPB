@@ -289,15 +289,24 @@ local({
       contraste <- file.path(pasta, 'pub', 'contrastes.csv')
       escreve   <- function(status) function(script, ...) { writeLines('novo', contraste); data.frame(script = basename(script), status = status, minutos = 0) }
       writeLines('antigo', contraste)
-      y <- quieto(executar_contrastes(pasta, x, escreve('FALHA'), contraste))
-      testar('falha nos contrastes restaura a pagina e nao mexe no regional',
+      um  <- list(a = list(script = '18_contrastes.R', usa_regional = TRUE, arquivos = 'pub/contrastes.csv'))
+      y   <- quieto(executar_complementos(pasta, x, escreve('FALHA'), um, pasta))
+      testar('falha num complemento restaura a edicao dele e nao mexe no regional',
              readLines(contraste) == 'antigo' && identical(y$status, 'MANTIDO') && readLines(arqs[1]) == 'novo')
-      testar('regional mantido: os contrastes nem rodam', {
-        z <- quieto(executar_contrastes(pasta, data.frame(script = 'x', status = 'MANTIDO', minutos = 0), escreve('OK'), contraste))
-        is.null(z) && readLines(contraste) == 'antigo'
+      testar('regional mantido: quem depende dele nem roda; o catalogo roda', {
+        parado <- data.frame(script = 'x', status = 'MANTIDO', minutos = 0)
+        livre  <- list(b = list(script = '20_catalogo.R', usa_regional = FALSE, arquivos = 'pub/catalogo.csv'))
+        sem    <- quieto(executar_complementos(pasta, parado, escreve('OK'), um, pasta)); antigo <- readLines(contraste) == 'antigo'
+        com    <- quieto(executar_complementos(pasta, NULL, function(script, ...) data.frame(script = basename(script), status = 'OK', minutos = 0), c(um, livre), pasta))
+        is.null(sem) && antigo && identical(com$script, '20_catalogo.R')
       })
-      testar('contrastes sem falha publicam a edicao nova', {
-        y <- quieto(executar_contrastes(pasta, x, escreve('OK'), contraste)); y$status == 'OK' && readLines(contraste) == 'novo'
+      testar('um complemento com falha nao impede o seguinte', {
+        dois <- c(um, list(b = list(script = '19_contribuicao.R', usa_regional = TRUE, arquivos = 'pub/outro.csv')))
+        y <- quieto(executar_complementos(pasta, x, function(script, ...) data.frame(script = basename(script), status = if (grepl('18', script)) 'FALHA' else 'OK', minutos = 0), dois, pasta))
+        identical(y$status, c('MANTIDO', 'OK'))
+      })
+      testar('complemento sem falha publica a edicao nova', {
+        y <- quieto(executar_complementos(pasta, x, escreve('OK'), um, pasta)); y$status == 'OK' && readLines(contraste) == 'novo'
       })
     })
     f <- here('data', 'processed', 'regional_iepb.csv')
@@ -349,6 +358,49 @@ local({
     })
 
 
+    cat('\nContribuicao das regioes e catalogo\n')
+    source(here('R', 'comum', 'contribuicao.R'),    encoding = 'UTF-8', local = TRUE)
+    source(here('R', 'comum', 'catalogo_series.R'), encoding = 'UTF-8', local = TRUE)
+    testar('peso em nivel soma 1, e em variacao e a parte no total de um ano antes', {
+      m <- meses('2021-06-01', 3)
+      a <- pesos_de_nivel(tibble(unidade = c('x', 'y'), data = as.Date('2020-01-01'), valor = c(3, 1)), m)
+      d <- bind_rows(tibble(unidade = 'x', data = meses('2020-01-01', 24), valor = 10), tibble(unidade = 'y', data = meses('2020-01-01', 24), valor = 30))
+      b <- pesos_de_variacao(d, m)
+      all(a$peso[a$unidade == 'x'] == .75) && all(abs(b$peso[b$unidade == 'x'] - .25) < 1e-12)
+    })
+    testar('a contribuicao das regioes soma o indice do pais, e o que nao fecha e repartido pelos pesos', {
+      set.seed(1); m <- meses('2020-01-01', 30)
+      p <- tidyr::expand_grid(serie = c('a', 'b', 'c'), unidade = c('x', 'y'), data = m) |> mutate(area = if_else(serie == 'c', 'A2', 'A1'), x = rnorm(n()))
+      w <- distinct(p, serie, unidade, data) |> mutate(peso = if_else(unidade == 'x', .4, .6))
+      pais <- inner_join(p, w, by = c('serie', 'unidade', 'data')) |> group_by(serie, area, data) |> summarise(x = sum(x * peso) + if_else(serie[1] == 'b', .5 * as.integer(format(data[1], '%m')) / 12, 0), .groups = 'drop') |> mutate(unidade = ESPELHO)
+      ars  <- tibble(area = c('A1', 'A2'), peso = c(.7, .3))
+      certo <- pais |> group_by(serie) |> mutate(z = padronizar(x)) |> group_by(area, data) |> summarise(z = mean(z), .groups = 'drop') |> group_by(area) |> mutate(z = padronizar(z)) |>
+        inner_join(ars, by = 'area') |> group_by(data) |> summarise(i = sum(z * peso)) |> mutate(i = padronizar(i))
+      r <- dividir_indice(bind_rows(p, pais), w, ars); s <- r |> group_by(data) |> summarise(s = sum(contribuicao), aj = sum(abs(ajuste)))
+      max(abs(s$s - certo$i)) < 1e-9 && sum(s$aj) > 0 && da_erro(dividir_indice(bind_rows(p, pais), w[-1, ], ars), 'Peso regional ausente')
+    })
+    f <- here('data', 'processed', 'regional_contribuicao.csv')
+    # Só coerência interna: a soma com o índice é conferida pelo 19, e a edição gravada pode ser mais antiga que ele
+    if (file.exists(f)) testar('contribuicao gravada: as areas somam o total, e a variacao e a diferenca de 12 meses', {
+      x <- read_csv(f, show_col_types = FALSE)
+      a <- x |> group_by(unidade, data) |> summarise(d = sum(contribuicao[area != 'total']) - contribuicao[area == 'total'], .groups = 'drop')
+      v <- x |> group_by(unidade, area) |> arrange(data, .by_group = TRUE) |> mutate(d = contribuicao - lag(contribuicao, 12) - variacao_12m) |> ungroup() |> filter(!is.na(d))
+      n_distinct(x$unidade) == 9 && max(abs(a$d)) < 1e-4 && max(abs(v$d)) < 1e-4
+    })
+    testar('catalogo: toda serie dos dados tem cadastro, e toda serie cadastrada tem dados e periodo', {
+      k <- montar_catalogo(carregar_cadastro_series(), here())
+      nrow(k) == nrow(carregar_cadastro_series()) && all(k$inicio <= k$fim, na.rm = TRUE) && identical(k$serie[is.na(k$inicio)], 'consumidores')
+    })
+    testar('catalogo: os codigos do Banco Central sao os do cadastro de indicadores', {
+      k <- carregar_cadastro_series(); s <- filter(ind, !is.na(codigo_sgs))
+      identical(k$codigo[match(s$serie, k$serie)], paste('SGS', s$codigo_sgs))
+    })
+    testar('serie sem cadastro ou sem dados interrompe o catalogo', {
+      k <- carregar_cadastro_series(); q <- k[1, ]; q$serie <- 'inventada'
+      da_erro(montar_catalogo(k[-1, ], here()), 'Serie fora') && da_erro(montar_catalogo(bind_rows(k, q), here()), 'sem dados')
+    })
+
+
     cat('\nConferencia antes de publicar\n')
     source(here('R', 'comum', 'conferencia.R'), encoding = 'UTF-8', local = TRUE)
     fz <- function(z) as.character(classificar_faixa(z))
@@ -369,7 +421,7 @@ local({
     })
     testar('contrastes mantidos avisam, sem dizer que o regional parou', {
       x <- conf(etapas = bind_rows(eta, tibble(script = '18_contrastes.R', status = 'MANTIDO')))
-      x$aprovado && length(x$avisos) == 1 && grepl('Contrastes', x$avisos) && !grepl('regional e', x$avisos)
+      x$aprovado && length(x$avisos) == 1 && grepl('^Página Contrastes', x$avisos)
     })
     testar('mes ou dado que some bloqueia', !conf(novo = mais_um()[-5, ])$aprovado && !conf(bruto = bru[-5, ])$aprovado)
     testar('revisao grande bloqueia em mes antigo, mas nao no preliminar', {

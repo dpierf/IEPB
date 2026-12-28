@@ -15,6 +15,10 @@ contrastes.csv            Os indicadores usados para comparar as regiões entre 
                           (vazio = já é taxa), a escala, as casas decimais, o nome e a unidade da página.
                           sentido: 1 = mais é pior; -1 = mais é melhor.
 
+catalogo_series.csv       Descrição, unidade, fonte, código, licença e link de cada série de entrada. O período
+                          é preenchido sozinho em data/catalogo.csv. Ao criar uma série nova, inclua-a
+                          aqui: o 20_catalogo.R para se faltar alguma.
+
 excecoes_dados.csv        Meses com problema conhecido na fonte. Viram faltantes e são interpolados.
                           Apague a linha quando o dado correto for recuperado.
 

@@ -42,8 +42,15 @@ PROCESSAMENTO_REGIONAL <- c(
   '17_painel_regional.R'
 )
 
-# Página Contrastes: usa os resultados do regional e nunca interrompe nem ele nem o nacional
-PROCESSAMENTO_CONTRASTES <- '18_contrastes.R'
+# Complementos: cada um roda por conta própria, no fim, e nunca interrompe os índices nem os outros.
+# Os que usam o regional só rodam sobre uma edição nova dele
+COMPLEMENTOS <- list(
+  contrastes   = list(script = '18_contrastes.R',   usa_regional = TRUE,
+                      arquivos = c('data/processed/contrastes.csv', 'docs/dados_contrastes.js', 'docs/iepb_contrastes.csv')),
+  contribuicao = list(script = '19_contribuicao.R', usa_regional = TRUE,
+                      arquivos = c('data/processed/regional_contribuicao.csv', 'docs/dados_contribuicao.js', 'docs/iepb_contribuicao.csv')),
+  catalogo     = list(script = '20_catalogo.R',     usa_regional = FALSE, arquivos = 'data/catalogo.csv')
+)
 
 
 # --- Utilitários --------------------------------------------------------------
@@ -189,16 +196,12 @@ rodar_script <- function(caminho, dir_log, parar_se_falhar = TRUE) {
 }
 
 
-# --- Índice regional e contrastes ---------------------------------------------
+# --- Índice regional e complementos -------------------------------------------
 
 # Resultados publicados do índice regional, que voltam ao lugar se algo falhar
 arquivos_regionais <- function() {
   c(file.path(DIR_PROCESSADOS, c('regional_series.csv', 'regional_iepb.csv', 'regional_areas.csv', 'regional_validacao.csv')),
     file.path(DIR_PAINEL, c('dados_regional.js', 'iepb_regional.csv')))
-}
-
-arquivos_contrastes <- function() {
-  c(file.path(DIR_PROCESSADOS, 'contrastes.csv'), file.path(DIR_PAINEL, c('dados_contrastes.js', 'iepb_contrastes.csv')))
 }
 
 # Roda um conjunto de scripts inteiro ou nenhum: se um não terminar OK, os seguintes são pulados
@@ -232,15 +235,21 @@ executar_regional <- function(dir_log, coletar, rodar = rodar_script, arquivos =
   executar_opcional(scripts, dir_log, rodar, arquivos, 'mantida a edicao regional anterior. O indice nacional nao foi afetado.')
 }
 
-# Só roda sobre um regional novo: se ele foi mantido, os contrastes também ficam como estavam
-executar_contrastes <- function(dir_log, regional, rodar = rodar_script, arquivos = arquivos_contrastes()) {
-  message('\n### FASE 4: CONTRASTES (18) ###')
-  if (any(regional$status != 'OK')) {
-    message('[SKIP] O indice regional nao foi atualizado: contrastes mantidos na edicao anterior')
-    return(NULL)
+# regional: etapas do regional nesta execução, ou NULL se ele não rodou. Quem depende dele fica na
+# edição anterior quando ele não foi atualizado
+executar_complementos <- function(dir_log, regional, rodar = rodar_script, complementos = COMPLEMENTOS, raiz = here()) {
+  message('\n### FASE 4: COMPLEMENTOS (18-20) ###')
+  regional_novo <- !is.null(regional) && all(regional$status == 'OK')
+  etapas <- NULL
+  for (k in complementos) {
+    if (k$usa_regional && !regional_novo) {
+      message('[SKIP] ', k$script, ': o indice regional nao foi atualizado; mantida a edicao anterior')
+      next
+    }
+    etapas <- rbind(etapas, executar_opcional(file.path(DIR_PROCESSAMENTO, k$script), dir_log, rodar, file.path(raiz, k$arquivos),
+                                              'mantida a edicao anterior. Os indices nacional e regional nao foram afetados.'))
   }
-  executar_opcional(file.path(DIR_PROCESSAMENTO, PROCESSAMENTO_CONTRASTES), dir_log, rodar, arquivos,
-                    'mantidos os contrastes da edicao anterior. Os indices nacional e regional nao foram afetados.')
+  etapas
 }
 
 
@@ -315,11 +324,9 @@ executar_pipeline <- function(cfg) {
     etapas <- rbind(etapas, rodar_script(file.path(DIR_PROCESSAMENTO, script), dir_log, parar_se_falhar = TRUE))
   }
 
-  ## --- Fases 3 e 4: regional (13-17) e contrastes (18) — não interrompem o nacional
-  if (isTRUE(cfg$rodar_regional)) {
-    regional <- executar_regional(dir_log, coletar = isTRUE(cfg$rodar_coleta))
-    etapas   <- rbind(etapas, regional, executar_contrastes(dir_log, regional))
-  }
+  ## --- Fases 3 e 4: regional (13-17) e complementos (18-20) — não interrompem o nacional
+  regional <- if (isTRUE(cfg$rodar_regional)) executar_regional(dir_log, coletar = isTRUE(cfg$rodar_coleta))
+  etapas   <- rbind(etapas, regional, executar_complementos(dir_log, regional))
 
   ## --- Encerramento: edição guardada e relatório -----------------------------
   comparacao <- guardar_edicao(file.path(DIR_PROCESSADOS, 'iepb_final.csv'), DIR_EDICOES)

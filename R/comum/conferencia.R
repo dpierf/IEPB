@@ -37,12 +37,12 @@ conferir_publicacao <- function(final_ant, final_novo, bruto_ant, bruto_novo, et
   }
 
   mantido <- etapas$script[etapas$status == 'MANTIDO']
-  if (any(grepl('contrastes', mantido))) {
-    avisar('Página Contrastes não atualizada: mantida a edição anterior, porque ', grep('contrastes', mantido, value = TRUE)[1],
-           ' não terminou bem. Os índices nacional e regional não foram afetados')
+  nomes   <- c('18_contrastes.R' = 'Página Contrastes', '19_contribuicao.R' = 'Contribuição das regiões', '20_catalogo.R' = 'Catálogo das séries')
+  for (s in intersect(mantido, names(nomes))) {
+    avisar(nomes[[s]], ': mantida a edição anterior, porque ', s, ' não terminou bem. Os índices nacional e regional não foram afetados')
   }
-  if (any(!grepl('contrastes', mantido))) {
-    avisar('Índice regional e página Contrastes não atualizados: mantida a edição anterior, porque ', grep('contrastes', mantido, value = TRUE, invert = TRUE)[1],
+  if (length(setdiff(mantido, names(nomes))) > 0) {
+    avisar('Índice regional, contrastes e contribuição não atualizados: mantida a edição anterior, porque ', setdiff(mantido, names(nomes))[1],
            ' não terminou bem. O nacional não foi afetado')
   }
 

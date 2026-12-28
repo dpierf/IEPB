@@ -1,8 +1,8 @@
 default:
   rodar_coleta: false
 
-  # Calcular tambem o indice das 9 regioes (13 a 17) e a pagina Contrastes (18)? Se algo falhar neles,
-  # o indice nacional sai normalmente e a edicao anterior e mantida
+  # Calcular tambem o indice das 9 regioes (13 a 17), os contrastes (18) e a contribuicao (19)? Se algo
+  # falhar neles, o indice nacional sai normalmente e a edicao anterior e mantida
   rodar_regional: true
 
   # Quantos meses fechados reler a cada execucao, para captar revisoes das fontes?

@@ -116,6 +116,15 @@ select { font: inherit; font-size: 14px; color: var(--tinta); background: var(--
 @media (max-width: 900px) { .tres { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .tres { grid-template-columns: 1fr; } }
 
+/* Difusão e contribuição, na página Regiões */
+.colunas rect.alvo { fill: transparent; }
+.colunas rect.alvo:hover { fill: var(--lavagem); }
+.frase { margin: 8px 0 4px; }
+.contrib .barra { grid-template-columns: 170px 1fr 56px; }
+.contrib .barra b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.trilho .esperado { top: -4px; width: 3px; height: 26px; background: var(--tinta); border-radius: 1px; }
+@media (max-width: 560px) { .contrib .barra { grid-template-columns: 126px 1fr 48px; } }
+
 /* Página Contrastes */
 .dupla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 28px; align-items: center; margin-top: 12px; }
 .brasil svg { display: block; width: 100%; max-width: 500px; margin: 0 auto; }

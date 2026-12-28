@@ -62,7 +62,9 @@ painel <- list(
   janela  = as.integer(Sys.getenv('IEPB_JANELA_MOVEL', unset = '30')),
   datas   = format(meses, '%Y-%m'),
   regioes = lapply(nomes, function(u) list(nome = u, ufs = paste(sort(regioes$uf[regioes$regiao == u]), collapse = ', '))),
-  dados   = c(setNames(lapply(nomes, da_unidade), nomes), list(Brasil = brasil))
+  dados   = c(setNames(lapply(nomes, da_unidade), nomes), list(Brasil = brasil)),
+  # Linha do gráfico de difusão: o país com as mesmas regras das regiões
+  espelho = with(arrange(filter(indice, unidade == ESPELHO), data), list(historico = tres(iepb), movel = tres(iepb_zm)))
 )
 
 json <- jsonlite::toJSON(painel, auto_unbox = TRUE, na = 'null', digits = NA)

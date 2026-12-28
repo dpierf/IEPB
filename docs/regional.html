@@ -37,6 +37,22 @@ try { const t = localStorage.getItem('iepb-tema'); if (t) document.documentEleme
   </section>
 
   <section class="cartao">
+    <h2>O estresse está espalhado ou concentrado?</h2>
+    <p class="sec" id="subd"></p>
+    <p class="frase" id="frased"></p>
+    <div class="legenda" id="legd"></div>
+    <div class="graf colunas" id="gd"></div>
+  </section>
+
+  <section class="cartao contrib" id="secao-contribuicao" hidden>
+    <h2>Quem puxou a mudança?</h2>
+    <p class="sec">Quanto cada região somou ou tirou da variação do índice do país em 12 meses, na leitura histórica. O traço mostra o que seria esperado só pelo tamanho da população.</p>
+    <div class="escolha"><label for="mesc">Mês</label><select id="mesc"></select><select id="anoc" aria-label="Ano"></select><label for="areac">Área</label><select id="areac"></select></div>
+    <p class="frase" id="frasec" aria-live="polite"></p>
+    <div class="barras" id="gc"></div>
+  </section>
+
+  <section class="cartao">
     <h2>De onde vem a pressão em cada região</h2>
     <p class="sec" id="sub2"></p>
     <div class="legenda" id="leg2"></div>
@@ -53,7 +69,7 @@ try { const t = localStorage.getItem('iepb-tema'); if (t) document.documentEleme
   <section class="cartao">
     <h2>Os números</h2>
     <p class="sec">Valores passados mudam um pouco a cada edição. Ao citar um número, informe a data da edição.</p>
-    <p><a class="botao" href="iepb_regional.csv" download>Baixar a série das regiões (CSV)</a></p>
+    <p><a class="botao" href="iepb_regional.csv" download>Baixar a série das regiões (CSV)</a> <a class="botao" href="iepb_contribuicao.csv" download>Baixar a contribuição (CSV)</a></p>
     <details><summary>Ver o último mês</summary><div class="rolagem"><table id="tab"></table></div></details>
   </section>
 
@@ -64,6 +80,8 @@ try { const t = localStorage.getItem('iepb-tema'); if (t) document.documentEleme
       <li>As regiões não somam o índice nacional, porque cada uma tem a sua régua.</li>
       <li><strong>Histórico</strong> compara com toda a série da região, desde dezembro de 2015. <strong>Janela móvel</strong> compara com os <span class="jan"></span> meses mais recentes.</li>
       <li>Os valores regionais usam a média de três meses, para reduzir o ruído de números pequenos. O índice nacional não usa.</li>
+      <li><strong>A contribuição</strong> diz onde a mudança apareceu, e não o que a causou. Só conta o que mudou em 12 meses: uma região com problema antigo não pesa por isso. Valores de até 0,02 são pequenos demais para tirar conclusão.</li>
+      <li><strong>O índice do país nesta página</strong> é refeito com as mesmas regras das regiões. Ele acompanha o índice nacional de perto, mas não é idêntico ao da página Brasil.</li>
     </ul>
     <h2>As regiões</h2>
     <p>São nove grupos de estados inteiros, inspirados nas áreas de influência dos grandes polos econômicos. Não é a divisão oficial do IBGE.</p>
@@ -86,6 +104,7 @@ try { const t = localStorage.getItem('iepb-tema'); if (t) document.documentEleme
 <div class="dica" id="dica" role="status"></div>
 
 <script src="dados_regional.js"></script>
+<script src="dados_contribuicao.js"></script>
 <script src="comum.js"></script>
 <script>
 (() => {
@@ -95,7 +114,7 @@ const NOMES = D.regioes.map(r => r.nome), UFS = Object.fromEntries(D.regioes.map
 // Nos gráficos com todas as regiões, vale a média do que é estimado em cada uma
 D.estimado = D.datas.map((_, i) => NOMES.reduce((s, r) => s + D.dados[r].estimado[i], 0) / NOMES.length);
 const estado = { inicio: 0, leitura: 'movel', regiao: 'Brasil', destaque: null };
-const { N, U, $, el, sv, AREAS, LEITURAS, PRELIMINAR, num, mesAno, curto, esconderDica, linhas, legenda, controle } = criarPainel(D, estado);
+const { N, U, $, el, sv, MES, FAIXAS, AREAS, LEITURAS, PRELIMINAR, num, sinal, mesAno, curto, mostrarDica, esconderDica, linhas, legenda, controle } = criarPainel(D, estado);
 // Cor e traço fixos por região: o traço ajuda quem não distingue as cores
 const QUANTAS = ['nenhuma', 'uma', 'duas', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove'];
 const TRACOS = ['', '', '', '12 4', '12 4', '12 4', '2 4', '2 4', '2 4'];
@@ -117,6 +136,67 @@ function desenharRegioes() {
   [...$('leg1').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.regiao === foco));
 }
 
+/* ---------- Difusão: as nove regiões por faixa, e o país ---------- */
+const junta = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1];
+function desenharDifusao() {
+  const k = estado.leitura, i0 = estado.inicio, n = N - i0, L = $('gd').clientWidth, A = 300, m = { t: 14, r: 34, b: 24, l: 24 }, lw = (L - m.l - m.r) / n, base0 = A - m.b;
+  const y = v => m.t + (9 - v) / 9 * (base0 - m.t), y2 = v => m.t + (3 - v) / 6 * (base0 - m.t), E = D.espelho[k];   // eixo da direita: fixo, de -3 a 3
+  const em = (i, f) => NOMES.filter(r => D.dados[r][k].faixa[i] === f);
+  const s = sv('svg', { viewBox: `0 0 ${L} ${A}`, height: A, role: 'img', 'aria-label': 'Colunas com as nove regiões divididas por faixa de estresse em cada mês, e linha do índice do país' });
+  const texto = (x, yy, t, at = {}) => { const q = sv('text', { x, y: yy, ...at }); q.textContent = t; s.append(q); };
+  [0, 3, 6, 9].forEach(v => texto(m.l - 6, y(v) + 4, v, { 'text-anchor': 'end' }));
+  [-3, -1.5, 0, 1.5, 3].forEach(v => texto(L - m.r + 6, y2(v) + 4, num(v, v % 1 ? 1 : 0)));
+  const anos = D.datas.map((d, i) => [d, i]).filter(([d, i]) => i >= i0 && d.endsWith('-01')), passo = Math.max(1, Math.ceil(anos.length / Math.max(1, Math.floor((L - m.l - m.r) / 58))));
+  anos.filter((_, q) => q % passo === 0).forEach(([d, i]) => texto(m.l + (i - i0) * lw, A - 6, d.slice(0, 4)));
+  for (let i = i0; i < N; i++) {
+    let soma = 0; const x = m.l + (i - i0) * lw, v = Math.min(.8, lw * .15);
+    FAIXAS.forEach((f, q) => { const c = em(i, f).length; if (!c) return; s.append(sv('rect', { x: x + v / 2, y: y(soma + c), width: lw - v, height: y(soma) - y(soma + c), fill: `var(--f${q + 1})` })); soma += c; });
+  }
+  s.append(sv('line', { x1: m.l, x2: L - m.r, y1: y2(0), y2: y2(0), stroke: 'var(--tinta)', 'stroke-width': 1, 'stroke-dasharray': '2 4', opacity: .6 }));
+  const caminho = E.slice(i0).map((v, q) => (q ? 'L' : 'M') + (m.l + (q + .5) * lw).toFixed(1) + ' ' + y2(Math.max(-3, Math.min(3, v))).toFixed(1)).join('');
+  s.append(sv('path', { d: caminho, fill: 'none', stroke: 'var(--sup)', 'stroke-width': 5.5, 'stroke-linejoin': 'round', opacity: .85 }), sv('path', { d: caminho, fill: 'none', stroke: 'var(--tinta)', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }));
+  for (let i = i0; i < N; i++) {
+    const a = sv('rect', { x: m.l + (i - i0) * lw, y: m.t, width: lw, height: base0 - m.t, class: 'alvo' });
+    const abrir = e => mostrarDica(e.clientX, e.clientY, mesAno(D.datas[i]), [[num(E[i]), 'Brasil, com as regras das regiões', 'var(--tinta)'], ...FAIXAS.map((f, q) => [f, em(i, f), `var(--f${q + 1})`]).filter(o => o[1].length).reverse().map(([f, l, c]) => [String(l.length), `${f}: ${l.join(', ')}`, c])]);
+    a.addEventListener('pointermove', abrir); a.addEventListener('pointerdown', abrir); a.addEventListener('pointerleave', esconderDica); s.append(a);
+  }
+  $('gd').replaceChildren(s);
+  legenda('legd', FAIXAS.map((f, q) => [f, `var(--f${q + 1})`]), 'quad');
+  const traco = el('i', { className: 'traco' }); traco.style.background = 'var(--tinta)'; $('legd').append(el('span', {}, traco, 'Brasil (eixo da direita)'));
+  $('subd').textContent = `Leitura: ${LEITURAS[k].toLowerCase()}. Cada coluna são as nove regiões, divididas pela faixa em que estavam no mês. A linha é o índice do país, calculado com as mesmas regras das regiões.`;
+  $('frased').textContent = `Em ${mesAno(D.datas[U])}: ` + FAIXAS.map(f => [f, em(U, f)]).filter(o => o[1].length).reverse().map(([f, l]) => `${QUANTAS[l.length]} em ${f.toLowerCase()} (${junta(l)})`).join('; ') + '.';
+}
+
+/* ---------- Contribuição de cada região ---------- */
+const C = window.IEPB_CONTRIBUICAO;
+if (C) {
+  $('secao-contribuicao').hidden = false;
+  let mes = C.datas.length - 1, qual = 'total';
+  const desenharContribuicao = () => {
+    const V = C.variacao[qual], tot = NOMES.reduce((s, r) => s + V[r][mes], 0), piso = qual === 'total' ? .3 : .1;
+    const l = NOMES.map(r => [r, V[r][mes], tot * C.populacao[r][mes]]).sort((a, b) => b[1] - a[1]), v = l.flatMap(x => [x[1], x[2]]);
+    const lo = Math.min(-piso, ...v), hi = Math.max(piso, ...v), px = q => 2 + (q - lo) / (hi - lo) * 96;   // com piso, para variação pequena não parecer grande
+    const [a, m] = C.datas[mes].split('-');
+    $('frasec').textContent = `De ${mesAno(`${a - 1}-${m}`)} a ${mesAno(C.datas[mes])}: ${sinal(tot)} no total. ` + (Math.abs(tot) < piso / 2 ? 'Variação pequena' + (l[0][1] > piso / 10 && l[8][1] < -piso / 10 ? ': as altas de umas regiões compensaram boa parte das quedas de outras.' : '.') : `Quem mais pesou: ${junta([...l].sort((p, q) => Math.sign(tot) * (q[1] - p[1])).slice(0, 2).map(x => x[0]))}.`);
+    $('gc').replaceChildren(...l.map(([r, x, e]) => {
+      const b = el('i'), z = el('span', { className: 'zero' }), t = el('i', { className: 'esperado' });
+      z.style.left = px(0) + '%'; t.style.left = `calc(${px(e)}% - 1px)`;
+      b.style.cssText = `left:${Math.min(px(0), px(x))}%;width:${Math.abs(px(x) - px(0))}%;background:var(${x < 0 ? '--menos' : '--mais'});border-radius:${x < 0 ? '4px 0 0 4px' : '0 4px 4px 0'}`;
+      const o = el('div', { className: 'barra', tabIndex: 0 }, el('span', { textContent: r }), el('div', { className: 'trilho' }, z, b, t), el('b', { textContent: sinal(x) }));
+      const abrir = (cx, cy) => mostrarDica(cx, cy, r, [[sinal(x), 'contribuição'], [sinal(e), 'esperado pelo tamanho'], [num(C.populacao[r][mes] * 100, 0) + '%', 'da população']]);
+      o.addEventListener('pointermove', ev => abrir(ev.clientX, ev.clientY)); o.addEventListener('focus', () => { const q = o.getBoundingClientRect(); abrir(q.left + 120, q.top); });
+      o.addEventListener('pointerleave', esconderDica); o.addEventListener('blur', esconderDica); return o;
+    }));
+    $('anoc').value = a; $('mesc').value = m; [...$('mesc').options].forEach(o => { o.disabled = !C.datas.includes(`${a}-${o.value}`); });
+  };
+  $('mesc').append(...MES.map((t, k) => el('option', { value: String(k + 1).padStart(2, '0'), textContent: t })));
+  $('anoc').append(...[...new Set(C.datas.map(d => d.slice(0, 4)))].reverse().map(a => el('option', { value: a, textContent: a })));
+  $('areac').append(el('option', { value: 'total', textContent: 'Todas' }), ...Object.entries(AREAS).map(([v, t]) => el('option', { value: v, textContent: t })));
+  ['mesc', 'anoc'].forEach(id => $(id).addEventListener('change', () => { const d = `${$('anoc').value}-${$('mesc').value}`, k = C.datas.indexOf(d); mes = k >= 0 ? k : d < C.datas[0] ? 0 : C.datas.length - 1; esconderDica(); desenharContribuicao(); }));
+  $('areac').addEventListener('change', e => { qual = e.target.value; esconderDica(); desenharContribuicao(); });
+  desenharContribuicao();
+}
+
 function desenhar() {
   const k = estado.leitura, nome = LEITURAS[k].toLowerCase();
   const ord = NOMES.map(r => [r, D.dados[r][k].indice[U], D.dados[r][k].faixa[U]]).sort((a, b) => b[1] - a[1]);
@@ -125,6 +205,7 @@ function desenhar() {
 
   $('sub1').textContent = `Leitura: ${nome}. Zero é o normal de cada região. Clique em um nome para destacar a linha.`;
   desenharRegioes();
+  desenharDifusao();
 
   $('sub2').textContent = `Leitura: ${nome}. Todas na mesma escala. O índice de cada região é a média dos dois blocos.`;
   legenda('leg2', [['Pressão de Custo (IEPB-P)', 'var(--p)'], ['Risco Social (IEPB-R)', 'var(--r)']], 'traco');

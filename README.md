@@ -14,7 +14,7 @@ Este README documenta, com o máximo de detalhe possível, os detalhes metodoló
 
 **[Contrastes](https://dpierf.github.io/IEPB/contrastes.html)**: cada região diante do Brasil e das demais, no mesmo mês, com mapa.
 
-As páginas ficam em `docs/`. O `12_painel.R` (Brasil), o `17_painel_regional.R` (regiões) e o `18_contrastes.R` (contrastes) atualizam os dados a cada execução, e a publicação acontece quando eles são enviados ao GitHub.
+As páginas ficam em `docs/`. O `12_painel.R` (Brasil), o `17_painel_regional.R` e o `19_contribuicao.R` (regiões) e o `18_contrastes.R` (contrastes) atualizam os dados a cada execução, e a publicação acontece quando eles são enviados ao GitHub.
 
 **Pode usar?** Sim, com citação: código em GPL 3.0, dados em ODbL 1.0, textos e gráficos em CC BY-SA 4.0. Ver [Licenças, fontes e citação](#licenças-fontes-e-citação).
 
@@ -300,6 +300,12 @@ Quatro indicadores nacionais não existem por região. São substituídos, com o
 
 As demais séries de crédito e inadimplência vêm do SCR, por UF e modalidade, no lugar das séries nacionais do SGS. Duas são aproximações fracas: o consignado de aposentados (0,44 com a série do INSS) e o saldo de crédito pessoal no lugar das concessões (0,55). O auxílio-doença vem dos microdados de benefícios concedidos do INSS, que diferem do boletim nacional em seis meses isolados.
 
+### Difusão: o estresse está espalhado ou concentrado?
+
+A página [Regiões](https://dpierf.github.io/IEPB/regional.html) mostra, mês a mês, **quantas das nove regiões estão em cada faixa**, de muito baixo a crítico. A linha por cima é o Brasil espelho, com eixo próprio, fixo de -3 a 3. As faixas são as da própria região: a coluna diz quantas estão acima ou abaixo do normal **delas**.
+
+Na leitura histórica, o estresse alto é quase sempre de poucas regiões ou de todas. Em 131 meses (12/2015 a 10/2026), 0 ou 1 região estava em elevado ou crítico em 91; de 2 a 7, em 15; e 8 ou 9, em 25. As grandes ondas são nacionais, e os meses intermediários mostram um estresse que ainda não se espalhou ou que está recuando. A difusão acompanha o índice, mas não o antecipa.
+
 ### Validação: o "Brasil espelho"
 
 O script `16_regional_validacao.R` refaz o índice do país com as regras e os substitutos regionais e o compara ao nacional, tratado com a mesma média de 3 meses. Assim se separa o que muda por causa do método do que muda por causa da região.
@@ -339,6 +345,58 @@ Os scripts 13 a 17 rodam **depois** do índice nacional, quando `rodar_regional:
 ### Fontes e citação
 
 Os totais por UF ficam em `data/raw/uf_*.csv`. A cesta básica por capital é do **DIEESE** e fica só no cache local; aqui são publicadas as razões calculadas com ela. As condições de cada fonte estão em [Licenças, fontes e citação](#licenças-fontes-e-citação).
+
+---
+
+## Contribuição de cada região
+
+A seção "Quem puxou a mudança?", na página [Regiões](https://dpierf.github.io/IEPB/regional.html), divide a **variação do índice do país em 12 meses** entre as nove regiões. A soma das partes é exatamente a variação do total.
+
+### Por que não basta somar os índices regionais
+
+Cada índice regional tem a sua própria régua: compara a região com o passado dela. Somados, eles não formam o índice do país. O que se pode dividir é **cada indicador**, antes de virar nota, porque o valor do país é a soma dos valores das regiões, cada uma com o seu peso.
+
+O país aqui é o **Brasil espelho**, calculado com as regras e os substitutos regionais. Ele acompanha o índice oficial, mas não é igual. Na variação em 12 meses, a correlação entre os dois é de 0,96 (o oficial com a mesma média de 3 meses); a diferença pode ser relevante em alguns meses, como 12/2020 (-0,20 no espelho e -0,49 no oficial).
+
+### O cálculo, passo a passo
+
+**1. Peso da região em cada indicador.** É a parte dela no que está por trás do número do país:
+
+| Tipo de indicador | Peso da região |
+|---|---|
+| Taxas e razões (inadimplência, informalidade, comprometimento, rotatividade) | Parte dela no denominador: carteira de crédito, ocupados, massa de rendimento, admissões |
+| Contagens e valores em variação anual (demissões, benefícios, internações, óbitos, saldos) | Parte dela no total de 12 meses antes |
+| Preços (cesta, aluguel, alimentos) | População. No gás, população vezes o preço de 12 meses antes. Na cesta sobre a renda, população vezes a renda por ocupado |
+| Inadimplência de energia | Consumidores |
+
+**2. A nota do país dividida.** Para o indicador $i$, no mês $t$, com $w$ o peso da região $r$, $x$ o valor dela (já transformado e com o sinal), e $\mu_i$ e $\sigma_i$ a média e o desvio **do país**:
+
+$$z_{i,t} = \frac{X_{i,t} - \mu_i}{\sigma_i} = \sum_{r} w_{r,i,t}\,\frac{x_{r,i,t} - \mu_i}{\sigma_i}$$
+
+**3. Do indicador ao índice.** O resto da conta só soma e multiplica por números que não dependem da região: média simples dos $n_a$ indicadores da área, divisão pelo desvio da área ($s_a$), peso oficial da área ($P_a$) e divisão pelo desvio do índice ($S$). A divisão por região se mantém até o fim:
+
+$$C_{r,t} = \sum_{a} \frac{P_a}{n_a\, s_a\, S} \sum_{i \in a} w_{r,i,t}\,\frac{x_{r,i,t} - \mu_i}{\sigma_i}, \qquad \sum_r C_{r,t} = \text{índice do país}$$
+
+**4. A variação.** O que a página mostra é $C_{r,t} - C_{r,t-12}$. Assim, uma região com um problema antigo não "contribui" todo mês só por tê-lo: conta o que mudou.
+
+**Exemplo.** Se uma região tem 25% dos ocupados do país e a informalidade dela sobe 2 pontos, a do país sobe 0,5 ponto por causa dela.
+
+### O ajuste
+
+Nem todo indicador fecha com exatidão. Os de energia são encadeados, os meses finais são estimados em separado para cada região e para o país, e os indeferidos do DF contam no país, mas em nenhuma região. A sobra é repartida entre as regiões com os mesmos pesos. Ela equivale a 6% do tamanho médio das contribuições (edição de 28/12/2026). Se passar de 10%, ou se a soma não fechar com o índice, a edição nova não é publicada.
+
+### O traço: o esperado pelo tamanho
+
+Regiões maiores pesam mais. A população explica cerca de 87% das diferenças entre as contribuições. O traço em cada barra mostra quanto caberia à região se a variação do país fosse repartida só pela população: o que interessa é **passar do traço ou ficar aquém**.
+
+### O que levar em conta
+
+- A contribuição diz **onde a mudança apareceu**, e não o que a causou.
+- Valores de até **0,02** são do tamanho do ajuste e não sustentam conclusão. Em meses de variação pequena, como 10/2026 (+0,03 no total), isso vale para boa parte das regiões.
+- Só existe na leitura **histórica**. Na janela móvel, a régua muda a cada mês, e a divisão não seria comparável.
+- Os meses recentes são preliminares, como no índice.
+
+O `19_contribuicao.R` grava `regional_contribuicao.csv`, com a contribuição e a variação em 12 meses por região e área.
 
 ---
 
@@ -435,6 +493,7 @@ IEPB/
 │   ├── areas.csv                   # peso oficial e bloco (P/R) de cada área
 │   ├── regioes.csv                 # as 27 UFs e as 9 regiões do índice regional
 │   ├── contrastes.csv              # indicadores, denominadores e unidades da página Contrastes
+│   ├── catalogo_series.csv         # descrição, fonte, licença e link de cada série de entrada
 │   ├── beps_catalogo.csv           # links do BEPS (Previdência), atualizado automaticamente
 │   ├── indeferidos_catalogo.csv    # links de benefícios indeferidos (INSS), atualizado automaticamente
 │   ├── pendentes_catalogo.csv      # links de requerimentos pendentes (INSS), atualizado automaticamente
@@ -442,6 +501,7 @@ IEPB/
 │   ├── excecoes_dados.csv          # meses com problema na fonte, tratados como faltantes no 08 (série, período, motivo)
 │   └── icsap_cids.csv              # CIDs de causas evitáveis (ICSAP) para 04_saude.R
 ├── data/
+│   ├── catalogo.csv                # versionado: catálogo das séries de entrada, com o período de cada uma
 │   ├── raw/                        # versionado: raw_*.csv (totais nacionais, um por grupo) e uf_*.csv (totais por UF)
 │   │   └── input/                  # NÃO versionado: cache .rds por script
 │   │       ├── 02_inadimplencia/
@@ -451,19 +511,19 @@ IEPB/
 │   │       ├── 06_servicos/
 │   │       ├── 07_custos/
 │   │       ├── 10_validacao/       # última coleta dos comparadores (ICC e IBC-Br)
-│   │       └── 13_uf/              # cesta básica por capital (DIEESE)
+│   │       └── 13_uf/              # cesta básica por capital (DIEESE) e indicadores regionais transformados
 │   ├── edicoes/                    # versionado: uma cópia do iepb_final.csv a cada edição diferente da anterior
-│   └── processed/                  # versionado: CSVs finais (iepb_final.csv; regional_*.csv para as regiões; contrastes.csv)
+│   └── processed/                  # versionado: CSVs finais (iepb_final.csv; regional_*.csv para as regiões, com a contribuição; contrastes.csv)
 ├── R/
 │   ├── rodar_pipeline.R            # único arquivo que precisa ser aberto para execução do pipeline
 │   ├── atualizar_catalogos.R       # atualiza só os links do BEPS e do INSS
 │   ├── gerar_mapa_regioes.R        # refaz o mapa da página Contrastes; só se as regiões mudarem
 │   ├── orquestrador/
 │   │   └── 00_orquestrador.R       # toda a lógica interna do pipeline
-│   ├── comum/                      # funções compartilhadas: comum.R, regional.R, contrastes.R, catalogos.R, relatorio.R, conferencia.R
+│   ├── comum/                      # funções compartilhadas: comum.R, regional.R, contrastes.R, contribuicao.R, catalogo_series.R, catalogos.R, relatorio.R, conferencia.R
 │   ├── coleta/                     # scripts 01-07 (nacional) e 13 (por UF): coleta e preparação dos CSVs brutos
-│   └── processamento/              # scripts 08-12 (nacional), 14-17 (regional) e 18 (contrastes)
-├── docs/                           # painel: index.html, regional.html e contrastes.html, com estilo.css e comum.js; dados gerados pelo 12, 17 e 18
+│   └── processamento/              # scripts 08-12 (nacional), 14-17 (regional) e 18-20 (complementos)
+├── docs/                           # painel: index.html, regional.html e contrastes.html, com estilo.css e comum.js; dados gerados pelo 12, 17, 18 e 19
 ├── output/
 │   └── figuras/                    # NÃO versionado: PNGs recriados a cada execução
 ├── tests/
@@ -479,7 +539,7 @@ Diferente dos outros 6 scripts de coleta, `01_credito.R` não tem `DIR_CACHE`. O
 
 ---
 
-## O pipeline: scripts 01 a 18
+## O pipeline: scripts 01 a 20
 
 ### Fase 1 - coleta (01-07): cada um busca e grava um CSV bruto em `data/raw/`
 
@@ -521,11 +581,15 @@ e terminam com `merge_e_gravar(dados_novos, ARQUIVO_SAIDA)` e `encerrar_coleta(A
 | `16_regional_validacao.R` | Compara o Brasil espelho com o nacional e grava `regional_validacao.csv`; falha se os dois se afastarem |
 | `17_painel_regional.R` | Gera `docs/dados_regional.js` e `docs/iepb_regional.csv` |
 
-### Fase 4 - contrastes (18): depois do regional, sem interromper os outros
+### Fase 4 - complementos (18-20): no fim, cada um por conta própria, sem interromper os índices
 
 | Script | Função |
 |---|---|
 | `18_contrastes.R` | Compara cada região com o Brasil no mesmo mês e grava `contrastes.csv`, `docs/dados_contrastes.js` e `docs/iepb_contrastes.csv`. Os denominadores do IBGE são atualizados pelo `13` em `uf_denominadores.csv` |
+| `19_contribuicao.R` | Divide a variação do índice do país entre as regiões e grava `regional_contribuicao.csv`, `docs/dados_contribuicao.js` e `docs/iepb_contribuicao.csv` |
+| `20_catalogo.R` | Preenche o período de cada série e grava `data/catalogo.csv` |
+
+O `18` e o `19` só rodam sobre uma edição nova do regional. Se um deles falhar, fica a edição anterior dele, com aviso, e os demais seguem.
 
 ### O orquestrador - por que existe?
 
@@ -577,8 +641,8 @@ Os endereços desses arquivos variam muito, então o pipeline não tenta adivinh
 default:
   rodar_coleta: true
 
-  # Calcular tambem o indice das 9 regioes (13 a 17) e a pagina Contrastes (18)? Se algo falhar neles,
-  # o indice nacional sai normalmente e a edicao anterior e mantida
+  # Calcular tambem o indice das 9 regioes (13 a 17), os contrastes (18) e a contribuicao (19)? Se algo
+  # falhar neles, o indice nacional sai normalmente e a edicao anterior e mantida
   rodar_regional: true
 
   # Quantos meses fechados reler a cada execucao, para captar revisoes das fontes?
@@ -643,7 +707,7 @@ O SIH (internações) sai entre 2 e 3 meses depois; SINASC e SIM (nascimentos e 
 
 Todo dia 23, por volta das 8h, o GitHub Actions executa `.github/workflows/atualizacao-mensal.yml`:
 
-1. Roda os testes, a coleta e o cálculo, a partir dos dados já versionados: primeiro o índice nacional, depois o regional e os contrastes.
+1. Roda os testes, a coleta e o cálculo, a partir dos dados já versionados: primeiro o índice nacional, depois o regional e os complementos (contrastes, contribuição e catálogo).
 2. Compara o resultado com o publicado (`R/comum/conferencia.R`).
 3. Se não houver bloqueio, abre um **pull request** com a conferência e o relatório da execução.
    O dia 23 foi escolhido pelas datas das fontes: um mês fica razoavelmente completo cerca de dois meses depois, quando já saíram as internações (DataSUS) e o SCR (Banco Central).
@@ -652,7 +716,7 @@ Todo dia 23, por volta das 8h, o GitHub Actions executa `.github/workflows/atual
 | Situação | O que acontece |
 |---|---|
 | Script com falha, mês ou dado que sumiu, revisão acima de 0,5 em mês consolidado, mais de 10% dos meses mudando de faixa, índice acima de 5 em módulo | **Bloqueio**: não abre o pull request, e o GitHub avisa por e-mail |
-| Índice regional ou contrastes mantidos na edição anterior, coleta parcial, valor muito fora do comum, dado antigo que mudou mais de 5%, nenhum mês novo | **Aviso** no pull request, para quem for aprovar |
+| Índice regional, contrastes, contribuição ou catálogo mantidos na edição anterior, coleta parcial, valor muito fora do comum, dado antigo que mudou mais de 5%, nenhum mês novo | **Aviso** no pull request, para quem for aprovar |
 
 Para rodar fora da data: aba *Actions → Atualização mensal → Run workflow*. Os limites estão em `LIMITES`, em `R/comum/conferencia.R`.
 
@@ -785,6 +849,12 @@ O resumo não substitui o texto das licenças. Elas cobrem o que foi produzido n
 
 **DIEESE.** São usados o custo **total** da cesta, da [consulta pública](https://www.dieese.org.br/cesta/), e o [salário mínimo necessário](https://www.dieese.org.br/analisecestabasica/salarioMinimo.html). O repositório publica razões calculadas com eles, e não as séries originais, mas os valores podem ser recalculados a partir das razões e do salário mínimo: a média nacional, o salário necessário e, nas regiões com uma só capital na série (Belém, Fortaleza, Belo Horizonte e São Paulo), o custo da cesta nessas capitais. O site permite reproduzir seus textos com citação da fonte, mas não trata expressamente dos dados. **Eles não são licenciados por este projeto**: ao usá-los, cite o DIEESE e consulte os termos dele.
 
+### Catálogo das séries
+
+[`data/catalogo.csv`](data/catalogo.csv) traz **uma linha por série de entrada**: arquivo, nome, descrição, área, abrangência, frequência, unidade, fonte, código ou tabela, primeiro e último período, licença, onde é usada e link. São 83 séries, em 21 arquivos.
+
+O período é preenchido pelos próprios dados a cada execução. O resto vem de `config/catalogo_series.csv`, mantido à mão. Se aparecer uma série sem cadastro, o `20_catalogo.R` para e avisa. Os resultados do índice não entram no catálogo: as colunas deles estão descritas neste README.
+
 ### Como citar
 
 > MARIA, Pier Francesco De. **IEPB**: Índice de Estresse Populacional Brasileiro. 2026. Disponível em: https://github.com/dpierf/IEPB. Acesso em: *dia mês ano*.
@@ -823,6 +893,7 @@ As versões do LLM da Anthropic foram utilizadas conforme descrito a seguir:
   - Medição de alternativas metodológicas, com decisão do autor;
   - Índice regional: testes, códigos e página, com regiões, trocas de indicadores e forma de publicação decididas pelo autor;
   - Contrastes entre as regiões: cálculo, testes e página, com indicadores, pesos, nome e forma de publicação decididos pelo autor;
+  - Difusão, contribuição das regiões e catálogo das séries: método, testes e página, com formato e escopo decididos pelo autor;
   - Licenças: levantamento dos termos de uso de cada fonte e comparação das licenças possíveis, com escolha do autor;
   - Revisão deste ReadMe.
 
@@ -873,6 +944,7 @@ O autor mantém responsabilidade integral pela exatidão, integridade e original
 | 27/12 | O regional entra na rotina mensal, sem travar o nacional, e SCR e CAGED passam a ser baixados uma só vez | [Um download só](#um-download-só-para-os-dois-índices) |
 | 27/12 | Contrastes: cada região diante do Brasil e das demais, no mesmo mês, com mapa e a variação com outros pesos | [Contrastes entre as regiões](#contrastes-entre-as-regiões) |
 | 28/12 | Licenças, condições de uso de cada fonte e forma de citar | [Licenças, fontes e citação](#licenças-fontes-e-citação) |
+| 28/12 | Difusão, contribuição de cada região e catálogo das séries | [Difusão](#difusão-o-estresse-está-espalhado-ou-concentrado), [Contribuição](#contribuição-de-cada-região) e [Catálogo](#catálogo-das-séries) |
 | 28/12 | Bibliografia ampliada com 16 referências sobre sensibilidade dos pesos, comparação entre regiões, revisões e dados abertos | [Bibliografia sugerida](#bibliografia-sugerida) |
 
 **Correções feitas no caminho**

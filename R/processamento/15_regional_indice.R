@@ -39,6 +39,11 @@ exigir_meses_consecutivos(unique(resultado$indice$data), 'Indice regional')
 gravar_resultado(resultado$indice, here('data', 'processed', 'regional_iepb.csv'))
 gravar_resultado(resultado$areas,  here('data', 'processed', 'regional_areas.csv'))
 
-message('[OK] regional_iepb.csv: ', n_distinct(resultado$indice$unidade), ' unidades, ', n_distinct(resultado$indice$data), ' meses')
+# Indicadores já transformados, em cache, para o 19 dividir o índice sem refazer a conta
+cache <- here('data', 'raw', 'input', '13_uf', 'regional_indicadores.rds')
+dir.create(dirname(cache), showWarnings = FALSE, recursive = TRUE)
+saveRDS(select(resultado$indicadores, unidade, serie, area, data, x), cache)
+
+message('[OK] regional_iepb.csv: ',n_distinct(resultado$indice$unidade), ' unidades, ', n_distinct(resultado$indice$data), ' meses')
 print(as.data.frame(resultado$indice |> filter(data == fim) |>
   transmute(unidade, historico = round(iepb, 2), faixa, movel = round(iepb_zm, 2), faixa_zm, pct_estimado)))
