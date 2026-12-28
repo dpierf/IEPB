@@ -1158,7 +1158,7 @@ O período é preenchido pelos próprios dados a cada execução. O resto vem de
 
 ### 16.4. Como citar
 
-> MARIA, Pier Francesco De. **IEPB**: Índice de Estresse Populacional Brasileiro. 2026. Disponível em: https://github.com/dpierf/IEPB. Acesso em: *dia mês ano*.
+> MARIA, Pier Francesco De. **IEPB**: Índice de Estresse Populacional Brasileiro. Versão 1.0. 2026. Disponível em: https://github.com/dpierf/IEPB. Acesso em: *dia mês ano*.
 
 No texto: (Maria, 2026). Os valores mudam um pouco a cada edição: **ao citar um número, informe a data dela**, que está no rodapé das páginas. O arquivo `CITATION.cff` traz os mesmos dados para programas de referência.
 
@@ -1293,6 +1293,7 @@ O autor mantém responsabilidade integral pela exatidão, integridade e original
 | 28/12 | Levantamento de índices parecidos e o que o IEPB acrescenta a eles | [O que o IEPB acrescenta](#34-o-que-o-iepb-acrescenta) |
 | 28/12 | Explicação de por que as notificações obrigatórias ficaram fora | [Notificações obrigatórias](#327-por-que-não-usar-as-notificações-obrigatórias) |
 | 28/12 | Seções deste ReadMe numeradas e mais separadas | - |
+| 28/12 | **Versão 1.0** | [Como citar](#164-como-citar) |
 
 <br>
 

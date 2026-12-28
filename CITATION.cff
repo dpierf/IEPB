@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Se usar este projeto, cite-o como abaixo. Ao citar um valor, informe a data da edição."
 title: "IEPB: Índice de Estresse Populacional Brasileiro"
 type: software
+version: "1.0"
 authors:
   - family-names: "Maria"
     given-names: "Pier Francesco De"
@@ -9,6 +10,7 @@ authors:
 abstract: >-
   Índice mensal do estresse econômico-social da população brasileira, construído a partir de
   registros administrativos e pesquisas, com leituras nacional, regional e de contraste entre as regiões.
+  Código em GPL 3.0, dados em ODbL 1.0, textos e gráficos em CC BY-SA 4.0.
 keywords:
   - indicador composto
   - vulnerabilidade social
