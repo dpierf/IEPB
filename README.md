@@ -1,5 +1,7 @@
 # IEPB: Índice de Estresse Populacional Brasileiro
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25732342.svg)](https://doi.org/10.5281/zenodo.25732342)
+
 Índice composto, com periodicidade mensal, que mede o estresse econômico-social da população brasileira a partir de registros administrativos e pesquisas mensais ou trimestrais. Não é um índice de pobreza estrutural (como o MPI-LA), mas um termômetro de **estresse conjuntural**: o quanto os mecanismos de proteção e absorção de choques (crédito, emprego formal, benefícios sociais, saúde) estão sendo acionados ou esgotados em relação ao histórico observado.
 
 Este README documenta, com o máximo de detalhe possível, os detalhes metodológicos, a estrutura de resultados, e a arquitetura de pipeline construída até o momento, servindo tanto como manual de uso quanto como registro do processo de construção.
@@ -1158,9 +1160,16 @@ O período é preenchido pelos próprios dados a cada execução. O resto vem de
 
 ### 16.4. Como citar
 
-> MARIA, Pier Francesco De. **IEPB**: Índice de Estresse Populacional Brasileiro. Versão 1.0. 2026. Disponível em: https://github.com/dpierf/IEPB. Acesso em: *dia mês ano*.
+> MARIA, Pier Francesco De. **IEPB**: Índice de Estresse Populacional Brasileiro. Versão 1.0. Zenodo, 2026. DOI: https://doi.org/10.5281/zenodo.25732343. Acesso em: *dia mês ano*.
 
 No texto: (Maria, 2026). Os valores mudam um pouco a cada edição: **ao citar um número, informe a data dela**, que está no rodapé das páginas. O arquivo `CITATION.cff` traz os mesmos dados para programas de referência.
+
+| DOI | Leva a | Quando usar |
+|---|---|---|
+| [10.5281/zenodo.25732343](https://doi.org/10.5281/zenodo.25732343) | Versão 1.0, sempre a mesma cópia | Para que outra pessoa encontre exatamente o que você usou |
+| [10.5281/zenodo.25732342](https://doi.org/10.5281/zenodo.25732342) | Versão mais recente | Para citar o projeto em geral |
+
+O painel e os dados do GitHub são atualizados todo mês, e o Zenodo só guarda as versões numeradas. Se usar um valor mais novo que a versão 1.0, cite o DOI geral, a data da edição e a [página do projeto](https://github.com/dpierf/IEPB).
 
 <br>
 
@@ -1293,7 +1302,7 @@ O autor mantém responsabilidade integral pela exatidão, integridade e original
 | 28/12 | Levantamento de índices parecidos e o que o IEPB acrescenta a eles | [O que o IEPB acrescenta](#34-o-que-o-iepb-acrescenta) |
 | 28/12 | Explicação de por que as notificações obrigatórias ficaram fora | [Notificações obrigatórias](#327-por-que-não-usar-as-notificações-obrigatórias) |
 | 28/12 | Seções deste ReadMe numeradas e mais separadas | - |
-| 28/12 | **Versão 1.0** | [Como citar](#164-como-citar) |
+| 28/12 | **Versão 1.0**, arquivada no Zenodo com [DOI](https://doi.org/10.5281/zenodo.25732343) | [Como citar](#164-como-citar) |
 
 <br>
 

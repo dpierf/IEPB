@@ -3,6 +3,14 @@ message: "Se usar este projeto, cite-o como abaixo. Ao citar um valor, informe a
 title: "IEPB: Índice de Estresse Populacional Brasileiro"
 type: software
 version: "1.0"
+doi: 10.5281/zenodo.25732342
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25732342
+    description: "Todas as versões (leva à mais recente)"
+  - type: doi
+    value: 10.5281/zenodo.25732343
+    description: "Versão 1.0"
 authors:
   - family-names: "Maria"
     given-names: "Pier Francesco De"
