@@ -23,7 +23,7 @@ cadunico_familias_baixa_renda,beneficios_sociais,raw_grupo3_beneficios.csv,MDS,,
 cadunico_familias_pobreza_pbf,beneficios_sociais,raw_grupo3_beneficios.csv,MDS,,nivel,1,nao,3,Familias em pobreza no CadUnico (fora da PCA)
 requerimentos_pendentes_contagem,beneficios_sociais,raw_grupo3_beneficios.csv,INSS,,variacao_anual,1,nao,3,Requerimentos pendentes no INSS (fora da PCA: historico curto)
 internacoes_alcool,saude,raw_grupo4_saude.csv,DATASUS,,variacao_anual,1,sim,5,Internacoes por transtornos ligados ao alcool
-internacoes_causas_evitaveis,saude,raw_grupo4_saude.csv,DATASUS,,variacao_anual,1,sim,5,Internacoes por condicoes sensiveis a atencao primaria e por covid-19 (04/2020 a 11/2022)
+internacoes_causas_evitaveis,saude,raw_grupo4_saude.csv,DATASUS,,variacao_anual,1,sim,5,Internacoes por condicoes sensiveis a atencao primaria e por Covid-19 (04/2020 a 11/2022)
 internacoes_desnutricao,saude,raw_grupo4_saude.csv,DATASUS,,variacao_anual,1,sim,5,Internacoes por desnutricao
 mortalidade_infantil_evitaveis,saude,raw_grupo4_saude.csv,DATASUS,,variacao_anual,1,sim,26,Obitos evitaveis de menores de 1 ano
 nascimentos_maes_adolescentes,saude,raw_grupo4_saude.csv,DATASUS,,variacao_anual,1,nao,26,Nascimentos de maes de 10 a 18 anos (fora da PCA: queda secular)

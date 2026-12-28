@@ -60,10 +60,10 @@ codigos_sgs <- function(area_alvo, indicadores = carregar_indicadores()) {
 }
 
 
-# --- Internações por covid-19 --------------------------------------------------
+# --- Internações por Covid-19 --------------------------------------------------
 
-# Na emergência sanitária, os leitos do SUS ocupados pela covid derrubaram as demais internações, e a
-# queda parecia alívio. As internações por covid são somadas às evitáveis. O arquivo é fixo: 04/2020 a
+# Na emergência sanitária, os leitos do SUS ocupados pela Covid-19 derrubaram as demais internações, e a
+# queda parecia alívio. As internações por Covid-19 são somadas às evitáveis. O arquivo é fixo: 04/2020 a
 # 11/2022, por mês de processamento, como as demais internações (ver README).
 SERIE_COVID <- 'internacoes_causas_evitaveis'
 
@@ -75,6 +75,32 @@ somar_covid <- function(d, covid = readr::read_csv(here::here('data', 'raw', 'uf
     left_join(total, by = chave) |>
     mutate(valor = if_else(serie == SERIE_COVID, valor + coalesce(internacoes_covid, 0), valor)) |>
     select(-internacoes_covid)
+}
+
+
+# --- Cesta básica: capitais fixas ---------------------------------------------
+
+# As 17 capitais que o DIEESE pesquisa sem interrupção longa; Campo Grande, desde 10/2012. As outras dez
+# entraram e saíram da pesquisa, e a média mudaria por causa da lista, não do preço (ver README)
+CAPITAIS_CESTA <- tibble::tribble(
+  ~cidade, ~uf, ~codigo,
+  'Aracaju', 'SE', 16, 'Belém', 'PA', 13, 'Belo Horizonte', 'MG', 2, 'Brasília', 'DF', 9, 'Campo Grande', 'MS', 19,
+  'Curitiba', 'PR', 4, 'Florianópolis', 'SC', 1, 'Fortaleza', 'CE', 11, 'Goiânia', 'GO', 10, 'João Pessoa', 'PB', 3,
+  'Natal', 'RN', 15, 'Porto Alegre', 'RS', 5, 'Recife', 'PE', 12, 'Rio de Janeiro', 'RJ', 6, 'Salvador', 'BA', 7,
+  'São Paulo', 'SP', 8, 'Vitória', 'ES', 14
+)
+
+# Média e dispersão entre as capitais (d: data, cidade, valor). Mês isolado sem dado é interpolado, e a
+# série vai até o último mês em que todas têm dado. Sem alguma delas, para: a lista não pode mudar sozinha
+agregar_cesta <- function(d, capitais = CAPITAIS_CESTA$cidade) {
+  d <- d |> filter(cidade %in% capitais, !is.na(valor))
+  faltam <- setdiff(capitais, d$cidade)
+  if (length(faltam) > 0) stop('capitais sem dado: ', paste(faltam, collapse = ', '))
+  fim <- d |> group_by(cidade) |> summarise(fim = max(data)) |> pull(fim) |> min()
+  d |>
+    group_by(cidade) |> group_modify(~ completar_calendario(select(.x, data, valor))) |> ungroup() |>
+    filter(data <= fim) |>
+    group_by(data) |> summarise(cesta_media = mean(valor), cesta_desvio = sd(valor), n_cidades = n(), .groups = 'drop')
 }
 
 

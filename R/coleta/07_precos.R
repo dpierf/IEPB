@@ -43,16 +43,6 @@ limpar_valor_br <- function(x) {
 
 URL_DIEESE_CESTA <- 'https://www.dieese.org.br/cesta/cidade'
 
-CODIGOS_CIDADES_DIEESE <- c(
-  'Aracaju' = 16, 'Belem' = 13, 'Belo Horizonte' = 2, 'Boa Vista' = 22,
-  'Brasilia' = 9, 'Campo Grande' = 19, 'Cuiaba' = 25, 'Curitiba' = 4,
-  'Florianopolis' = 1, 'Fortaleza' = 11, 'Goiania' = 10, 'Joao Pessoa' = 3,
-  'Macapa' = 21, 'Maceio' = 28, 'Manaus' = 17, 'Natal' = 15,
-  'Palmas' = 26, 'Porto Alegre' = 5, 'Porto Velho' = 23, 'Recife' = 12,
-  'Rio Branco' = 20, 'Rio de Janeiro' = 6, 'Salvador' = 7, 'Sao Luis' = 27,
-  'Sao Paulo' = 8, 'Teresina' = 24, 'Vitoria' = 14
-)
-
 consultar_dieese_cesta <- function(codigo_cidade, data_inicial, data_final) {
   resp <- httr2::request(URL_DIEESE_CESTA) |>
     httr2::req_user_agent(paste0(
@@ -100,33 +90,29 @@ coletar_cesta_basica <- function() {
   data_inicial_fmt <- format(as.Date(DATA_INICIO), '%m%Y')
   data_final_fmt   <- format(DATA_FIM, '%m%Y')
   
-  resultados <- purrr::imap(CODIGOS_CIDADES_DIEESE, function(codigo, cidade) {
+  resultados <- purrr::map2(CAPITAIS_CESTA$codigo, CAPITAIS_CESTA$cidade, function(codigo, nome) {
     buscar_com_cache(
       file.path(DIR_CACHE, paste0('dieese_cesta_', codigo, '.rds')),
       buscar = function() {
-        message('[DIEESE] Cesta básica: ', cidade, '...')
-        Sys.sleep(1)  # espacamento entre cidades (mesmo dominio, 27 requisicoes seguidas)
-        processar_tabela_dieese(consultar_dieese_cesta(codigo, data_inicial_fmt, data_final_fmt), cidade)
+        message('[DIEESE] Cesta básica: ', nome, '...')
+        Sys.sleep(1)  # espacamento entre cidades (mesmo dominio, varias requisicoes seguidas)
+        processar_tabela_dieese(consultar_dieese_cesta(codigo, data_inicial_fmt, data_final_fmt), nome)
       },
       dias_validade = DIAS_VALIDADE_CACHE,
-      etapa         = paste('DIEESE cesta', cidade)
-    )
+      etapa         = paste('DIEESE cesta', nome),
+      padrao        = tibble()
+    ) |>
+      mutate(cidade = nome)   # caches antigos guardam o nome sem acento
   })
   
   bind_rows(compact(resultados))
 }
 
-dados_cesta <- bind_rows(
-  tibble(data = as.Date(character()), valor = double()),
-  coletar_cesta_basica()
-) |>
-  group_by(data) |>
-  summarise(
-    cesta_media  = mean(valor, na.rm = TRUE),
-    cesta_desvio = sd(valor,   na.rm = TRUE),
-    n_cidades    = n(),
-    .groups = 'drop'
-  )
+# Sem alguma das capitais, vale o que já está no CSV
+dados_cesta <- tentar(
+  agregar_cesta(coletar_cesta_basica()), 'DIEESE cesta',
+  tibble(data = as.Date(character()), cesta_media = double(), cesta_desvio = double())
+)
 
 
 ## --- Salário Mínimo ----------------------------------------------------------

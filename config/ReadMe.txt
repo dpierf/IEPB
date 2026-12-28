@@ -33,4 +33,4 @@ concedidos_catalogo.csv   (O último só serve ao índice regional.)
 icsap_cids.csv            CIDs das causas evitáveis (ICSAP). Não precisa, a princípio, de atualização.
                           Se mudar a lista, apague os arquivos sih_uf_*.rds em
                           data/raw/input/04_saude/, para que as internações sejam recontadas.
-                          A covid não está nesta lista: vem de data/raw/uf_covid.csv, um arquivo fixo.
+                          A Covid-19 não está nesta lista: vem de data/raw/uf_covid.csv, um arquivo fixo.

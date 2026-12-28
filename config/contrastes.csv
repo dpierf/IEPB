@@ -23,7 +23,7 @@ bolsa_familia_valor,beneficios_sociais,1,populacao,1,0,Valor do Bolsa Família,R
 bpc_idosos,beneficios_sociais,1,populacao,1000,1,BPC para idosos,por mil habitantes
 bpc_pcd,beneficios_sociais,1,populacao,1000,1,BPC para pessoas com deficiência,por mil habitantes
 cadunico_familias_baixa_renda,beneficios_sociais,1,populacao,1000,0,Baixa renda no CadÚnico,famílias por mil habitantes
-internacoes_causas_evitaveis,saude,1,populacao,100000,0,Internações evitáveis e por covid,por 100 mil habitantes
+internacoes_causas_evitaveis,saude,1,populacao,100000,0,Internações evitáveis e por Covid-19,por 100 mil habitantes
 internacoes_desnutricao,saude,1,populacao,1000000,1,Internações por desnutrição,por milhão de habitantes
 mortalidade_infantil_evitaveis,saude,1,populacao,1000000,1,Mortes evitáveis de bebês,por milhão de habitantes
 obitos_causas_externas,saude,1,populacao,100000,1,Mortes por causas externas,por 100 mil habitantes

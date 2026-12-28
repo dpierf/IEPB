@@ -17,7 +17,7 @@ library(here)
 source(here('R', 'comum', 'comum.R'),    encoding = 'UTF-8')
 source(here('R', 'comum', 'regional.R'), encoding = 'UTF-8')
 
-CORRELACAO_MINIMA <- 0.85   # em 12/2026: 0,96 no histórico e 0,94 na janela móvel
+CORRELACAO_MINIMA <- 0.85   # em 12/2026: 0,96 no histórico e 0,95 na janela móvel
 JANELA <- as.integer(Sys.getenv('IEPB_JANELA_MOVEL', unset = '30'))
 
 regional <- read_csv(here('data', 'processed', 'regional_iepb.csv'), show_col_types = FALSE)

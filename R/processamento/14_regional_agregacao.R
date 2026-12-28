@@ -49,7 +49,7 @@ soma_por_uf <- function(d, coluna) function(ufs) {
 
 # --- Saúde, benefícios e INSS -------------------------------------------------
 
-saude <- somar_covid(ler_uf('saude'))   # covid somada às internações evitáveis, como no 08
+saude <- somar_covid(ler_uf('saude'))   # Covid-19 somada às internações evitáveis, como no 08
 for (s in unique(saude$serie)) {
   d     <- filter(saude, serie == s)
   meses <- tibble(data = seq(INICIO, max(d$data), by = 'month'))   # UF sem caso no mês conta como zero
@@ -153,8 +153,9 @@ guardar('proxy_juros_exposicao', function(ufs) {   # juro nacional x peso do rot
 
 # --- Custo de vida ------------------------------------------------------------
 
-# Cesta por capital: cache local, não versionado. Só capitais com série longa, porque a entrada de
-# uma cidade mais cara ou barata pareceria uma variação de preço. Fonte: DIEESE
+# Cesta por capital: cache local, não versionado. São as 17 de CAPITAIS_CESTA (R/comum/comum.R); o filtro
+# abaixo confere se a série continua longa, porque a entrada ou a saída de uma cidade pareceria variação de
+# preço. Fonte: DIEESE
 arquivo_cesta <- here('data', 'raw', 'input', '13_uf', 'cesta_cidade.rds')
 if (!file.exists(arquivo_cesta)) stop('[ERRO] Cesta por capital ausente. Rode R/coleta/13_coleta_uf.R')
 cesta <- readRDS(arquivo_cesta) |> mutate(data = as.Date(data)) |> filter(data >= as.Date('2012-10-01'))

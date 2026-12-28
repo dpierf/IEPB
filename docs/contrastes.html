@@ -59,7 +59,7 @@ try { const t = localStorage.getItem('iepb-tema'); if (t) document.documentEleme
     <h2>Como ler</h2>
     <ul>
       <li><strong>Zero é o Brasil.</strong> Acima de zero, a região tem mais estresse que o país; abaixo, menos. Em cada indicador, 1 equivale à diferença típica entre as regiões; o resultado é a média deles.</li>
-      <li><strong>Diferenças pequenas não contam.</strong> O traço preto em cada barra mostra até onde a região iria com outros pesos para as áreas. Se ele cruza o zero, a região está perto do Brasil. Quanto mais dois traços se sobrepõem, menos certa é a ordem entre as regiões.</li>
+      <li><strong>Diferenças pequenas não contam.</strong> O traço em cada barra mostra até onde a região iria com outros pesos para as áreas. Se ele cruza o zero, a região está perto do Brasil. Quanto mais dois traços se sobrepõem, menos certa é a ordem entre as regiões.</li>
       <li>A comparação reflete, em boa parte, desigualdades antigas, e muda devagar. Não é nota de governo nem de gestão.</li>
       <li><strong>Benefícios sociais:</strong> mais famílias no Bolsa Família ou no BPC contam como mais estresse porque indicam mais gente que precisa de proteção. Não é uma crítica aos programas, que aliviam esse estresse.</li>
       <li>Os valores são médias de 12 meses, para tirar o efeito da época do ano.</li>
@@ -127,7 +127,7 @@ function desenhar() {
   const g = [0, 1, 2].map(k => geral.filter(([r]) => grupo(r, i) === k).map(o => o[0]));
   $('resumo').textContent = `Em ${quando}, ${g[0].length ? `tinham mais estresse que o Brasil: ${juntar(g[0])}. ` : ''}${g[2].length ? `Tinham menos: ${juntar(g[2].reverse())}. ` : ''}${g[1].length ? `Perto da média do país: ${juntar(g[1])}.` : ''}`;
   $('t1').textContent = `${MEDIDAS[m]}, ${quando}`;
-  $('sub1').textContent = m === 'total' ? 'Clique em uma região, no mapa ou nas barras, para ver o que explica o resultado. O traço preto mostra a variação com outros pesos.' : 'Clique em uma região, no mapa ou nas barras, para ver o que explica o resultado.';
+  $('sub1').textContent = m === 'total' ? 'Clique em uma região, no mapa ou nas barras, para ver o que explica o resultado. O traço mostra a variação com outros pesos.' : 'Clique em uma região, no mapa ou nas barras, para ver o que explica o resultado.';
   $('nota').hidden = m !== 'beneficios_sociais';
 
   NOMES.forEach(r => { const z = S[r][i], p = formas[r]; p.style.fill = cor(z); p.setAttribute('aria-label', `${r}: ${sinal(z)}`); p.setAttribute('aria-pressed', r === q); valores[r].textContent = sinal(z); });

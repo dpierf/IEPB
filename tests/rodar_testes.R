@@ -209,16 +209,23 @@ local({
     x <- completar_calendario(serie[-20, ])
     testar('lacuna interna e preenchida e marcada', nrow(x) == 48 && which(x$estimado) == 20 && abs(x$valor[20] - 100) < 2)
     testar('variacao anual compara com o mesmo mes', { v <- calcular_variacao_anual(c(rep(100, 12), 110)); all(is.na(v[1:12])) && abs(v[13] - 10) < 1e-9 })
-    testar('covid: soma so as internacoes evitaveis, no pais e por estado', {
+    testar('Covid-19: soma so as internacoes evitaveis, no pais e por estado', {
       cv <- tibble(data = as.Date('2020-05-01'), uf = c('SP', 'RJ'), internacoes_covid = c(5, 2))
       d  <- tidyr::expand_grid(serie = c(SERIE_COVID, 'internacoes_alcool'), data = as.Date(c('2020-05-01', '2023-01-01'))) |> mutate(valor = 10)
       identical(somar_covid(d, cv)$valor, c(17, 10, 10, 10)) && identical(somar_covid(mutate(d, uf = 'RJ'), cv)$valor, c(12, 10, 10, 10))
     })
-    testar('covid: arquivo com as 27 UFs em todos os meses de 04/2020 a 11/2022, e serie do cadastro', {
+    testar('Covid-19: arquivo com as 27 UFs em todos os meses de 04/2020 a 11/2022, e serie do cadastro', {
       cv <- read_csv(here('data', 'raw', 'uf_covid.csv'), show_col_types = FALSE)
       identical(sort(unique(cv$data)), meses('2020-04-01', 32)) && all(count(cv, data)$n == 27) && !anyDuplicated(cv[c('data', 'uf')]) &&
         !anyNA(cv) && all(cv$internacoes_covid >= 0) && SERIE_COVID %in% ind$serie
     })
+    testar('cesta: capital de fora nao entra, mes isolado e interpolado, e a serie para no ultimo mes de todas', {
+      d <- bind_rows(tibble(cidade = 'A', data = meses('2024-01-01', 24), valor = 100), tibble(cidade = 'B', data = meses('2024-01-01', 23), valor = 200)[-10, ],
+                     tibble(cidade = 'Nova', data = meses('2025-04-01', 9), valor = 10))
+      x <- agregar_cesta(d, c('A', 'B')); nrow(x) == 23 && all(abs(x$cesta_media - 150) < 1e-6) && all(x$n_cidades == 2)
+    })
+    testar('cesta: sem uma das capitais, para em vez de mudar a lista', da_erro(agregar_cesta(tibble(cidade = 'A', data = meses('2024-01-01', 3), valor = 1), c('A', 'B')), 'sem dado: B') &&
+             nrow(CAPITAIS_CESTA) == 17 && !anyDuplicated(CAPITAIS_CESTA$codigo))
     testar('mes ausente interrompe', da_erro(exigir_meses_consecutivos(meses('2020-01-01', 5)[-3], 't'), '2020-03-01'))
     testar('faixas respeitam os cortes e vazio fica vazio',
            identical(as.character(classificar_faixa(c(-1.51, -1.5, -0.5, 0.49, 0.5, 1.5, NA))),

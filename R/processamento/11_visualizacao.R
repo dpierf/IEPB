@@ -20,6 +20,10 @@ DIR_DADOS   <- here('data', 'processed')
 DIR_FIGURAS <- here('output', 'figuras')
 dir.create(DIR_FIGURAS, showWarnings = FALSE, recursive = TRUE)
 
+# Janela de z-score móvel (meses), a mesma do 09_indicador.R
+JANELA_ZSCORE <- as.integer(Sys.getenv('IEPB_JANELA_MOVEL', unset = '30'))
+ROTULO_JANELA <- paste0('Janela ', JANELA_ZSCORE, 'm')
+
 # Paleta e tema comuns
 CORES <- c(
   'Peso igual'      = '#2166ac',
@@ -27,7 +31,6 @@ CORES <- c(
   'Meta-PCA'        = '#d6604d',
   'MM3'             = '#92c5de',
   'MM6'             = '#f4a582',
-  'Janela 30m'      = '#762a83',
   'IEPB total'      = '#1a1a1a',
   'IEPB-P'          = '#d6604d',
   'IEPB-R'          = '#4393c3'
@@ -459,7 +462,7 @@ g13 <- dados_temperatura |>
   scale_x_date(date_breaks = '1 year', date_labels = '%Y', expand = c(0, 0)) +
   labs(
     title    = 'IEPB: temperatura de estresse por faixa',
-    subtitle = 'Histórico vs. janela móvel de 30 meses',
+    subtitle = paste('Histórico vs. janela móvel de', JANELA_ZSCORE, 'meses'),
     x = NULL, y = NULL,
     caption  = 'Fonte: IEPB (elaboração própria)'
   ) +
@@ -508,7 +511,7 @@ g13a <- dados_temperatura_continua |>
   facet_wrap(~versao, ncol = 1, strip.position = 'left') +
   labs(
     title    = 'IEPB: temperatura de estresse (escala contínua)',
-    subtitle = 'Histórico vs. janela móvel de 30 meses',
+    subtitle = paste('Histórico vs. janela móvel de', JANELA_ZSCORE, 'meses'),
     x = NULL, y = NULL,
     caption  = 'Fonte: IEPB (elaboração própria) | Escala saturada em ±1.75'
   ) +
@@ -528,23 +531,25 @@ salvar(g13a, '13a_temperatura_continua.png', altura = 4)
 # --- Gráficos Finais ----------------------------------------------------------
 
 
-## 14: IEPB oficial - z histórico × janela móvel 30m ---------------------------
+## 14: IEPB oficial - z histórico × janela móvel -------------------------------
+
+ROTULO_ZM <- paste0('IEPB (z janela ', JANELA_ZSCORE, 'm)')
 
 g14 <- iepb_final |>
   select(data, iepb_peso_arb_mm3, iepb_peso_arb_zm) |>
   pivot_longer(-data, names_to = 'versao', values_to = 'score') |>
   mutate(versao = recode(versao,
                          'iepb_peso_arb_mm3' = 'IEPB (MM3, z histórico)',
-                         'iepb_peso_arb_zm'  = 'IEPB (z janela 30m)'
+                         'iepb_peso_arb_zm'  = ROTULO_ZM
   )) |>
   ggplot(aes(x = data, y = score, color = versao)) +
   geom_hline(yintercept = 0, linetype = 'dashed', color = 'grey50') +
   geom_line(linewidth = 1.0) +
   scale_color_manual(values = setNames(c('#4dac26', '#762a83'),
-                                       c('IEPB (MM3, z histórico)', 'IEPB (z janela 30m)'))) +
+                                       c('IEPB (MM3, z histórico)', ROTULO_ZM))) +
   labs(
     title    = 'IEPB: leitura oficial',
-    subtitle = 'Histórico: estresse vs. toda a série | Janela 30m: estresse vs. o "normal recente"',
+    subtitle = paste0('Histórico: estresse vs. toda a série | ', ROTULO_JANELA, ': estresse vs. o "normal recente"'),
     x = NULL, y = 'Score (z)', color = NULL,
     caption  = 'Fontes: BCB, DATASUS, DIEESE, IBGE, MDS, ANEEL, ANP, RFB'
   ) +
@@ -610,7 +615,7 @@ p_decomp_zm <- iepb_final |>
   scale_linewidth_manual(values = setNames(c(1.3, 0.9, 0.9),
                                            c('IEPB total', 'IEPB-P (Pressão de Custo)', 'IEPB-R (Risco Social)'))) +
   labs(
-    title    = 'IEPB: decomposição por mecanismo de estresse - Z móvel 30m',
+    title    = paste0('IEPB: decomposição por mecanismo de estresse - Z móvel ', JANELA_ZSCORE, 'm'),
     subtitle = 'MM3 | leve suavização, para comparabilidade visual com o painel histórico',
     x = NULL, y = 'Score (z)', color = NULL, linewidth = NULL
   ) +
@@ -665,7 +670,7 @@ g16 <- p_pressao | p_risco
 salvar(g16, '16_final_trajetoria_areas.png')
 
 
-## 16A: Diagnóstico de Scores por área (janela móvel 30 meses) -----------------
+## 16A: Diagnóstico de Scores por área (janela móvel) --------------------------
 
 dados_areas_longo_zm <- completos_final_zm |>
   filter(data >= '2013-08-01') |>

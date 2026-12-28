@@ -1,12 +1,12 @@
 nivel,nome,cor_historico,cor_movel
-indice,IEPB,0.956382,0.942188
+indice,IEPB,0.958997,0.952945
 area,beneficios_sociais,0.999594,0.999552
 area,credito,0.911849,0.870692
-area,custo_vida,0.936853,0.933309
+area,custo_vida,0.936468,0.951396
 area,energia_combustiveis,0.956625,0.902828
 area,inadimplencia,0.996852,0.994613
 area,saude,0.999925,0.999596
-area,trabalho_informalidade,0.998736,0.995987
+area,trabalho_informalidade,0.998736,0.996217
 indicador,aluguel_residencial_var,0.994815,0.995905
 indicador,auxilio_doenca_concedidos,0.991135,0.986886
 indicador,beneficios_indeferidos_contagem,1,1
@@ -18,8 +18,8 @@ indicador,cadunico_familias_acima_meio_sm,1,1
 indicador,cadunico_familias_baixa_renda,1,1
 indicador,caged_demissao_sjc,0.99966,0.999439
 indicador,caged_rotatividade_ratio,0.999956,0.999966
-indicador,cesta_basica_desvio_sm,0.349115,0.438758
-indicador,cesta_basica_sm_ratio,0.989953,0.991992
+indicador,cesta_basica_desvio_sm,0.347376,0.551929
+indicador,cesta_basica_sm_ratio,0.996989,0.997085
 indicador,cheque_especial_saldo,0.980519,0.884904
 indicador,comprometimento_renda_familias,0.947103,0.778972
 indicador,concessoes_pessoal_nao_consignado,0.553359,0.541736
@@ -39,7 +39,7 @@ indicador,juros_cartao_rotativo,0.878468,0.66575
 indicador,mortalidade_infantil_evitaveis,1,1
 indicador,obitos_causas_externas,1,1
 indicador,pnad_massa_rendimento_real,0.996077,0.988193
-indicador,pnad_taxa_informalidade,0.996128,0.992787
+indicador,pnad_taxa_informalidade,0.996128,0.993184
 indicador,pnad_taxa_subutilizacao,0.999643,0.997969
 indicador,rotativo_cartao_saldo,0.983087,0.92637100000000006
 indicador,scr_ativo_problematico_pf_ratio,0.999971,0.999926

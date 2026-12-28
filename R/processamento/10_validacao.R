@@ -20,6 +20,7 @@ source(here('R', 'comum', 'comum.R'), encoding = 'UTF-8')
 
 DIR_SAIDA <- here('data', 'processed')
 DIR_CACHE <- here('data', 'raw', 'input', '10_validacao')
+ARQUIVO_PAINEL <- file.path(DIR_SAIDA, 'iepb_validacao_mensal.csv')
 dir.create(DIR_CACHE, showWarnings = FALSE, recursive = TRUE)
 
 
@@ -39,12 +40,12 @@ message('[IEPB] ', nrow(iepb), ' meses | ', min(iepb$data), ' a ', max(iepb$data
 # --- Preparo dos comparadores -------------------------------------------------
 
 # Coleta de dados
-# (se o BCB estiver fora do ar, usa a última coleta guardada)
+# (se o BCB estiver fora do ar, usa a última coleta guardada; sem ela, como no GitHub, devolve NULL)
 coletar_bcb <- function(serie, nome, data_ini = '2005-01-01') {
   dados <- buscar_com_cache(
     file.path(DIR_CACHE, paste0('sgs_', serie, '.rds')),
     buscar = function() {
-      rbcb::get_series(serie, start_date = data_ini) |>
+      repetir(\() rbcb::get_series(serie, start_date = data_ini)) |>
         rename(data = date, valor = !!as.character(serie)) |>
         filter(!is.na(valor)) |>
         mutate(data = as.Date(format(data, '%Y-%m-01')))
@@ -52,9 +53,16 @@ coletar_bcb <- function(serie, nome, data_ini = '2005-01-01') {
     dias_validade = -1,
     etapa         = paste0('BCB ', nome, ' (', serie, ')')
   )
-  if (is.null(dados)) stop('[ERRO] ', nome, ' (BCB ', serie, ') indisponivel e sem coleta anterior guardada')
+  if (is.null(dados)) return(NULL)
   message('[BCB] ', nome, ' (', serie, '): ', nrow(dados), ' obs | ', min(dados$data), ' a ', max(dados$data))
   dados
+}
+
+# Os comparadores não entram no índice, então a falta deles não pode travar a edição: vale o que
+# foi publicado na anterior, e o mês novo fica sem comparação
+publicado <- function(...) {
+  warning('[AVISO] BCB indisponivel: comparador da edicao anterior', call. = FALSE)
+  read_csv(ARQUIVO_PAINEL, show_col_types = FALSE) |> select(data, ...) |> drop_na()
 }
 
 # ICC: Índice de Confiança do Consumidor (Fecomercio-SP, via BCB)
@@ -66,11 +74,11 @@ dados_icc <- coletar_bcb(4393, 'ICC (Fecomercio-SP)')
 dados_ibcbr <- coletar_bcb(24363, 'IBC-Br')
 
 # Transformação das polaridades
-icc <- dados_icc |>
+icc <- if (is.null(dados_icc)) publicado(icc_raw, icc_estresse) else dados_icc |>
   mutate(icc_estresse = max(valor, na.rm = TRUE) - valor) |>
   select(data, icc_raw = valor, icc_estresse)
 
-ibcbr <- dados_ibcbr |>
+ibcbr <- if (is.null(dados_ibcbr)) publicado(ibcbr) else dados_ibcbr |>
   rename(ibcbr = valor)
 
 painel <- iepb |>
@@ -78,7 +86,7 @@ painel <- iepb |>
   left_join(ibcbr, by = 'data') |>
   filter(!is.na(iepb))
 
-gravar_resultado(painel, file.path(DIR_SAIDA, 'iepb_validacao_mensal.csv'))
+gravar_resultado(painel, ARQUIVO_PAINEL)
 
 message('\n[Painel mensal] ', nrow(painel), ' meses | ',
         sum(!is.na(painel$iepb_zm)),    ' obs IEPB (zm) | ',
@@ -141,4 +149,7 @@ if (!is.null(ccf_ibcbr_zm)) {
   print(ccf_ibcbr_zm |> filter(abs(lag) <= 6))
 }
 
-message('\n[OK] ', file.path(DIR_SAIDA, 'iepb_validacao_mensal.csv'), ' — painel mensal salvo')
+message('\n[OK] ', ARQUIVO_PAINEL, ' — painel mensal salvo')
+
+# Aparece como aviso no relatório da edição, sem impedir a publicação
+if ((is.null(dados_icc) || is.null(dados_ibcbr)) && !interactive()) quit(save = 'no', status = STATUS_PARCIAL)

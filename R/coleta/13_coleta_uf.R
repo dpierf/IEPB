@@ -162,13 +162,7 @@ fonte('salario_minimo', function() {
 # A série por capital fica só no cache local (data/raw/input/), que o Git ignora
 
 fonte('cesta', function() {
-  cidades <- tribble(
-    ~cidade, ~uf, ~codigo,
-    'Aracaju', 'SE', 16, 'Belém', 'PA', 13, 'Belo Horizonte', 'MG', 2, 'Brasília', 'DF', 9, 'Campo Grande', 'MS', 19,
-    'Curitiba', 'PR', 4, 'Florianópolis', 'SC', 1, 'Fortaleza', 'CE', 11, 'Goiânia', 'GO', 10, 'João Pessoa', 'PB', 3,
-    'Natal', 'RN', 15, 'Porto Alegre', 'RS', 5, 'Recife', 'PE', 12, 'Rio de Janeiro', 'RJ', 6, 'Salvador', 'BA', 7,
-    'São Paulo', 'SP', 8, 'Vitória', 'ES', 14
-  )
+  cidades <- CAPITAIS_CESTA   # as mesmas do índice nacional
   linhas <- lapply(seq_len(nrow(cidades)), function(i) {
     if (i > 1) Sys.sleep(1)
     tabela <- httr2::request('https://www.dieese.org.br/cesta/cidade') |>

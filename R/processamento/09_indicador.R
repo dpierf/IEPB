@@ -46,7 +46,7 @@ dados_norm <- read_csv(ARQUIVO_ENTRADA, show_col_types = FALSE)
 message('[OK] indicadores_normalizados.csv lido: ', nrow(dados_norm), ' linhas, ',
         n_distinct(dados_norm$serie), ' series')
 
-# Z-Score (janela 30 meses)
+# Z-Score em janela móvel (JANELA_ZSCORE meses)
 calcular_zscore_movel <- function(valor, janela = JANELA_ZSCORE) {
   n <- length(valor)
   z <- rep(NA_real_, n)
@@ -150,7 +150,7 @@ gravar_resultado(loadings_long, file.path(DIR_SAIDA, 'iepb_loadings_pca.csv'))
 #   (c) meta-PCA         (só diagnóstico)
 # Cada versão é calculada com:
 #   - z-score histórico (base)
-#   - z-score em janela móvel de 30 meses
+#   - z-score em janela móvel (JANELA_ZSCORE meses; 30 por padrão)
 
 scores_area <- map_dfr(resultados_area, function(r) {
   r$score |> mutate(area = r$area)
@@ -171,6 +171,7 @@ completos_final    <- scores_wide    |> drop_na() |> arrange(data)
 gravar_resultado(completos_final, file.path(DIR_SAIDA, 'iepb_series_janela_completa.csv'))
 
 completos_final_zm <- scores_wide_zm |> drop_na() |> arrange(data)
+# O nome do arquivo é fixo, mesmo que janela_movel_meses mude no pipeline.yml
 gravar_resultado(completos_final_zm, file.path(DIR_SAIDA, 'iepb_series_janela_30meses.csv'))
 
 # Médias móveis e defasagens supõem meses consecutivos
@@ -181,7 +182,7 @@ message('\n[Combinação final — z histórico] período: ',
         min(completos_final$data), ' a ', max(completos_final$data),
         ' (', nrow(completos_final), ' meses)')
 
-message('[Combinação final — z móvel 30m]  período: ',
+message('[Combinação final — z móvel ', JANELA_ZSCORE, 'm]  período: ',
         min(completos_final_zm$data), ' a ', max(completos_final_zm$data),
         ' (', nrow(completos_final_zm), ' meses)')
 
@@ -230,7 +231,7 @@ combinar_iepb <- function(df_wide, pesos_arb) {
 message('\n--- Combinação com z-score histórico ---')
 iepb_historico <- combinar_iepb(completos_final, PESOS_ARBITRARIOS)
 
-message('\n--- Combinação com z-score janela móvel 30 meses ---')
+message('\n--- Combinação com z-score janela móvel ', JANELA_ZSCORE, ' meses ---')
 iepb_movel <- combinar_iepb(completos_final_zm, PESOS_ARBITRARIOS) |>
   rename_with(~ paste0(.x, '_zm'), -data)
 
@@ -301,7 +302,7 @@ iepb_final <- iepb_final |>
     iepb_faixa     = classificar_faixa(iepb_peso_arb)
   )
 
-# Percentil empírico e faixas de score: janela móvel de 30 meses
+# Percentil empírico e faixas de score: janela móvel
 funcao_ecdf_zm <- ecdf(iepb_final$iepb_peso_arb_zm)
 
 iepb_final <- iepb_final |>
@@ -342,14 +343,14 @@ message('    iepb_peso_arb_mm6    — MM6 do anterior')
 message('    iepb_meta_pca        — meta-PCA (diagnóstico)')
 message('    iepb_meta_pca_mm3    — MM3 do anterior')
 message('    iepb_meta_pca_mm6    — MM6 do anterior')
-message('  z-score janela móvel 30 meses:')
+message('  z-score janela móvel ', JANELA_ZSCORE, ' meses:')
 message('    iepb_peso_igual_zm   — peso 1/7 por área')
 message('    iepb_peso_arb_zm     — pesos teoria-driven')
 message('    iepb_meta_pca_zm     — meta-PCA (diagnóstico)')
 message('  decomposição P/R:')
 message('    iepb_p, iepb_r             — z histórico')
 message('    iepb_p_mm3/mm6, iepb_r_mm3/mm6')
-message('    iepb_p_zm, iepb_r_zm       — janela móvel 30 meses')
+message('    iepb_p_zm, iepb_r_zm       — janela móvel ', JANELA_ZSCORE, ' meses')
 message('  percentil e faixa:')
 message('    iepb_percentil, iepb_faixa       — z histórico')
-message('    iepb_percentil_zm, iepb_faixa_zm — janela móvel 30 meses')
+message('    iepb_percentil_zm, iepb_faixa_zm — janela móvel ', JANELA_ZSCORE, ' meses')

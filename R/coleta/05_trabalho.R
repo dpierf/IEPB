@@ -38,6 +38,11 @@ SJC_ANT  <- 4L
 
 SIDRA_INFORMAL_PME      <- 2056L
 SIDRA_VAR_INFORMAL_PME  <- 140L
+
+# Leva a informalidade da PME (seis regiões metropolitanas, até 2015) ao nível da taxa oficial da PNAD
+# Contínua. Calculado nos 15 trimestres em que as duas pesquisas coexistiram (ver README)
+FATOR_PME_PNAD <- 1.148
+
 SIDRA_INFORMALIDADE     <- '8513'
 SIDRA_VAR_INFORMALIDADE <- '12466'
 SIDRA_SUBUTILIZACAO     <- '6441'
@@ -397,7 +402,7 @@ series_caged <- bind_rows(
 
 # Série encerrada em 2015: basta buscar uma vez
 dados_informal_pme <- buscar_com_cache(
-  file.path(DIR_CACHE, 'pme_informalidade.rds'), dias_validade = Inf, etapa = 'PME', padrao = tibble(),
+  file.path(DIR_CACHE, 'pme_informalidade_sem_ajuste.rds'), dias_validade = Inf, etapa = 'PME', padrao = tibble(),
   buscar = function() repetir(\() get_sidra(
     api = paste0('/t/', SIDRA_INFORMAL_PME, '/n7/all/v/', SIDRA_VAR_INFORMAL_PME, '/p/200301-201510/c12071/all')
   )) |>
@@ -418,7 +423,7 @@ dados_informal_pme <- buscar_com_cache(
       na.rm = TRUE
     ),
     
-    taxa_informalidade = 100 * (informal / total) * 1.156     # fator de correção estimado PME - PNADc
+    taxa_informalidade = 100 * (informal / total)
   ) |>
   ungroup() |>
   mutate(
@@ -431,6 +436,7 @@ dados_informal_pme <- buscar_com_cache(
   ) |>
   select(data, area, fonte, serie, codigo_serie, valor)
 )
+if (nrow(dados_informal_pme) > 0) dados_informal_pme <- mutate(dados_informal_pme, valor = valor * FATOR_PME_PNAD)
 
 
 ## Parte 2: PNADc Mensal -------------------------------------------------------
