@@ -997,47 +997,57 @@ Projeto independente, sem vínculo com as fontes citadas nem aval delas. Código
 
 ## Uso de Inteligência Artificial Generativa (GenAI)
 
-Este projeto foi desenvolvido em colaboração extensiva com grandes modelos de linguagem (LLMs) da Anthropic ao longo de múltiplas sessões de trabalho: **Claude Sonnet 4.6** (17/05/2026 a 30/06/2026), **Claude Sonnet 5** (01/07/2026 a 14/07/2026) e **Claude Opus 5.6**, por meio do Claude Code (22/12/2026 a 28/12/2026). Esta seção documenta essa colaboração seguindo os princípios de divulgação adotados por órgãos como ICMJE, COPE e WAME: identificação da ferramenta e versão, descrição de como e em que extensão foi usada, e reafirmação de que a responsabilidade final pelo conteúdo é exclusivamente do autor. 
+Este projeto foi desenvolvido em colaboração extensiva com grandes modelos de linguagem (LLMs) da Anthropic. Esta seção declara quais foram usados, em que fases e para quê, e o que coube ao autor.
 
-As versões do LLM da Anthropic foram utilizadas conforme descrito a seguir:
-- **Claude Sonnet 4.6**:
-  - Sessões iniciais de reflexão teórica sobre indicadores;
-  - Levantamento de áreas potenciais;
-  - Seleção de indicadores para cada área;
-  - Elaboração de versões iniciais de códigos `01` a `11`;
-  - Preparação de gráficos e testes diagnósticos.
-- **Claude Sonnet 5**:
-  - Criação e reestruturação do orquestrador;
-  - Revisão de todos os códigos pós-testagens;
-  - Solução de problemas de captura de dados;
-  - Investigação de bugs na homologação;
-  - Preparação de arquivo `yml` e ambiente `renv`;
-  - Preparação (a partir de todo o histórico) deste ReadMe.
-- **Claude Opus 5.6**, por meio do Claude Code:
-  - Auditoria dos códigos, dados e resultados;
-  - Correção dos erros listados no [histórico](#histórico-de-correções-e-melhorias);
-  - Reorganização em funções comuns;
-  - Cadastro de indicadores e testes automáticos;
-  - Automação dos catálogos de links e do relatório de execução;
-  - Medição de alternativas metodológicas, com decisão do autor;
-  - Desenvolvimento do índice regional, com decisões pelo autor para:
-    - Testes, códigos e estrutura da página;
-    - Definição dos recortes regionais;
-    - Trocas de indicadores e forma de publicação.
-  - Contrastes entre as regiões, com decisões pelo autor para:
-    - Cálculo, testes e estrutura da página;
-    - Definição de indicadores, pesos e nomes;
-    - Forma de publicação dos resultados.
-  - Adição das análises de difusão e contribuição das regiões;
-  - Inserção do catálogo das séries e da seção explicativa de testes;
-  - Inclusão das internações por Covid-19 e subutilização;
-  - Levantamento dos termos de uso de cada fonte;
-  - Comparação e seleção das licenças possíveis, com escolha do autor;
-  - Revisão deste ReadMe e de todas as referências bibliográficas.
+### Normas seguidas
 
-O desenho de todos os códigos passou por etapas sequenciais de construção entre o autor e a GenAI. As versões desenvolvidas até 14/07/2026 passaram por testagem e validação crítica do autor, a nível de linha. Nas revisões a partir de 22/12/2026, o autor definiu as escolhas metodológicas e acompanhou os resultados; os códigos foram verificados por testes automáticos e pela comparação com os dados originais (ver [Testes e verificações](#testes-e-verificações)). Cada questão e crítica levou ao desenvolvimento das estratégias de construção do indicador final, bem como suas análises e interpretações visuais.
+| Norma | O que pede |
+|---|---|
+| [Portaria CNPq nº 3.004](https://ses.sp.bvs.br/wp-content/uploads/2026/11/U_PT-MCTI-CNPq-3004_161126.pdf), de 16/11/2026 | Declarar a ferramenta e a versão, a fase da pesquisa e a finalidade (art. 4º). O pesquisador responde por todo o conteúdo e pela validação final, que não pode ser delegada à IA (art. 6º) |
+| [Portaria CNPq nº 2.664](https://ppgcs.ufba.br/sites/ppgcs.ufba.br/files/portaria_cnpq_no_2.664_de_6_de_marco_de_2026_-_portaria_cnpq_no_2.664_de_6_de_marco_de_2026_-_dou_-_imprensa_nacional.pdf), de 06/03/2026 | Declarar o uso em qualquer fase da pesquisa (art. 9º) |
+| [Portaria Capes nº 494](https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/portaria-ia-capes.pdf/@@display-file/file), de 10/12/2026 | Declarar, no próprio trabalho, os sistemas e a finalidade (art. 14). Manter supervisão humana e não substituir nem ocultar a participação intelectual do autor (arts. 29 e 30) |
+| Recomendações do [ICMJE](https://www.icmje.org/recommendations/browse/artificial-intelligence/), do [COPE](https://publicationethics.org/guidance/cope-position/authorship-and-ai-tools) e da [WAME](https://wame.org/page3.php?id=106) | Identificar a ferramenta, descrever o uso e não listar a IA como autora |
 
-O autor mantém responsabilidade integral pela exatidão, integridade e originalidade deste trabalho, incluindo todo o código, resultados e interpretações apresentados. Nenhum conteúdo gerado por IA foi utilizado como fonte primária de dado ou citação sem verificação independente por parte do autor. Conforme as diretrizes de publicação vigentes (ICMJE, COPE), a ferramenta de IA aqui descrita não é listada como autora deste produto.
+O autor é usuário da Plataforma Lattes e, por isso, está entre os agentes a que se aplica a Política de Integridade do CNPq (Portaria nº 2.664, art. 4º, II). O projeto é independente, sem financiamento de agência nem vínculo com programa de pós-graduação; as demais normas são adotadas como referência.
+
+### Declaração de uso
+
+**Claude Sonnet 4.6** (17/05/2026 a 30/06/2026)
+
+| Fase | Finalidade |
+|---|---|
+| Concepção | Reflexão teórica sobre indicadores, levantamento de áreas potenciais e seleção de indicadores para cada área |
+| Coleta e análise | Versões iniciais dos códigos `01` a `11`, gráficos e testes diagnósticos |
+
+**Claude Sonnet 5** (01/07/2026 a 14/07/2026)
+
+| Fase | Finalidade |
+|---|---|
+| Coleta | Solução de problemas de captura de dados |
+| Análise | Criação e reestruturação do orquestrador, arquivo `yml` e ambiente `renv` |
+| Revisão | Revisão dos códigos depois dos testes e investigação de erros na homologação |
+| Redação | Primeira versão deste ReadMe |
+
+**Claude Opus 5.6**, por meio do Claude Code (22/12/2026 a 28/12/2026)
+
+| Fase | Finalidade |
+|---|---|
+| Revisão | Auditoria dos códigos, dados e resultados; correção dos erros listados no [histórico](#histórico-de-correções-e-melhorias); revisão de todas as referências bibliográficas |
+| Concepção | Medição de alternativas metodológicas, com decisão do autor |
+| Coleta | Automação dos catálogos de links; inclusão das internações por Covid-19 e da subutilização; cálculo do ajuste da informalidade (PME) e regra das capitais fixas da cesta; catálogo das séries |
+| Análise | Funções comuns, cadastro de indicadores, testes automáticos e relatório de execução; índice regional, contrastes, difusão e contribuição das regiões |
+| Divulgação | Páginas de resultados e rotina mensal de atualização; levantamento dos termos de uso das fontes e comparação das licenças |
+| Redação | Revisão e ampliação deste ReadMe, com a seção de testes e verificações |
+
+### Participação e responsabilidade do autor
+
+- **Escolhas metodológicas.** As decisões foram do autor: áreas, indicadores, pesos, transformações, tratamento da pandemia, recortes regionais, trocas de indicadores, conteúdo e nome das páginas, licenças e forma de publicação. Parte das alternativas metodológicas foi proposta e medida pelos modelos de linguagem, e só foi implementada após avaliação, escrutínio e aprovação explícita do autor. As rejeitadas receberam um substituto, quando aplicável, ou uma justificativa da recusa; outras foram adiadas para a versão 2.
+- **Validação da primeira versão (até 14/07/2026).** Os códigos passaram por testagem e validação crítica do autor, a nível de linha.
+- **Validação da revisão (a partir de 22/12/2026).** O autor definiu as regras, revisou pessoalmente todos os códigos R (`00` a `20`), acompanhou os resultados e aprovou cada publicação. Os códigos também foram verificados por testes automáticos e pela comparação com os dados originais (ver [Testes e verificações](#testes-e-verificações)).
+- **Dados.** Os resultados usam dados públicos, das fontes listadas em [De onde vêm os dados](#de-onde-vêm-os-dados). Nenhum dado foi gerado por IA. Meses sem dado são estimados por métodos estatísticos, e a parcela estimada é informada em cada mês.
+- **Referências.** As fontes foram localizadas com apoio de IA, e o autor conferiu todas, uma por uma. O autor responde por todas as citações.
+
+O autor mantém responsabilidade integral pela exatidão, integridade e originalidade deste trabalho, incluindo código, resultados e interpretações. As ferramentas de IA não são autoras.
 
 ---
 
@@ -1086,6 +1096,7 @@ O autor mantém responsabilidade integral pela exatidão, integridade e original
 | 28/12 | Seção que reúne os testes, as conferências e as verificações do método, inclusive as desfavoráveis | [Testes e verificações](#testes-e-verificações) |
 | 28/12 | Internações por Covid-19 somadas às evitáveis, e a subutilização da força de trabalho como 39º indicador. Em 10/2026, o histórico passa de 0,76 para 0,70 e a janela móvel, de 1,05 para 0,92, ambos em Elevado. Na leitura histórica, Amazônia, Sudeste Atlântico, Sul e São Paulo passam de Elevado para Normal | [Internações por Covid-19](#internações-por-covid-19) e [Subutilização](#subutilização-e-não-desemprego) |
 | 28/12 | Bibliografia ampliada com 20 referências sobre sensibilidade dos pesos, comparação entre regiões, revisões, dados abertos, difusão e contribuição | [Bibliografia sugerida](#bibliografia-sugerida) |
+| 28/12 | Declaração de uso de IA generativa refeita segundo as normas do CNPq e da Capes, com fase e finalidade por modelo | [Uso de GenAI](#uso-de-inteligência-artificial-generativa-genai) |
 
 **Correções feitas no caminho**
 
