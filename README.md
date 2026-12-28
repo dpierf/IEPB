@@ -16,6 +16,8 @@ Este README documenta, com o máximo de detalhe possível, os detalhes metodoló
 
 As páginas ficam em `docs/`. O `12_painel.R` (Brasil), o `17_painel_regional.R` (regiões) e o `18_contrastes.R` (contrastes) atualizam os dados a cada execução, e a publicação acontece quando eles são enviados ao GitHub.
 
+**Pode usar?** Sim, com citação: código em GPL 3.0, dados em ODbL 1.0, textos e gráficos em CC BY-SA 4.0. Ver [Licenças, fontes e citação](#licenças-fontes-e-citação).
+
 ---
 
 ## Autoria
@@ -325,7 +327,7 @@ Os scripts 13 a 17 rodam **depois** do índice nacional, quando `rodar_regional:
 
 ### Fontes e citação
 
-Os totais por UF ficam em `data/raw/uf_*.csv`. A cesta básica é do **DIEESE** (Pesquisa Nacional da Cesta Básica de Alimentos): a série por capital não é redistribuída aqui, e os indicadores derivados dela em `regional_series.csv` devem ser citados com essa fonte.
+Os totais por UF ficam em `data/raw/uf_*.csv`. A cesta básica por capital é do **DIEESE** e fica só no cache local; aqui são publicadas as razões calculadas com ela. As condições de cada fonte estão em [Licenças, fontes e citação](#licenças-fontes-e-citação).
 
 ---
 
@@ -404,6 +406,10 @@ IEPB/
 ├── .here                           # âncora explícita para here::here()
 ├── .renvignore                     # pastas que o renv não precisa escanear
 ├── .gitignore
+├── LICENSE                         # GPL 3.0 (código)
+├── LICENSE-DADOS.txt               # ODbL 1.0 (dados)
+├── LICENSE-TEXTOS.txt              # CC BY-SA 4.0 (textos e gráficos)
+├── CITATION.cff                    # como citar, para o GitHub e programas de referência
 ├── renv.lock                       # manifesto de dependências (versões exatas)
 ├── renv/
 │   ├── activate.R
@@ -717,6 +723,64 @@ Se `TcpTestSucceeded` for `False`, tente outra rede. O DataSUS também usa FTP, 
 
 - **Windows**: baixar `7za.exe` (7-Zip Extra, [7-zip.org](https://www.7-zip.org/download.html)) e colocar em `tools/7za.exe`.
 - **Linux/Mac**: instalar via gerenciador de pacotes (`apt install p7zip-full` / `brew install p7zip`) e ajustar `CAMINHO_7ZA` em `05_trabalho.R` para o caminho do binário `7z` — o `.exe` do Windows não é portável para outros sistemas.
+
+---
+
+## Licenças, fontes e citação
+
+### O que você pode fazer
+
+Copyright (C) 2026 Pier Francesco De Maria.
+
+| Parte | Licença | Em resumo |
+|---|---|---|
+| Código (`R/`, `tests/`, `.github/` e o código das páginas em `docs/`) | [GPL 3.0](LICENSE) | Use, modifique e distribua. Se distribuir, mantenha a autoria e o código aberto, na mesma licença |
+| Dados (`data/`, `config/` e os arquivos de dados em `docs/`) | [ODbL 1.0](LICENSE-DADOS.txt) | Use e adapte. Cite, e mantenha na mesma licença as bases derivadas que publicar |
+| Textos e gráficos (este README, as páginas e as figuras) | [CC BY-SA 4.0](LICENSE-TEXTOS.txt) | Use e adapte. Cite, e mantenha a mesma licença nas adaptações |
+
+O resumo não substitui o texto das licenças. Elas cobrem o que foi produzido neste projeto; **os dados originais seguem os termos de cada fonte**.
+
+### De onde vêm os dados
+
+| Fonte | O que é usado | Condição de uso |
+|---|---|---|
+| **Banco Central** | [SCR.data](https://dadosabertos.bcb.gov.br/dataset/scr_data) e séries do SGS 20573, 20578, 20587, 20666, 21112, 21113, 21114, 21127, 21130, 22022, 24363 (IBC-Br) e 29035 | ODbL |
+| **Fecomercio-SP**, pelo Banco Central | Índice de Confiança do Consumidor (SGS 4393), só na validação | ODbL |
+| **ANEEL** | [Inadimplência e suspensões](https://dadosabertos.aneel.gov.br/dataset/indqual-inadimplencia), por distribuidora; consumidores ([INDGER](https://dadosabertos.aneel.gov.br/dataset/indger-indicadores-gerenciais-da-distribuicao)) | ODbL |
+| **INSS** | Benefícios concedidos, indeferidos e requerimentos pendentes | CC BY na maioria dos conjuntos; os demais não informam licença própria |
+| **IBGE** | Tabelas do SIDRA (abaixo) e malha dos estados | Livre utilização, com citação da fonte |
+| **Ministério da Saúde (DataSUS)** | SIH, SIM e SINASC | Livre utilização |
+| **MDS, Previdência Social, Ministério do Trabalho e Receita Federal** | Bolsa Família, CadÚnico, BPC, BEPS, CAGED e MEI | Livre utilização |
+| **ANP** | Preço do botijão de 13 kg | Livre utilização |
+| **DIEESE** | Custo total da cesta básica por capital e salário mínimo necessário | Ver abaixo |
+
+**Banco Central e ANEEL.** Este projeto contém informações do [SCR.data e das séries do Banco Central](https://dadosabertos.bcb.gov.br) e dos [dados abertos da ANEEL](https://dadosabertos.aneel.gov.br), disponíveis sob a [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/). É por isso que os dados daqui usam a mesma licença.
+
+**Dados do governo federal.** Quando o conjunto não informa licença própria, o uso se apoia na [Lei 14.129/2021](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14129.htm) (art. 29) e no [Decreto 8.777/2016](https://www.planalto.gov.br/ccivil_03/_Ato2015-2018/2016/Decreto/D8777.htm) (art. 4º), que declaram esses dados de livre utilização pela sociedade.
+
+**Tabelas do SIDRA (IBGE):**
+
+| Assunto | Tabelas |
+|---|---|
+| INPC: aluguel e alimentos no domicílio | 653, 1100, 2951 e 7063 |
+| Informalidade | 2056 (PME), 8513 e 8529 |
+| Massa de rendimento | 5606, 6392 e 6474 |
+| Ocupados e empregados com carteira | 4097 |
+| Contribuintes da previdência | 5947 |
+| Aposentadorias e pensões | 7426 e 7437 |
+| População | 6579 |
+
+**DIEESE.** São usados o custo **total** da cesta, da [consulta pública](https://www.dieese.org.br/cesta/), e o [salário mínimo necessário](https://www.dieese.org.br/analisecestabasica/salarioMinimo.html). O repositório publica razões calculadas com eles, e não as séries originais, mas os valores podem ser recalculados a partir das razões e do salário mínimo: a média nacional, o salário necessário e, nas regiões com uma só capital na série (Belém, Fortaleza, Belo Horizonte e São Paulo), o custo da cesta nessas capitais. O site permite reproduzir seus textos com citação da fonte, mas não trata expressamente dos dados. **Eles não são licenciados por este projeto**: ao usá-los, cite o DIEESE e consulte os termos dele.
+
+### Como citar
+
+> MARIA, Pier Francesco De. **IEPB**: Índice de Estresse Populacional Brasileiro. 2026. Disponível em: https://github.com/dpierf/IEPB. Acesso em: *dia mês ano*.
+
+No texto: (Maria, 2026). Os valores mudam um pouco a cada edição: **ao citar um número, informe a data dela**, que está no rodapé das páginas. O arquivo `CITATION.cff` traz os mesmos dados para programas de referência.
+
+### Sem garantia
+
+Projeto independente, sem vínculo com as fontes citadas nem aval delas. Código e dados são oferecidos como estão, sem garantia de exatidão ou de atualização.
 
 ---
 

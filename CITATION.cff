@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Se usar este projeto, cite-o como abaixo. Ao citar um valor, informe a data da edição."
+title: "IEPB: Índice de Estresse Populacional Brasileiro"
+type: software
+authors:
+  - family-names: "Maria"
+    given-names: "Pier Francesco De"
+    orcid: "https://orcid.org/0000-0003-1389-3082"
+abstract: >-
+  Índice mensal do estresse econômico-social da população brasileira, construído a partir de
+  registros administrativos, com leituras nacional, regional e de contraste entre as regiões.
+keywords:
+  - indicador composto
+  - vulnerabilidade social
+  - estresse econômico
+  - Brasil
+  - dados abertos
+license: GPL-3.0-only
+repository-code: "https://github.com/dpierf/IEPB"
+url: "https://dpierf.github.io/IEPB/"
+date-released: "2026-12-28"
